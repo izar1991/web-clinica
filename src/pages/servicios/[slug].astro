@@ -60,14 +60,14 @@ const serviceJsonLd = {
           <p>{data.intro}</p>
 
           <div class="specialty-page__media">
-            <img src={data.image} alt={data.title} />
+            <img src={data.image} alt={data.title} decoding="async" />
           </div>
 
           <div class="specialty-page__highlights">
             {data.highlights.map((highlight, index) => (
               <article class="specialty-page__highlight">
                 {'gallery' in data && data.gallery?.[index] && (
-                  <img src={data.gallery[index]} alt={`${highlight.title} en ${data.title}`} />
+                  <img src={data.gallery[index]} alt={`${highlight.title} en ${data.title}`} loading="lazy" decoding="async" />
                 )}
                 <div class="specialty-page__highlight-body">
                 <h3>{highlight.title}</h3>
@@ -94,7 +94,7 @@ const serviceJsonLd = {
             <a href="mailto:info@villaquet.com">info@villaquet.com</a>
           </div>
           <div class="specialty-page__aside-image">
-            <img src={data.asideImage || data.image} alt={`Atención en ${data.title}`} />
+            <img src={data.asideImage || data.image} alt={`Atención en ${data.title}`} loading="lazy" decoding="async" />
           </div>
         </aside>
       </div>
@@ -115,7 +115,7 @@ const serviceJsonLd = {
               <article class="doctor-card">
                 <div class="doctor-card__header">
                   <div class="doctor-card__avatar">
-                    <img src={profesional.image} alt={profesional.nombre} />
+                    <img src={profesional.image} alt={profesional.nombre} width="72" height="72" loading="lazy" decoding="async" />
                   </div>
                   <div>
                     <h3>{profesional.nombre}</h3>

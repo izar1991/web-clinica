@@ -4,6 +4,7 @@
     src: url("../fonts/webfont-medical-icons.eot?#iefix") format("embedded-opentype"), url("../fonts/webfont-medical-icons.ttf") format("truetype"), url("../fonts/webfont-medical-icons.woff") format("woff"), url("../fonts/webfont-medical-icons.svg#webfont-medical-icons") format("svg");
     font-weight: normal;
     font-style: normal;
+    font-display: swap;
 }
 
 [class^="medical-icon-"], [class*=" medical-icon-"] {
