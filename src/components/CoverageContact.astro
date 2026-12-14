@@ -1,0 +1,16 @@
+---
+import { coverageContactId, getCoverageText } from '../i18n/coverage';
+
+const { locale } = Astro.props;
+const [, title, description] = getCoverageText(locale);
+---
+
+<section class="reservation-page__help" id={coverageContactId} aria-labelledby="coverage-contact-title">
+  <h2 id="coverage-contact-title">{title}</h2>
+  <p>{description}</p>
+  <div class="reservation-page__actions">
+    <a href="tel:+34877643360" class="btn btn--primary" dir="ltr">877 643 360</a>
+    <a href="https://wa.me/34877643360" target="_blank" rel="noopener noreferrer" class="btn btn--outline" dir="ltr">WhatsApp</a>
+    <a href="mailto:info@villaquet.com" class="btn btn--outline" dir="ltr">info@villaquet.com</a>
+  </div>
+</section>

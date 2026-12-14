@@ -1,5 +1,6 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import CoverageContact from '../../components/CoverageContact.astro';
 
 const iframeBaseSrc = 'https://citaonline.dricloud.net/?URL=dricloud_centresanitarivillaquet_21026811';
 ---
@@ -40,14 +41,7 @@ const iframeBaseSrc = 'https://citaonline.dricloud.net/?URL=dricloud_centresanit
         </div>
       </div>
 
-      <div class="reservation-page__help">
-        <h3>Necessites ajuda?</h3>
-        <p>Pots parlar directament amb nosaltres per resoldre dubtes sobre horaris, serveis, assegurances o cobertura.</p>
-        <div class="reservation-page__actions">
-          <a href="tel:877643360" class="btn btn--primary">877 643 360</a>
-          <a href="mailto:info@villaquet.com" class="btn btn--outline">info@villaquet.com</a>
-        </div>
-      </div>
+      <CoverageContact locale="ca" />
     </section>
 
     <script is:inline>

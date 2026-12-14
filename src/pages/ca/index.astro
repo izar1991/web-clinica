@@ -1,5 +1,6 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import { coverageContactUrl, getCoverageText } from '../../i18n/coverage';
 import { especialidades, profesionales } from '../../data/especialidades';
 import { especialitatsCa, professionalsCa } from '../../data/catala';
 import { mutuas } from '../../data/mutuas';
@@ -237,7 +238,7 @@ const serviceContent: Record<string, { title: string; description: string }> = {
             {mutuas.map((mutua) => <li class="mutua-card"><img src={`${base}images/mutuas/${mutua.file}`} alt={mutua.name} loading="lazy" /></li>)}
           </ul>
           <p class="mutuas__note">La cobertura depèn de la teva pòlissa i del servei sol·licitat. No treballem amb el col·lectiu ISFAS en cap mútua; consulta la cobertura abans de reservar.</p>
-          <a href={`${localeBase}reservar-cita`} class="btn btn--outline">Consultar la cobertura</a>
+          <a href={coverageContactUrl(localeBase)} class="btn btn--outline">{getCoverageText('ca')[0]}</a>
         </div>
       </div>
     </section>

@@ -1,0 +1,21 @@
+---
+interface Props {
+  localeBase: string;
+  label: string;
+  viewAll: string;
+  services: { slug: string; title: string }[];
+  compact?: boolean;
+}
+
+const { localeBase, label, viewAll, services, compact = false } = Astro.props;
+---
+
+<details class:list={['nav-dropdown__details', { 'nav-dropdown__details--compact': compact }]}>
+  <summary class="nav__link nav-dropdown__summary">{label}</summary>
+  <div class="nav-dropdown__menu">
+    <a href={`${localeBase}servicios/`} class="nav-dropdown__link">{viewAll}</a>
+    {services.map((service) => (
+      <a href={`${localeBase}servicios/${service.slug}/`} class="nav-dropdown__link">{service.title}</a>
+    ))}
+  </div>
+</details>

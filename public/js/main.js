@@ -3,6 +3,12 @@ const navToggle = document.getElementById('nav-toggle');
 const topMenuToggle = document.getElementById('top-menu-toggle');
 const navMenu = document.getElementById('nav-menu');
 const searchPanel = document.querySelector('.search-panel');
+const serviceMenus = [...document.querySelectorAll('.nav-dropdown__details')];
+const closeServiceMenus = except => {
+  for (const menu of serviceMenus) {
+    if (menu !== except) menu.open = false;
+  }
+};
 
 const syncTopbarHeight = () => {
   if (!searchPanel) return;
@@ -17,12 +23,14 @@ const setMenuExpanded = expanded => {
 const toggleMenu = () => {
   if (!navMenu) return;
   const isOpen = navMenu.classList.toggle('open');
+  closeServiceMenus();
   setMenuExpanded(isOpen);
 };
 
 const closeMenu = () => {
   if (!navMenu) return;
   navMenu.classList.remove('open');
+  closeServiceMenus();
   setMenuExpanded(false);
 };
 
@@ -34,22 +42,44 @@ if (topMenuToggle) {
   topMenuToggle.addEventListener('click', toggleMenu);
 }
 
-// Cerrar menú al hacer clic en un enlace
-if (navMenu) {
-  navMenu.querySelectorAll('.nav__link:not(.nav-dropdown__summary)').forEach(link => {
-    link.addEventListener('click', closeMenu);
-  });
-}
+// Collapse the open menu on navigation, outside click, or Escape.
+navMenu?.querySelectorAll('a').forEach(link => link.addEventListener('click', closeMenu));
 
-document.addEventListener('keydown', event => {
-  if (event.key === 'Escape') {
-    closeMenu();
+const compactServiceMenu = document.querySelector('.nav-dropdown__details--compact');
+compactServiceMenu?.addEventListener('toggle', () => {
+  if (compactServiceMenu.open && navMenu?.classList.contains('open')) {
+    navMenu.classList.remove('open');
+    setMenuExpanded(false);
+  }
+  if (compactServiceMenu.open) closeServiceMenus(compactServiceMenu);
+});
+
+document.addEventListener('click', event => {
+  if (!event.target.closest('.nav-dropdown__details')) closeServiceMenus();
+  if (!event.target.closest('#nav-menu, #nav-toggle, #top-menu-toggle')) {
+    navMenu?.classList.remove('open');
+    setMenuExpanded(false);
   }
 });
 
+document.addEventListener('keydown', event => {
+  if (event.key !== 'Escape') return;
+  const details = serviceMenus.find(menu => menu.open);
+  if (details) {
+    details.open = false;
+    details.querySelector('summary')?.focus();
+  } else if (navMenu?.classList.contains('open')) {
+    closeMenu();
+    topMenuToggle?.focus();
+  }
+});
+
+if (searchPanel && 'ResizeObserver' in window) {
+  new ResizeObserver(syncTopbarHeight).observe(searchPanel);
+}
 window.addEventListener('resize', syncTopbarHeight);
 
-// Header con sombra y ocultación del menú general al hacer scroll
+// Apply the compact search bar and header shadow without hiding navigation.
 const header = document.getElementById('header');
 const body = document.body;
 
