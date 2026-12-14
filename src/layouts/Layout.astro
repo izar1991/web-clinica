@@ -3,6 +3,8 @@ import { especialidades } from '../data/especialidades';
 import { getLocaleContent } from '../i18n/localized';
 
 const siteUrl = 'https://www.villaquet.com';
+const chatwootBaseUrl = (import.meta.env.PUBLIC_CHATWOOT_URL || 'https://chatwoot.villaquet.com').replace(/\/+$/, '');
+const chatwootWebsiteToken = import.meta.env.PUBLIC_CHATWOOT_TOKEN || 'XQL4EGrj8VvuQEWHgqUMjaxD';
 const base = (import.meta.env.BASE_URL || '/').replace(/\/?$/, '/');
 const currentPath = Astro.url.pathname;
 const relativePath = currentPath.startsWith(base) ? currentPath.slice(base.length) : currentPath.replace(/^\//, '');
@@ -220,14 +222,6 @@ const jsonLdEntries = [organizationJsonLd, websiteJsonLd, medicalBusinessJsonLd,
       })(window, document, 'script', 'dataLayer', 'GTM-5FJ6ZZG2')}
     </script>
     <!-- End Google Tag Manager -->
-    <!-- Google tag (gtag.js) -->
-    <script async is:inline src="https://www.googletagmanager.com/gtag/js?id=G-GPF9PV14B4"></script>
-    <script is:inline>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      gtag('config', 'G-GPF9PV14B4');
-    </script>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content={description} />
@@ -465,19 +459,21 @@ const jsonLdEntries = [organizationJsonLd, websiteJsonLd, medicalBusinessJsonLd,
       })();
     </script>
 
-    <script is:inline>
+    <script is:inline define:vars={{ chatwootBaseUrl, chatwootWebsiteToken }}>
       (function(d,t) {
-        var BASE_URL = 'http://192.168.50.107:3000';
+        if (!chatwootBaseUrl || !chatwootWebsiteToken) return;
         var g = d.createElement(t);
         var s = d.getElementsByTagName(t)[0];
-        g.src = BASE_URL + '/packs/js/sdk.js';
+        g.src = chatwootBaseUrl + '/packs/js/sdk.js';
         g.async = true;
         s.parentNode.insertBefore(g, s);
         g.onload = function () {
-          window.chatwootSDK.run({
-            websiteToken: 'XQL4EGrj8VvuQEWHgqUMjaxD',
-            baseUrl: BASE_URL
-          });
+          if (window.chatwootSDK) {
+            window.chatwootSDK.run({
+              websiteToken: chatwootWebsiteToken,
+              baseUrl: chatwootBaseUrl
+            });
+          }
         };
       })(document, 'script');
     </script>
