@@ -187,7 +187,9 @@ export const esteticaCatalog = {
           { name: 'First visit: skin analysis + HydraFacial', format: 'Initial session', price: '€50 – €60', details: 'Includes personalised dermocosmetic routine (+€40 multivitamin boost)' },
           { name: 'Dermapen (microneedling)', format: '1 session / 3-session pack', price: '€80 · Pack of 3: €225', details: 'Collagen induction therapy' },
           { name: 'Zemits Eau Santé Facial Radiofrequency', format: '1 session / 3-session pack', price: '€60 · Pack of 3: €165', details: 'Thermal stimulation and skin firmness' },
-          { name: 'BioRePeel / Acne peel / Combined Dermapen', format: 'Single session', price: '€90 – €120', details: 'Cellular biorevitalisation adapted to skin type' },
+          { name: 'BioRePeel chemical peel', format: 'Single session', price: '€100', details: 'Cellular biorevitalisation without peeling' },
+          { name: 'Acne peel', format: 'Single session', price: '€90 – €110', details: 'Protocol adapted to dermatological assessment' },
+          { name: 'Combined facial treatment with Dermapen', format: 'Combined session', price: '€100 – €120', details: 'Depending on the active ingredients applied' },
         ],
       },
       {
