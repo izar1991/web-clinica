@@ -14,6 +14,7 @@ const profesionalSchema = z.object({
   nombre: z.string().trim().min(1),
   role: z.string().trim().min(1),
   especialidad: z.enum(especialidadSlugs),
+  especialidades: z.array(z.enum(especialidadSlugs)).min(1),
   image: z.string().trim().min(1),
   bio: z.string().trim().min(1),
 });
@@ -127,14 +128,23 @@ const legacyProfesionalesData = [
   },
 ];
 
-const profesionalesData = clinic.professionals.map(({ id, name, specialty, bio, image }) => ({
-  id,
-  nombre: name,
-  role: specialty,
-  especialidad: clinic.specialties.find(({ name: specialtyName }) => specialtyName === specialty)?.slug,
-  image: `${base}${image}`,
-  bio,
-}));
+const resolveSpecialtySlug = (specialtyName) =>
+  clinic.specialties.find(({ name }) => name === specialtyName)?.slug;
+
+const profesionalesData = clinic.professionals.map(({ id, name, specialty, additionalSpecialties = [], bio, image }) => {
+  const primarySlug = resolveSpecialtySlug(specialty);
+  const allNames = [specialty, ...additionalSpecialties];
+  const allSlugs = [...new Set(allNames.map(resolveSpecialtySlug).filter(Boolean))];
+  return {
+    id,
+    nombre: name,
+    role: allNames.join(' · '),
+    especialidad: primarySlug,
+    especialidades: allSlugs,
+    image: `${base}${image}`,
+    bio,
+  };
+});
 
 export const profesionales = profesionalesSchema.parse(profesionalesData);
 
@@ -150,10 +160,10 @@ export const contenidoEspecialidades = {
       { title: 'Atención continua', text: 'Acompañamiento para pacientes con necesidades crónicas, revisiones periódicas y seguimiento clínico.' },
     ],
     bullets: [
-      'Consulta de medicina general con enfoque preventivo y personalizado',
-      'Certificados médicos, revisiones y atención urgente básica',
-      'Seguimiento de salud para adultos, familias y pacientes con necesidades continuadas',
-      'Acompañamiento en la gestión de síntomas, controles y derivaciones especializadas',
+      'Consulta de medicina general, seguimiento y lectura de analíticas',
+      'Pack Chequeo Salud Básico (visita + analítica + ECG), espirometría y test rápidos (gripe, COVID, estreptococo, orina)',
+      'Urgencias diurnas, infiltraciones articulares, drenaje de abscesos, suturas, férulas y certificados médicos',
+      'Terapia neural, chequeo deportivo (ECG + espirometría) y derivación coordinada a especialistas',
     ],
     cta: 'Reservar medicina general',
   },
@@ -168,10 +178,10 @@ export const contenidoEspecialidades = {
       { title: 'Diagnóstico preciso', text: 'Ecografías y valoraciones para un abordaje seguro, personalizado y eficaz.' },
     ],
     bullets: [
-      'Controles ginecológicos y revisiones preventivas',
-      'Ecografía ginecológica y seguimiento obstétrico',
-      'Atención en menopausia, fertilidad, salud reproductiva y bienestar integral',
-      'Asesoramiento personalizado para cada etapa de la vida femenina',
+      'Pack Revisión Anual (visita + ecografía transvaginal + citología) y prevención ginecológica',
+      'Control y seguimiento de embarazo, ecografías obstétricas (1r, 2º y 3r trimestre con Doppler)',
+      'Colocación y retirada de DIU (cobre u hormonal) e implante subdérmico',
+      'Atención en menopausia y consulta de fertilidad y reproducción asistida en colaboración con NatuVitro',
     ],
     cta: 'Reservar ginecología',
   },
@@ -186,10 +196,10 @@ export const contenidoEspecialidades = {
       { title: 'Atención integral', text: 'Valoración para adultos, adolescentes y pacientes pediátricos con necesidades específicas.' },
     ],
     bullets: [
-      'Valoración de lesiones cutáneas, eccemas, infecciones y otras patologías',
-      'Prevención del cáncer de piel y seguimiento dermatológico',
-      'Atención dermatológica para adultos, adolescentes y pacientes pediátricos',
-      'Tratamientos personalizados según la necesidad y evolución de cada paciente',
+      'Valoración dermatológica inicial con dermatoscopia digital y circuito de teledermatología especializada',
+      'Mapeo de lunares, prevención del cáncer de piel y seguimiento dermatológico',
+      'Crioterapia de verrugas y lesiones cutáneas, biopsia cutánea sencilla y cirugía menor',
+      'Atención dermatológica integral para adultos, adolescentes y pacientes pediátricos',
     ],
     cta: 'Reservar dermatología',
   },
@@ -265,10 +275,10 @@ export const contenidoEspecialidades = {
       { title: 'Rendimiento', text: 'Cuidados para deportistas y pacientes que quieren recuperar su actividad diaria con seguridad.' },
     ],
     bullets: [
-      'Fisioterapia general, deportiva y traumatológica',
-      'Rehabilitación postquirúrgica y recuperación funcional',
-      'Tratamiento de dolor muscular, movilidad y rendimiento físico',
-      'Plan de cuidado adaptado a necesidades, objetivos y evolución de cada paciente',
+      'Fisioterapia individual (45 min), traumatológica, deportiva y rehabilitación postquirúrgica',
+      'Fisioterapia invasiva ecoguiada (EPI / MEP), punción seca y ondas de choque',
+      'Fisioterapia respiratoria infantil (20 min), osteopatía y recuperación funcional',
+      'Bonos de sesiones y plan de recuperación adaptado a tu evolución',
     ],
     cta: 'Reservar fisioterapia',
   },
@@ -283,10 +293,10 @@ export const contenidoEspecialidades = {
       { title: 'Comodidad', text: 'Tratamientos personalizados para recuperar la funcionalidad y reducir el dolor diario.' },
     ],
     bullets: [
-      'Diagnóstico y tratamiento de deformidades, callosidades y dolor del pie',
-      'Atención en uñas, fascitis plantar, hiperqueratosis y movilidad',
-      'Seguimiento personalizado para mejorar la funcionalidad y evitar complicaciones',
-      'Valoración de problemas asociados a la postura y al estado biomecánico general',
+      'Quiropodia básica (corte de uñas y durezas), papilomas y cuidado del pie diabético',
+      'Estudio biomecánico de la marcha, plantillas a medida y ortesis de silicona',
+      'Cirugía ungueal definitiva (matricectomía) y cirugía menor de dedos en garra/martillo',
+      'Pack Ahorro de estudio biomecánico + plantillas y seguimiento personalizado',
     ],
     cta: 'Reservar podología',
   },
@@ -301,10 +311,10 @@ export const contenidoEspecialidades = {
       { title: 'Coordinación', text: 'Trabajo conjunto con el resto del equipo médico para una atención más segura y completa.' },
     ],
     bullets: [
-      'Extracciones, controles y seguimiento de tratamientos',
-      'Consulta de enfermería con atención personalizada',
-      'Coordinación asistencial y apoyo en procedimientos básicos',
-      'Evaluación clínica y seguimiento para una atención segura y cercana',
+      'Extracciones y más de 3.300 pruebas de laboratorio con Cerba Internacional (analíticas, hormonas, VPH, intolerancias, ETS)',
+      'Curas simples y postquirúrgicas, inyectables, lavado de oídos y control de tensión',
+      'Pendientes de bebé, seguimiento clínico de tratamientos y apoyo en pruebas diagnósticas',
+      'Coordinación asistencial directa con medicina general y especialidades del centro',
     ],
     cta: 'Reservar enfermería',
   },
@@ -335,18 +345,18 @@ export const contenidoEspecialidades = {
   'diagnostico-por-imagen': {
     title: 'Diagnóstico por imagen en Calafell',
     subtitle: 'Tecnología avanzada para un diagnóstico preciso y seguro.',
-    intro: 'El diagnóstico por imagen es esencial para detectar, confirmar y monitorizar patologías con rapidez y precisión. En nuestro centro disponemos de equipos modernos para ofrecer ecografías, radiología digital y exploraciones complementarias con altos estándares de calidad y atención segura.',
+    intro: 'El diagnóstico por imagen es esencial para detectar, confirmar y monitorizar patologías con rapidez y precisión. En Centre Sanitari Villaquet disponemos de ecografía Doppler color de alta resolución (CHISON QBit 7 con 4D y elastografía), sala de radiología digitalizada (Universal Vertix) y análisis clínicos en colaboración con Cerba Internacional, además de derivación a RMN y TAC en centros colaboradores.',
     image: `${base}images/servicios/diagnostico-por-imagen/diagnostico-por-imagen.jpg`,
     highlights: [
-      { title: 'Tecnología', text: 'Ecografías, radiología digital y exploraciones con equipos de alta resolución.' },
-      { title: 'Precisión', text: 'Diagnóstico ágil y fiable para orientar el tratamiento con mayor seguridad.' },
-      { title: 'Acompañamiento', text: 'Atención cercana para que la realización de las pruebas sea simple y entendible.' },
+      { title: 'Ecografía Doppler color', text: 'Ecografía abdominal, mamaria, tiroidea/cervical, urológica/prostática, partes blandas/muscular, renal, pulmonar, ginecológica y Eco-Doppler vascular.' },
+      { title: 'Radiología digital', text: 'Radiografía de tórax (2 proyecciones), columna completa (escoliograma), ósea simple de extremidades/articulaciones y senos paranasales/cráneo.' },
+      { title: 'Laboratorio Cerba y derivación', text: 'Más de 3.300 determinaciones de análisis clínicos en clínica y coordinación externa para resonancias magnéticas (RMN) y TAC.' },
     ],
     bullets: [
-      'Ecografías específicas y diagnósticos de control',
-      'Radiología digital para estudios generales y traumatológicos',
-      'Atención ágil, segura y orientada a la precisión diagnóstica',
-      'Coordinación con el equipo médico para una interpretación clínica y seguimiento adecuados',
+      'Ecografías abdominales, mamarias, tiroideas, urológicas, musculoesqueléticas, pulmonares, ginecológicas y Eco-Doppler vascular',
+      'Radiología digital para estudios generales y traumatológicos (tórax, columna completa, extremidades y cráneo)',
+      'Electrocardiograma (ECG), espirometría y analíticas clínicas con Laboratorio Cerba Internacional',
+      'Derivación coordinada para Resonancia Magnética (RMN) y TAC en centros colaboradores',
     ],
     cta: 'Reservar diagnóstico',
   },

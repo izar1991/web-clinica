@@ -224,7 +224,7 @@ const serviceContent: Record<string, { title: string; description: string }> = {
           <ul class="mutuas__grid" aria-label="Mutuas y seguros colaboradores">
             {mutuas.map((mutua) => <li class="mutua-card"><img src={`${base}images/mutuas/${mutua.file}`} alt={mutua.name} loading="lazy" /></li>)}
           </ul>
-          <p class="mutuas__note">Consulta la cobertura de tu seguro antes de reservar.</p>
+          <p class="mutuas__note">La cobertura depende de tu póliza y del servicio solicitado. No trabajamos con el colectivo ISFAS en ninguna mutua; consulta tu cobertura antes de reservar.</p>
           <a href={`${base}reservar-cita`} class="btn btn--outline">Consultar cobertura</a>
         </div>
       </div>

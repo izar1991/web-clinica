@@ -22,7 +22,7 @@ const reservationIdsBySlug: Record<string, string> = {
   'psicologia': '9',
   'enfermeria': '10',
 };
-const profesionalesEspecialidad = profesionales.filter((profesional) => profesional.especialidad === slug);
+const profesionalesEspecialidad = profesionales.filter((profesional) => (profesional.especialidades || [profesional.especialidad]).includes(slug || ''));
 const reservationLink = reservationIdsBySlug[slug || ''] ? `${base}reservar-cita?esp_id=${reservationIdsBySlug[slug || '']}` : `${base}reservar-cita`;
 ---
 
@@ -86,30 +86,32 @@ const reservationLink = reservationIdsBySlug[slug || ''] ? `${base}reservar-cita
       </div>
     </section>
 
-    <section class="section section--alt">
-      <div class="container">
-        <div class="section__header">
-          <span class="section__tag">Profesionales</span>
-          <h2 class="section__title">Especialistas de {data.title}</h2>
-        </div>
+    {profesionalesEspecialidad.length > 0 && (
+      <section class="section section--alt">
+        <div class="container">
+          <div class="section__header">
+            <span class="section__tag">Profesionales</span>
+            <h2 class="section__title">Especialistas de {data.title}</h2>
+          </div>
 
-        <div class="team__grid">
-          {profesionalesEspecialidad.map((profesional) => (
-            <article class="doctor-card">
-              <div class="doctor-card__header">
-                <div class="doctor-card__avatar">
-                  <img src={profesional.image} alt={profesional.nombre} />
+          <div class="team__grid">
+            {profesionalesEspecialidad.map((profesional) => (
+              <article class="doctor-card">
+                <div class="doctor-card__header">
+                  <div class="doctor-card__avatar">
+                    <img src={profesional.image} alt={profesional.nombre} />
+                  </div>
+                  <div>
+                    <h3>{profesional.nombre}</h3>
+                    <p class="doctor-card__role">{profesional.role}</p>
+                  </div>
                 </div>
-                <div>
-                  <h3>{profesional.nombre}</h3>
-                  <p class="doctor-card__role">{profesional.role}</p>
-                </div>
-              </div>
-              <p class="doctor-card__bio">{profesional.bio}</p>
-            </article>
-          ))}
+                <p class="doctor-card__bio">{profesional.bio}</p>
+              </article>
+            ))}
+          </div>
         </div>
-      </div>
-    </section>
+      </section>
+    )}
   </main>
 </Layout>
