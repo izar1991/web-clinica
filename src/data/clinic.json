@@ -12,6 +12,7 @@
   "mutuas": [
     { "name": "Adeslas", "file": "adeslas-seguro-salud.png" },
     { "name": "DKV", "file": "dkv-seguro-salud.png" },
+    { "name": "ASISA", "file": "asisa-seguro-salud.png" },
     { "name": "FIATC", "file": "fiatc-seguro-salud.svg" },
     { "name": "Occident", "file": "occident-seguro-salud.png" },
     { "name": "IMQ", "file": "imq-seguro-salud.png" },
@@ -24,17 +25,17 @@
     { "name": "Afemefa", "file": "afemefa-seguro-salud.png" }
   ],
   "specialties": [
-    { "slug": "medicina-general", "name": "Medicina general", "description": "Atención primaria, revisiones, certificados médicos, atención urgente básica y seguimiento." },
-    { "slug": "ginecologia-obstetricia", "name": "Ginecología y obstetricia", "description": "Revisiones, ecografías, embarazo, fertilidad, menopausia y salud reproductiva." },
-    { "slug": "dermatologia", "name": "Dermatología", "description": "Atención de problemas de la piel, el cabello y las uñas." },
-    { "slug": "traumatologia", "name": "Traumatología", "description": "Valoración y atención de lesiones y problemas del aparato locomotor, con apoyo de pruebas diagnósticas cuando proceda." },
-    { "slug": "aparato-digestivo", "name": "Aparato digestivo", "description": "Gastroenterología, hepatología, endoscopia digestiva, ecografía digestiva y fibroscan." },
-    { "slug": "psicologia", "name": "Psicología", "description": "Terapia individual, de pareja y familiar, y acompañamiento emocional." },
-    { "slug": "fisioterapia", "name": "Fisioterapia", "description": "Rehabilitación funcional, traumatología, deporte, dolor y prevención de lesiones." },
-    { "slug": "podologia", "name": "Podología", "description": "Quiropodia, dolor, deformidades, uñas y valoración biomecánica." },
-    { "slug": "enfermeria", "name": "Enfermería", "description": "Extracciones, controles, seguimiento de tratamientos y apoyo asistencial." },
+    { "slug": "medicina-general", "name": "Medicina general", "description": "Atención primaria, urgencias diurnas, revisiones, certificados médicos, chequeo salud básico, espirometría, test rápidos, electrocardiograma y seguimiento." },
+    { "slug": "ginecologia-obstetricia", "name": "Ginecología y obstetricia", "description": "Revisiones ginecológicas anuales, ecografías ginecológicas y obstétricas, control de embarazo, DIU, implante subdérmico, menopausia y consulta de fertilidad (colaboración con NatuVitro)." },
+    { "slug": "dermatologia", "name": "Dermatología", "description": "Valoración dermatológica inicial con dermatoscopia digital y teledermatología, diagnóstico y tratamiento de piel, cabello y uñas, crioterapia y biopsia cutánea." },
+    { "slug": "traumatologia", "name": "Traumatología", "description": "Valoración y atención de fracturas y lesiones del aparato locomotor (rodilla, hombro, mano, muñeca y cadera), infiltraciones articulares e inmovilizaciones con apoyo diagnóstico." },
+    { "slug": "aparato-digestivo", "name": "Aparato digestivo", "description": "Gastroenterología, hepatología, endoscopia digestiva avanzada, ecografía digestiva, elastografía hepática (Fibroscan) y estudio de intolerancias." },
+    { "slug": "psicologia", "name": "Psicología", "description": "Terapia individual para adultos, adolescentes e infantil, terapia de pareja y familiar, acompañamiento emocional y bonos de sesiones." },
+    { "slug": "fisioterapia", "name": "Fisioterapia", "description": "Fisioterapia individual, traumatológica y deportiva, fisioterapia invasiva ecoguiada (EPI/MEP), punción seca, ondas de choque, fisioterapia respiratoria infantil y rehabilitación funcional." },
+    { "slug": "podologia", "name": "Podología", "description": "Quiropodia básica, estudio biomecánico de la marcha, plantillas a medida, tratamiento de papilomas, pie diabético y cirugía ungueal y de antepié." },
+    { "slug": "enfermeria", "name": "Enfermería", "description": "Extracciones y analíticas (Laboratorio Cerba Internacional), curas, inyectables, lavado de oídos, control clínico, pendientes de bebé y apoyo asistencial." },
     { "slug": "estetica", "name": "Estética", "description": "Enfermería dermoestética, cuidado facial y tratamientos personalizados para la piel." },
-    { "slug": "diagnostico-por-imagen", "name": "Diagnóstico por imagen", "description": "Ecografías, radiología digital y otras exploraciones complementarias." }
+    { "slug": "diagnostico-por-imagen", "name": "Diagnóstico por imagen", "description": "Ecografía Doppler color (abdominal, mamaria, tiroidea, urológica, musculoesquelética, vascular y ginecológica) y radiología digital en clínica, además de analíticas Cerba y derivación a RMN/TAC." }
   ],
   "professionals": [
     { "id": "jaime-paredes", "name": "Dr. Jaime Paredes", "specialty": "Medicina general", "bio": "Más de 25 años de experiencia en urgencias y medicina general. Especialista en atención primaria, diagnóstico clínico y coordinación de tratamientos complejos.", "image": "images/servicios/medicina-general/Dr.Paredes_Amaya.png" },
@@ -48,7 +49,7 @@
     { "id": "meritxell-paredes", "name": "Dra. Meritxell Paredes", "specialty": "Medicina general", "bio": "Doctora con formación sanitaria y experiencia en Atención Primaria, con un enfoque basado en la seguridad, la confianza y la personalización.", "image": "images/servicios/medicina-general/Dra.Meritxell_Paredes.png" },
     { "id": "calipso-del-pino", "name": "Calipso del Pino", "specialty": "Enfermería", "bio": "Enfermera con experiencia en extracciones, consultas, urgencias, control de tratamientos y apoyo en procedimientos diagnósticos.", "image": "images/servicios/enfermeria/Calipso_del_Pino.png" },
     { "id": "iliane-casanova-ramos", "name": "Iliane Casanova Ramos", "specialty": "Estética", "bio": "Enfermera especializada en dermoestética, con un enfoque personalizado, seguro y natural para el cuidado y bienestar de la piel.", "image": "images/servicios/estetica/Enfermera Iliane_Casanova_Ramos.jpeg" },
-    { "id": "carolina-labrador", "name": "Dra. Carolina Labrador Dominguez", "specialty": "Medicina general", "bio": "Médica con formación integral en medicina de familia y atención primaria. Especialista en diagnóstico clínico, seguimiento personalizado y cuidado preventivo para todas las edades. Ofrece una atención cercana, accesible y basada en la confianza del paciente.", "image": "images/servicios/medicina-general/Dra.Carolina_Labrador_Dominguez.png" },
+    { "id": "carolina-labrador", "name": "Dra. Carolina Labrador Dominguez", "specialty": "Medicina general", "additionalSpecialties": ["Diagnóstico por imagen"], "bio": "Médica cirujana con formación integral en medicina de familia, atención primaria y diagnóstico ecográfico. Cuenta con Diplomado en Ecografía Integral y Ecofast, Curso de Ecografía Pulmonar, Diplomado en Medicina Estética y Diplomado en Terapia Neural. Ofrece diagnóstico clínico, ecografías y seguimiento preventivo cercano para todas las edades.", "image": "images/servicios/medicina-general/Dra.Carolina_Labrador_Dominguez.png" },
     { "id": "jose-andres-collantes-cosquillo", "name": "Dr. José Andrés Collantes Cosquillo", "specialty": "Traumatología", "bio": "Médico cirujano especializado en Cirugía Ortopédica y Traumatología, especialista en fracturas y cirugía de rodilla, hombro, mano, muñeca y cadera. Miembro de SECOT y SEROD. Habla español, inglés y francés.", "image": "images/servicios/traumatologia/Dr.Collantes.png" }
   ]
 }

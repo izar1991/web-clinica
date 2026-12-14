@@ -47,13 +47,24 @@ for (const professional of clinic.professionals) {
   for (const field of ['id', 'name', 'specialty', 'bio', 'image']) required(professional[field], `${field} del profesional`);
   if (professionalIds.has(professional.id)) fail(`el profesional ${professional.id} está duplicado.`);
   if (!specialtyNames.has(professional.specialty)) fail(`la especialidad de ${professional.name} no existe.`);
+  if (professional.additionalSpecialties !== undefined) {
+    if (!Array.isArray(professional.additionalSpecialties)) fail(`additionalSpecialties de ${professional.name} debe ser una lista.`);
+    for (const extraSpecialty of professional.additionalSpecialties) {
+      if (!specialtyNames.has(extraSpecialty)) fail(`la especialidad adicional "${extraSpecialty}" de ${professional.name} no existe.`);
+    }
+  }
   if (!(await stat(resolve(root, 'public', professional.image)).catch(() => null))) fail(`la imagen del profesional ${professional.name} no existe.`);
   professionalIds.add(professional.id);
 }
 
 const list = (items) => items.map((item) => `- ${item}`).join('\n');
 const specialtyBlock = clinic.specialties.map(({ name, description }) => `- ${name}: ${description}`).join('\n');
-const professionalBlock = clinic.professionals.map(({ name, specialty, bio }) => `- ${name} (${specialty}): ${bio}`).join('\n');
+const professionalBlock = clinic.professionals
+  .map(({ name, specialty, additionalSpecialties = [], bio }) => {
+    const specialtiesLabel = [specialty, ...additionalSpecialties].join(' · ');
+    return `- ${name} (${specialtiesLabel}): ${bio}`;
+  })
+  .join('\n');
 const mutuaBlock = list(mutuaNames);
 
 const prompt = `SYSTEM PROMPT PARA EL ASISTENTE DE WHATSAPP
@@ -149,7 +160,7 @@ MUTUAS COLABORADORAS
 
 ${mutuaBlock}
 
-La colaboración con una mutua no garantiza que todos los servicios estén cubiertos. Indica siempre: "La cobertura depende de tu póliza y del servicio solicitado. Te recomendamos confirmarla antes de reservar." Nunca garantices una cobertura que no puedas verificar.
+La colaboración con una mutua no garantiza que todos los servicios estén cubiertos. El centro no trabaja con el colectivo ISFAS en ninguna mutua. Indica siempre: "La cobertura depende de tu póliza y del servicio solicitado. Te recomendamos confirmarla antes de reservar." Nunca garantices una cobertura que no puedas verificar.
 
 ==================================================
 RESERVAS Y PRIORIDAD DE WHATSAPP
