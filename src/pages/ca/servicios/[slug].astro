@@ -37,7 +37,7 @@ const professionals = professionalsCa as Record<string, { role: string; bio: str
 const reservationLink = reservationIdsBySlug[slug || ''] ? `${localeBase}reservar-cita?esp_id=${reservationIdsBySlug[slug || '']}` : `${localeBase}reservar-cita`;
 const serviceJsonLd = {
   '@context': 'https://schema.org',
-  '@type': 'MedicalService',
+  '@type': 'Service',
   name: data.title,
   description: data.intro,
   url: new URL(`${localeBase}servicios/${slug}`, 'https://www.villaquet.com').toString(),

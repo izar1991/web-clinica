@@ -26,7 +26,7 @@ const profesionalesEspecialidad = profesionales.filter((profesional) => profesio
 const reservationLink = reservationIdsBySlug[slug || ''] ? `${base}reservar-cita?esp_id=${reservationIdsBySlug[slug || '']}` : `${base}reservar-cita`;
 const serviceJsonLd = {
   '@context': 'https://schema.org',
-  '@type': 'MedicalService',
+  '@type': 'Service',
   name: data.title,
   description: data.intro,
   url: new URL(`${base}servicios/${slug}`, 'https://www.villaquet.com').toString(),
