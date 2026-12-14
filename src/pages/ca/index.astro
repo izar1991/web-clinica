@@ -23,6 +23,14 @@ const serviceContent: Record<string, { title: string; description: string }> = {
     title: 'Dermatologia',
     description: 'Diagnòstic i tractament de patologies cutànies amb enfocament preventiu.',
   },
+  traumatologia: {
+    title: 'Traumatologia',
+    description: 'Valoració i tractament de fractures, lesions articulars i aparell locomotor.',
+  },
+  'aparato-digestivo': {
+    title: 'Aparell digestiu',
+    description: 'Gastroenterologia, hepatologia, endoscòpia digestiva avançada, ecografia i fibroscan.',
+  },
   psicologia: {
     title: 'Psicologia',
     description: 'Acompanyament emocional i terapèutic per a adults, famílies i adolescents.',
@@ -38,6 +46,10 @@ const serviceContent: Record<string, { title: string; description: string }> = {
   enfermeria: {
     title: 'Infermeria',
     description: 'Extraccions, seguiment clínic i coordinació assistencial.',
+  },
+  estetica: {
+    title: 'Estètica',
+    description: 'Infermeria dermoestètica per cuidar la teva pell amb seguretat i resultats naturals.',
   },
   'diagnostico-por-imagen': {
     title: 'Diagnòstic per la imatge',
@@ -85,7 +97,7 @@ const serviceContent: Record<string, { title: string; description: string }> = {
                 <span>Horari d’atenció</span>
               </div>
               <div class="hero__stat">
-                <strong>+10</strong>
+                <strong>{especialidades.length}</strong>
                 <span>Especialitats</span>
               </div>
               <div class="hero__stat">

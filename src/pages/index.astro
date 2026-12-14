@@ -19,6 +19,10 @@ const serviceContent: Record<string, { title: string; description: string }> = {
     title: 'Dermatología',
     description: 'Diagnóstico y tratamiento de patologías cutáneas con enfoque preventivo.',
   },
+  traumatologia: {
+    title: 'Traumatología',
+    description: 'Valoración y tratamiento de fracturas, lesiones articulares y aparato locomotor.',
+  },
   'aparato-digestivo': {
     title: 'Aparato Digestivo',
     description: 'Gastroenterología, hepatología, endoscopia digestiva avanzada, ecografía y fibroscan en Calafell.',
@@ -38,6 +42,10 @@ const serviceContent: Record<string, { title: string; description: string }> = {
   enfermeria: {
     title: 'Enfermería',
     description: 'Extracciones, seguimiento clínico y coordinación asistencial.',
+  },
+  estetica: {
+    title: 'Estética',
+    description: 'Enfermería dermoestética para cuidar tu piel con seguridad y resultados naturales.',
   },
   'diagnostico-por-imagen': {
     title: 'Diagnóstico por imagen',
@@ -85,7 +93,7 @@ const serviceContent: Record<string, { title: string; description: string }> = {
                 <span>Horario de atención</span>
               </div>
               <div class="hero__stat">
-                <strong>+10</strong>
+                <strong>{especialidades.length}</strong>
                 <span>Especialidades</span>
               </div>
               <div class="hero__stat">

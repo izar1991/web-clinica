@@ -839,7 +839,7 @@ body.is-scrolled .search-panel__inner {
   border: 1px solid rgba(12, 94, 88, 0.12);
   color: rgba(18, 32, 31, 0.8);
   box-shadow: none;
-  overflow: hidden;
+  overflow: visible;
 }
 
 .search-panel__search svg {
@@ -872,6 +872,10 @@ body.is-scrolled .search-panel__inner {
 
 .search-panel__search input::placeholder {
   color: rgba(18, 32, 31, 0.58);
+}
+
+.search-panel__results[hidden] {
+  display: none;
 }
 
 .search-panel__results {
