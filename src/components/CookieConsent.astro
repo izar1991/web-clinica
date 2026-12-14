@@ -239,6 +239,10 @@ const copy = labelsByLocale[locale as keyof typeof labelsByLocale] || labelsByLo
     font-weight: 600;
   }
 
+  .cookie-banner [hidden] {
+    display: none !important;
+  }
+
   .cookie-banner__options {
     display: flex;
     flex-wrap: wrap;

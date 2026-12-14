@@ -23,10 +23,13 @@ const localeSegment = relativePath.split('/')[0];
 const currentLocale = (supportedLocales.includes(localeSegment as (typeof supportedLocales)[number]) ? localeSegment : 'es') as (typeof supportedLocales)[number];
 const isRtl = currentLocale === 'ar';
 const normalizedPath = currentLocale === 'es' ? relativePath : relativePath.replace(new RegExp(`^${currentLocale}/?`), '');
+const spanishOnlyRoutes = new Set(['aviso-legal', 'politica-privacidad', 'politica-cookies']);
+const isSpanishOnlyRoute = spanishOnlyRoutes.has(normalizedPath.replace(/\/+$/, ''));
 const localeBase = currentLocale === 'es' ? base : `${base}${currentLocale}/`;
 const getLocalePath = (locale: (typeof supportedLocales)[number]) => {
   const prefix = locale === 'es' ? '' : `${locale}/`;
-  const composed = `${base}${prefix}${normalizedPath}`;
+  const targetPath = isSpanishOnlyRoute && locale !== 'es' ? '' : normalizedPath;
+  const composed = `${base}${prefix}${targetPath}`;
   return composed.replace(/\/+$/, '') || '/';
 };
 const esPath = getLocalePath('es');
@@ -297,12 +300,16 @@ const jsonLdEntries = [organizationJsonLd, websiteJsonLd, medicalBusinessJsonLd,
     <meta name="generator" content={Astro.generator} />
     <link rel="canonical" href={canonicalURL} />
     <link rel="alternate" hreflang="es" href={esAlternateURL} />
-    <link rel="alternate" hreflang="ca" href={caAlternateURL} />
-    <link rel="alternate" hreflang="en-GB" href={enAlternateURL} />
-    <link rel="alternate" hreflang="de-DE" href={deAlternateURL} />
-    <link rel="alternate" hreflang="fr-FR" href={frAlternateURL} />
-    <link rel="alternate" hreflang="zh-CN" href={zhAlternateURL} />
-    <link rel="alternate" hreflang="ar" href={arAlternateURL} />
+    {!isSpanishOnlyRoute && (
+      <>
+        <link rel="alternate" hreflang="ca" href={caAlternateURL} />
+        <link rel="alternate" hreflang="en-GB" href={enAlternateURL} />
+        <link rel="alternate" hreflang="de-DE" href={deAlternateURL} />
+        <link rel="alternate" hreflang="fr-FR" href={frAlternateURL} />
+        <link rel="alternate" hreflang="zh-CN" href={zhAlternateURL} />
+        <link rel="alternate" hreflang="ar" href={arAlternateURL} />
+      </>
+    )}
     <link rel="alternate" hreflang="x-default" href={esAlternateURL} />
     <title>{title}</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
