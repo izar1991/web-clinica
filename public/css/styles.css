@@ -3115,6 +3115,11 @@ body.is-scrolled .search-panel__inner {
   transition: transform 400ms ease;
 }
 
+.specialty-page__aside-image img {
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
 .specialty-page__media:hover img,
 .specialty-page__aside-image:hover img {
   transform: scale(1.025);
