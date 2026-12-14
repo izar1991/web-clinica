@@ -224,7 +224,7 @@ const serviceContent: Record<string, { title: string; description: string }> = {
           <ul class="mutuas__grid" aria-label="Mútues i assegurances col·laboradores">
             {mutuas.map((mutua) => <li class="mutua-card"><img src={`${base}images/mutuas/${mutua.file}`} alt={mutua.name} loading="lazy" /></li>)}
           </ul>
-          <p class="mutuas__note">Consulta la cobertura de la teva assegurança abans de reservar.</p>
+          <p class="mutuas__note">La cobertura depèn de la teva pòlissa i del servei sol·licitat. No treballem amb el col·lectiu ISFAS en cap mútua; consulta la cobertura abans de reservar.</p>
           <a href={`${localeBase}reservar-cita`} class="btn btn--outline">Consultar la cobertura</a>
         </div>
       </div>
