@@ -56,14 +56,17 @@ const body = document.body;
 const updateScrollState = () => {
   const currentlyScrolled = body.classList.contains('is-scrolled');
   const scrolled = currentlyScrolled ? window.scrollY > 4 : window.scrollY > 80;
-  body.classList.toggle('is-scrolled', scrolled);
-  if (header) {
-    header.classList.toggle('scrolled', scrolled);
+  if (scrolled !== currentlyScrolled) {
+    body.classList.toggle('is-scrolled', scrolled);
+    if (header) {
+      header.classList.toggle('scrolled', scrolled);
+    }
+    syncTopbarHeight();
   }
-  syncTopbarHeight();
 };
 
 window.addEventListener('scroll', updateScrollState, { passive: true });
+syncTopbarHeight();
 updateScrollState();
 
 // Resaltar enlace activo según sección visible
@@ -74,8 +77,16 @@ const observer = new IntersectionObserver(
   entries => {
     entries.forEach(entry => {
       if (entry.isIntersecting) {
+        const targetHash = `#${entry.target.id}`;
         navLinks.forEach(link => {
-          link.classList.toggle('active', link.getAttribute('href') === `#${entry.target.id}`);
+          const href = link.getAttribute('href');
+          if (!href) return;
+          try {
+            const linkHash = new URL(href, window.location.origin).hash;
+            link.classList.toggle('active', linkHash === targetHash);
+          } catch {
+            link.classList.toggle('active', href === targetHash);
+          }
         });
       }
     });
@@ -84,45 +95,6 @@ const observer = new IntersectionObserver(
 );
 
 sections.forEach(section => observer.observe(section));
-
-// Formulario de citas
-const form = document.getElementById('appointment-form');
-if (form) {
-  const formSuccess = document.getElementById('form-success');
-
-  form.addEventListener('submit', e => {
-    e.preventDefault();
-
-    const nombre = form.nombre.value.trim();
-    const telefono = form.telefono.value.trim();
-    const especialidad = form.especialidad.value;
-
-    if (!nombre || !telefono || !especialidad) {
-      alert('Por favor, completa los campos obligatorios.');
-      return;
-    }
-
-    if (!form.privacidad.checked) {
-      alert('Debes aceptar la política de privacidad.');
-      return;
-    }
-
-    // Aquí puedes conectar con un backend o servicio de email (Formspree, etc.)
-    form.reset();
-    formSuccess.hidden = false;
-
-    setTimeout(() => {
-      formSuccess.hidden = true;
-    }, 6000);
-  });
-}
-
-// Fecha mínima: hoy
-const fechaInput = document.getElementById('fecha');
-if (fechaInput) {
-  const today = new Date().toISOString().split('T')[0];
-  fechaInput.min = today;
-}
 
 // Buscador global del panel superior
 const searchInput = document.getElementById('site-search-input');
@@ -200,7 +172,11 @@ if (searchInput && searchResults) {
       button.className = 'search-panel__result';
       button.setAttribute('role', 'option');
       button.setAttribute('data-index', String(index));
-      button.innerHTML = `<span>${match.label}</span><small>${match.url.replace(/^\//, '/')}</small>`;
+      const labelSpan = document.createElement('span');
+      labelSpan.textContent = match.label;
+      const urlSmall = document.createElement('small');
+      urlSmall.textContent = match.url.replace(/^\//, '/');
+      button.append(labelSpan, urlSmall);
       button.addEventListener('click', () => goToResult(match));
       li.appendChild(button);
       searchResults.appendChild(li);
@@ -268,5 +244,12 @@ if (searchInput && searchResults) {
       hideResults();
     }
   });
+
+  // Soportar parámetro ?q= declarado en WebSite SearchAction JSON-LD
+  const initialQuery = new URLSearchParams(window.location.search).get('q');
+  if (initialQuery && initialQuery.trim()) {
+    searchInput.value = initialQuery.trim();
+    renderResults(getMatches(searchInput.value));
+  }
 }
 
