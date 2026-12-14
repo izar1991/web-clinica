@@ -49,8 +49,8 @@ export const professionalsCa = /** @type {Record<string, { role: string; bio: st
     bio: 'Especialista en podologia, amb formació universitària per la Universitat de Barcelona i una sòlida especialització en imatge diagnòstica, medicina nuclear i cirurgia de l’avantpeu, gràcies a la seva formació de postgrau a la Universitat de Manresa. El seu perfil combina una preparació tècnica avançada i experiència clínica per oferir una atenció integral del peu, centrada en la prevenció, el diagnòstic precís i el tractament personalitzat de les patologies podològiques.',
   },
   'meritxell-paredes': {
-    role: 'Medicina general · Medicina estètica',
-    bio: 'Doctora amb formació sanitària i experiència en atenció primària i medicina estètica, amb una visió integral basada en la seguretat, la confiança, la precisió professional i la personalització de cada tractament.',
+    role: 'Medicina general',
+    bio: 'Doctora amb formació sanitària i experiència en atenció primària i medicina general, amb una visió integral basada en la seguretat, la confiança, la precisió professional i la personalització de cada pacient.',
   },
   'calipso-del-pino': {
     role: 'Infermeria',
@@ -61,8 +61,8 @@ export const professionalsCa = /** @type {Record<string, { role: string; bio: st
     bio: 'Infermera especialitzada en dermoestètica amb màster en estètica. Realitza valoració facial amb làmpada de Wood, higiene Hidrafacial, radiofreqüència Zemits Eau Santé, Dermapen, peelings químics i educació dermocosmètica amb un enfocament segur i natural.',
   },
   'carolina-labrador': {
-    role: 'Medicina general · Diagnòstic per la imatge · Medicina estètica',
-    bio: 'Metgessa cirurgiana amb formació integral en medicina familiar, atenció primària, diagnòstic ecogràfic i medicina estètica. Disposa de Diplomat en Ecografia Integral i Ecofast, Curs d’Ecografia Pulmonar, Diplomat en Medicina Estètica i Diplomat en Teràpia Neural.',
+    role: 'Medicina general · Diagnòstic per la imatge',
+    bio: 'Metgessa cirurgiana amb formació integral en medicina familiar, atenció primària i diagnòstic ecogràfic. Disposa de Diplomat en Ecografia Integral i Ecofast, Curs d’Ecografia Pulmonar i Diplomat en Teràpia Neural.',
   },
   'jose-andres-collantes-cosquillo': {
     role: 'Traumatologia',

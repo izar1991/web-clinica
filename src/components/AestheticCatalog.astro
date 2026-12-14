@@ -255,7 +255,7 @@ const waBase = 'https://wa.me/34877643360?text=';
           <h2 class="section__title">{professionalsTitle}</h2>
         </div>
 
-        <div class="team__grid">
+        <div class={`team__grid ${professionals.length === 1 ? 'aesthetic-team__single' : ''}`}>
           {professionals.map((professional) => (
             <article class="doctor-card">
               <div class="doctor-card__header">
@@ -756,6 +756,20 @@ const waBase = 'https://wa.me/34877643360?text=';
     color: var(--color-text-muted, #5a6578);
     font-size: 0.9rem;
     line-height: 1.65;
+  }
+
+  .aesthetic-team__single {
+    grid-template-columns: minmax(0, 620px);
+    justify-content: center;
+  }
+
+  .aesthetic-team__single .doctor-card {
+    padding: 2rem;
+  }
+
+  .aesthetic-team__single .doctor-card__header .doctor-card__avatar {
+    width: 108px;
+    height: 108px;
   }
 
   .sr-only {
