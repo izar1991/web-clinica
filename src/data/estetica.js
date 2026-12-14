@@ -217,5 +217,7 @@ export const esteticaCatalog = {
 };
 
 export function getEsteticaCatalog(locale = 'es') {
-  return esteticaCatalog[locale] || (locale === 'ca' ? esteticaCatalog.ca : esteticaCatalog['en-GB']);
+  if (locale === 'es') return { ...esteticaCatalog.es, lang: 'es', dir: 'ltr' };
+  if (locale === 'ca') return { ...esteticaCatalog.ca, lang: 'ca', dir: 'ltr' };
+  return { ...esteticaCatalog['en-GB'], lang: 'en-GB', dir: 'ltr' };
 }
