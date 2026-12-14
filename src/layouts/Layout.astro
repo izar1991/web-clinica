@@ -313,6 +313,7 @@ const jsonLdEntries = [organizationJsonLd, websiteJsonLd, medicalBusinessJsonLd,
     {jsonLdEntries.map((entry) => <script type="application/ld+json" is:inline set:html={JSON.stringify(entry)}></script>)}
   </head>
   <body>
+    <a href="#main-content" class="skip-link">{currentLocale === 'ca' ? 'Saltar al contingut principal' : currentLocale === 'es' ? 'Saltar al contenido principal' : 'Skip to main content'}</a>
     <!-- Google Tag Manager (noscript) -->
     <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5FJ6ZZG2" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <!-- End Google Tag Manager (noscript) -->
@@ -435,6 +436,7 @@ const jsonLdEntries = [organizationJsonLd, websiteJsonLd, medicalBusinessJsonLd,
       </nav>
     </header>
 
+    <div id="main-content" tabindex="-1"></div>
     <slot />
 
     <footer class="footer">
@@ -477,8 +479,10 @@ const jsonLdEntries = [organizationJsonLd, websiteJsonLd, medicalBusinessJsonLd,
           <h4>{localeContent.contact}</h4>
           <ul>
             <li><a href="tel:877643360">877 643 360</a></li>
+            <li><a href="https://wa.me/34877643360" target="_blank" rel="noopener noreferrer">WhatsApp</a></li>
             <li><a href="mailto:info@villaquet.com">info@villaquet.com</a></li>
             <li><a href={`${localeBase}reservar-cita`}>{localeContent.book}</a></li>
+            <li><a href="https://g.page/r/Ce8ilW0XWDw9EAE/review" target="_blank" rel="noopener noreferrer">Google Reviews ★</a></li>
           </ul>
         </div>
       </div>
