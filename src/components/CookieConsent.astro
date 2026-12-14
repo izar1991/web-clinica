@@ -90,6 +90,7 @@ const copy = labelsByLocale[locale as keyof typeof labelsByLocale] || labelsByLo
   role="dialog"
   aria-live="polite"
   aria-labelledby="cookie-banner-title"
+  tabindex="-1"
   hidden
 >
   <div class="cookie-banner__inner">
@@ -143,6 +144,9 @@ const copy = labelsByLocale[locale as keyof typeof labelsByLocale] || labelsByLo
         ad_user_data: 'denied',
         ad_personalization: 'denied',
       });
+      if (analyticsGranted && typeof window.__loadVillaquetGtm === 'function') {
+        window.__loadVillaquetGtm();
+      }
     }
 
     function readConsent() {
@@ -175,6 +179,11 @@ const copy = labelsByLocale[locale as keyof typeof labelsByLocale] || labelsByLo
       if (optionsBox) optionsBox.hidden = false;
       if (saveBtn) saveBtn.hidden = false;
       banner.hidden = false;
+      if (analyticsCheckbox) {
+        analyticsCheckbox.focus();
+      } else {
+        banner.focus();
+      }
     };
 
     var existing = readConsent();
@@ -237,6 +246,10 @@ const copy = labelsByLocale[locale as keyof typeof labelsByLocale] || labelsByLo
   .cookie-banner__copy a {
     text-decoration: underline;
     font-weight: 600;
+  }
+
+  .cookie-banner [hidden] {
+    display: none !important;
   }
 
   .cookie-banner__options {

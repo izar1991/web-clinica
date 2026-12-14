@@ -21,10 +21,13 @@ const localeSegment = relativePath.split('/')[0];
 const currentLocale = (supportedLocales.includes(localeSegment as (typeof supportedLocales)[number]) ? localeSegment : 'es') as (typeof supportedLocales)[number];
 const isRtl = currentLocale === 'ar';
 const normalizedPath = currentLocale === 'es' ? relativePath : relativePath.replace(new RegExp(`^${currentLocale}/?`), '');
+const spanishOnlyRoutes = new Set(['aviso-legal', 'politica-privacidad', 'politica-cookies']);
+const isSpanishOnlyRoute = spanishOnlyRoutes.has(normalizedPath.replace(/\/+$/, ''));
 const localeBase = currentLocale === 'es' ? base : `${base}${currentLocale}/`;
 const getLocalePath = (locale: (typeof supportedLocales)[number]) => {
   const prefix = locale === 'es' ? '' : `${locale}/`;
-  const composed = `${base}${prefix}${normalizedPath}`;
+  const targetPath = isSpanishOnlyRoute && locale !== 'es' ? '' : normalizedPath;
+  const composed = `${base}${prefix}${targetPath}`;
   return composed.replace(/\/+$/, '') || '/';
 };
 const esPath = getLocalePath('es');
@@ -207,7 +210,7 @@ const jsonLdEntries = [organizationJsonLd, websiteJsonLd, medicalBusinessJsonLd,
 <!doctype html>
   <html lang={currentLocale} dir={isRtl ? 'rtl' : 'ltr'}>
   <head>
-    <!-- Google Consent Mode v2 (default denied before GTM) -->
+    <!-- Google Consent Mode v2 & Consent-gated Google Tag Manager -->
     <script is:inline>
       (function () {
         window.dataLayer = window.dataLayer || [];
@@ -226,30 +229,25 @@ const jsonLdEntries = [organizationJsonLd, websiteJsonLd, medicalBusinessJsonLd,
           security_storage: 'granted',
           wait_for_update: 500,
         });
+        var gtmLoaded = false;
+        window.__loadVillaquetGtm = function () {
+          if (gtmLoaded) return;
+          gtmLoaded = true;
+          window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+          var firstScript = document.getElementsByTagName('script')[0];
+          var gtmScript = document.createElement('script');
+          gtmScript.async = true;
+          gtmScript.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-5FJ6ZZG2';
+          if (firstScript && firstScript.parentNode) {
+            firstScript.parentNode.insertBefore(gtmScript, firstScript);
+          }
+        };
+        if (analyticsGranted) {
+          window.__loadVillaquetGtm();
+        }
       })();
     </script>
-    <!-- Google Tag Manager -->
-    <script is:inline>
-      {(function (w, d, s, l, i) {
-        w[l] = w[l] || [];
-        w[l].push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
-        const firstScript = d.getElementsByTagName(s)[0];
-        const gtmScript = d.createElement(s);
-        const dataLayerQuery = l !== 'dataLayer' ? `&l=${l}` : '';
-        gtmScript.async = true;
-        gtmScript.src = `https://www.googletagmanager.com/gtm.js?id=${i}${dataLayerQuery}`;
-        firstScript.parentNode?.insertBefore(gtmScript, firstScript);
-      })(window, document, 'script', 'dataLayer', 'GTM-5FJ6ZZG2')}
-    </script>
     <!-- End Google Tag Manager -->
-    <!-- Google tag (gtag.js) -->
-    <script async is:inline src="https://www.googletagmanager.com/gtag/js?id=G-GPF9PV14B4"></script>
-    <script is:inline>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      gtag('config', 'G-GPF9PV14B4');
-    </script>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content={description} />
@@ -283,12 +281,16 @@ const jsonLdEntries = [organizationJsonLd, websiteJsonLd, medicalBusinessJsonLd,
     <meta name="generator" content={Astro.generator} />
     <link rel="canonical" href={canonicalURL} />
     <link rel="alternate" hreflang="es" href={esAlternateURL} />
-    <link rel="alternate" hreflang="ca" href={caAlternateURL} />
-    <link rel="alternate" hreflang="en-GB" href={enAlternateURL} />
-    <link rel="alternate" hreflang="de-DE" href={deAlternateURL} />
-    <link rel="alternate" hreflang="fr-FR" href={frAlternateURL} />
-    <link rel="alternate" hreflang="zh-CN" href={zhAlternateURL} />
-    <link rel="alternate" hreflang="ar" href={arAlternateURL} />
+    {!isSpanishOnlyRoute && (
+      <>
+        <link rel="alternate" hreflang="ca" href={caAlternateURL} />
+        <link rel="alternate" hreflang="en-GB" href={enAlternateURL} />
+        <link rel="alternate" hreflang="de-DE" href={deAlternateURL} />
+        <link rel="alternate" hreflang="fr-FR" href={frAlternateURL} />
+        <link rel="alternate" hreflang="zh-CN" href={zhAlternateURL} />
+        <link rel="alternate" hreflang="ar" href={arAlternateURL} />
+      </>
+    )}
     <link rel="alternate" hreflang="x-default" href={esAlternateURL} />
     <title>{title}</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -299,9 +301,6 @@ const jsonLdEntries = [organizationJsonLd, websiteJsonLd, medicalBusinessJsonLd,
     {jsonLdEntries.map((entry) => <script type="application/ld+json" is:inline set:html={JSON.stringify(entry)}></script>)}
   </head>
   <body>
-    <!-- Google Tag Manager (noscript) -->
-    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5FJ6ZZG2" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-    <!-- End Google Tag Manager (noscript) -->
     <div class="contact-strip" aria-label={localeContent.contact}>
       <div class="container contact-strip__inner">
         <a href="https://maps.google.com/?q=Carrer+Mol%C3%AD+del+Blanquet+24+Calafell" target="_blank" rel="noopener">
