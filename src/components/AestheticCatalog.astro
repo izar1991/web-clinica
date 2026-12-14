@@ -5,7 +5,7 @@ const { locale = 'es' } = Astro.props;
 const catalog = getEsteticaCatalog(locale);
 ---
 
-<section class="section section--alt aesthetic-catalog" aria-labelledby="aesthetic-catalog-title">
+<section class="section section--alt aesthetic-catalog" aria-labelledby="aesthetic-catalog-title" lang={locale === 'es' || locale === 'ca' ? locale : 'en-GB'} dir="ltr">
   <div class="container">
     <div class="section__header">
       <span class="section__tag">{catalog.tag}</span>
