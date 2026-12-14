@@ -9,6 +9,8 @@ const coverage = {
   ar: ['تحقّق من التغطية التأمينية', 'تحقّق من التغطية التأمينية مع قسم الاستقبال', 'قبل الحجز، أخبرنا باسم شركة التأمين ونوع الزيارة أو الفحص الذي تحتاج إليه. سنساعدك في التحقّق مما إذا كانت وثيقتك تغطّيه.'],
 };
 
+// Update this revision when changing the navigation assets or the coverage destination.
+export const navigationRevision = '20261214-nav';
 export const coverageContactId = 'contacte-mutues';
-export const coverageContactUrl = (localeBase) => `${localeBase}reservar-cita/#${coverageContactId}`;
+export const coverageContactUrl = (localeBase) => `${localeBase}reservar-cita/?v=${navigationRevision}#${coverageContactId}`;
 export const getCoverageText = (locale) => coverage[locale] || coverage.es;
