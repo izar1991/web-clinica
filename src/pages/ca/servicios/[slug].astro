@@ -35,12 +35,25 @@ const reservationIdsBySlug: Record<string, string> = {
 const profesionalesEspecialidad = profesionales.filter((profesional) => profesional.especialidad === slug);
 const professionals = professionalsCa as Record<string, { role: string; bio: string }>;
 const reservationLink = reservationIdsBySlug[slug || ''] ? `${localeBase}reservar-cita?esp_id=${reservationIdsBySlug[slug || '']}` : `${localeBase}reservar-cita`;
+const serviceJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: data.title,
+  description: data.intro,
+  url: new URL(`${localeBase}servicios/${slug}`, 'https://www.villaquet.com').toString(),
+  areaServed: {
+    '@type': 'City',
+    name: 'Calafell',
+  },
+  provider: { '@id': 'https://www.villaquet.com/#medical-business' },
+};
 ---
 
 <Layout
   title={`${data.title} | Centre Sanitari Villaquet`}
   description={`${data.intro} Consulta el nostre centre mèdic a Calafell i reserva la teva visita.`}
   keywords={`${data.title}, ${data.title.toLowerCase()} Calafell, centre mèdic Calafell`}
+  extraJsonLd={[serviceJsonLd]}
 >
   <main>
     <section class="specialty-page__hero">

@@ -171,8 +171,26 @@ const medicalBusinessJsonLd = {
   },
   areaServed: ['Calafell', 'Cunit', 'Cubelles', 'El Vendrell', 'Segur de Calafell', 'Sant Salvador', 'Comarruga', 'Coma-ruga'],
   openingHours: 'Mo,Tu,We,Th,Fr 08:00-13:00,15:00-20:00',
-  medicalSpecialty: ['Family Medicine', 'Gynaecology', 'Dermatology', 'Psychology', 'Physiotherapy', 'Podiatry', 'Diagnostic imaging'],
-  sameAs: ['https://maps.google.com/?q=Carrer+Mol%C3%AD+del+Blanquet+24+Calafell'],
+  medicalSpecialty: [
+    'Family Medicine',
+    'Gynaecology',
+    'Dermatology',
+    'Orthopedic',
+    'Gastroenterology',
+    'Psychology',
+    'Physiotherapy',
+    'Podiatric',
+    'Nursing',
+    'PlasticSurgery',
+    'Radiography',
+  ],
+  sameAs: [
+    'https://maps.google.com/?q=Carrer+Mol%C3%AD+del+Blanquet+24+Calafell',
+    'https://www.instagram.com/csv_calafell/',
+    'https://www.linkedin.com/company/centre-sanitari-villaquet',
+    'https://www.facebook.com/villaquet',
+    'https://www.youtube.com/@villaquet',
+  ],
 };
 
 const organizationJsonLd = {
@@ -187,7 +205,7 @@ const organizationJsonLd = {
       telephone: '+34 877 643 360',
       contactType: 'customer service',
       areaServed: 'ES',
-      availableLanguage: ['es', 'ca', 'en'],
+      availableLanguage: ['es', 'ca', 'en-GB', 'de-DE', 'fr-FR', 'zh-CN', 'ar'],
     },
   ],
 };
@@ -249,6 +267,7 @@ const jsonLdEntries = [organizationJsonLd, websiteJsonLd, medicalBusinessJsonLd,
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <meta name="format-detection" content="telephone=yes" />
     <link rel="icon" type="image/png" href={`${base}images/logo_solo.png`} />
+    <link rel="alternate icon" href={`${base}favicon.ico`} />
     <meta property="og:type" content={ogType} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
@@ -417,9 +436,6 @@ const jsonLdEntries = [organizationJsonLd, websiteJsonLd, medicalBusinessJsonLd,
               </a>
               <a href="https://www.facebook.com/villaquet" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.2 22v-8h2.7l.4-3.2h-3.1V7.6c0-.9.3-1.6 1.7-1.6H16V3.1c-.3-.1-1.3-.1-2.4-.1-2.4 0-4 1.5-4 4.1v2.6H7v3.2h2.6v8h3.6Z"/></svg>
-              </a>
-              <a href={`${base}rss.xml`} aria-label="RSS Feed">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6.5" cy="17.5" r="2.5"/><path d="M4 10.5a9.5 9.5 0 0 1 9.5 9.5h-3.2A6.3 6.3 0 0 0 4 13.8v-3.3Zm0-6.2A15.7 15.7 0 0 1 19.7 20h-3.2A12.5 12.5 0 0 0 4 7.5V4.3Z"/></svg>
               </a>
             </div>
           </div>

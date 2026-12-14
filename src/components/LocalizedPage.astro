@@ -46,7 +46,7 @@ const pageTitle = service ? `${service.title} ${seo.serviceSuffix} | Centre Sani
 const pageDescription = service ? `${service.intro} ${seo.serviceSuffix}. Centre Sanitari Villaquet.` : page === 'home' ? seo.homeDescription : `${content[page]} | Centre Sanitari Villaquet`;
 const serviceJsonLd = service ? {
   '@context': 'https://schema.org',
-  '@type': 'MedicalService',
+  '@type': 'Service',
   name: `${service.title} ${seo.serviceSuffix}`,
   description: service.intro,
   url: new URL(`${localeBase}servicios/${slug}`, 'https://www.villaquet.com').toString(),
