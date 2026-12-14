@@ -168,7 +168,7 @@ const serviceContent: Record<string, { title: string; description: string }> = {
               <a href={`${localeBase}Equipoyservicios#${profesional.id}`} class="doctor-card doctor-card--link" aria-label={`Anar al perfil de ${profesional.nombre}`}>
                 <div class="doctor-card__header">
                   <div class="doctor-card__avatar">
-                    <img src={profesional.image} alt={profesional.nombre} />
+                    <img src={profesional.image} alt={profesional.nombre} width="72" height="72" loading="lazy" decoding="async" />
                   </div>
                   <div>
                     <h3>{profesional.nombre}</h3>
