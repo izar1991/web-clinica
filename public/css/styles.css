@@ -223,9 +223,10 @@ ul {
 .thanks-page__portal--distinct {
   align-self: start;
   margin-top: 0;
-  padding: 1.25rem 0 0.25rem 1.25rem;
+  padding: 1.25rem 0 0.25rem;
+  padding-inline-start: 1.25rem;
   border-top: 0;
-  border-left: 3px solid var(--color-portal);
+  border-inline-start: 3px solid var(--color-portal);
   background: linear-gradient(90deg, rgba(182, 61, 45, 0.07), transparent 75%);
 }
 
@@ -3662,5 +3663,85 @@ body.is-scrolled .search-panel__inner {
 
   .reservation-widget__wrapper iframe {
     min-height: 860px;
+  }
+}
+
+/* ===== Accessibility, Club CSV Pricing & RTL Support ===== */
+.skip-link {
+  position: fixed;
+  top: -100%;
+  inset-inline-start: 1rem;
+  z-index: 2000;
+  padding: 0.75rem 1.25rem;
+  background: var(--color-primary-dark);
+  color: #ffffff;
+  font-weight: 600;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-md);
+}
+
+.skip-link:focus {
+  top: 1rem;
+  color: #ffffff;
+}
+
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid var(--color-primary-light);
+  outline-offset: 2px;
+}
+
+.club__plan-price,
+.club-page__price {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.45rem;
+  margin: 0.35rem 0 0.75rem;
+}
+
+.club__plan-price strong {
+  font-size: 1.35rem;
+  color: #ffffff;
+}
+
+.club__plan-price {
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 0.92rem;
+}
+
+.club-page__price strong {
+  font-size: 1.5rem;
+  color: var(--color-primary-dark);
+}
+
+.club-page__price span {
+  font-size: 0.88rem;
+  color: var(--color-text-muted);
+}
+
+[dir="rtl"] .thanks-page__lower,
+[dir="rtl"] .thanks-page__portal,
+[dir="rtl"] .thanks-page__location {
+  text-align: right;
+}
+
+[dir="rtl"] .thanks-page__portal--distinct {
+  background: linear-gradient(270deg, rgba(182, 61, 45, 0.07), transparent 75%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }
