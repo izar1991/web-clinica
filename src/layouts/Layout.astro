@@ -1,6 +1,6 @@
 ---
 import { especialidades } from '../data/especialidades';
-import { getLocaleContent } from '../i18n/localized';
+import { getLocaleContent, getLocaleSeo } from '../i18n/localized';
 
 const siteUrl = 'https://www.villaquet.com';
 const chatwootBaseUrl = (import.meta.env.PUBLIC_CHATWOOT_URL || 'https://chatwoot.villaquet.com').replace(/\/+$/, '');
@@ -36,6 +36,7 @@ const frPath = getLocalePath('fr-FR');
 const zhPath = getLocalePath('zh-CN');
 const arPath = getLocalePath('ar');
 const localeContent = getLocaleContent(currentLocale);
+const localeSeo = getLocaleSeo(currentLocale);
 const canonicalURL = new URL(currentPath, siteUrl).toString().replace(/\/$/, '');
 const esAlternateURL = new URL(esPath, siteUrl).toString().replace(/\/$/, '');
 const caAlternateURL = new URL(caPath, siteUrl).toString().replace(/\/$/, '');
@@ -44,8 +45,8 @@ const deAlternateURL = new URL(dePath, siteUrl).toString().replace(/\/$/, '');
 const frAlternateURL = new URL(frPath, siteUrl).toString().replace(/\/$/, '');
 const zhAlternateURL = new URL(zhPath, siteUrl).toString().replace(/\/$/, '');
 const arAlternateURL = new URL(arPath, siteUrl).toString().replace(/\/$/, '');
-const defaultTitle = currentLocale === 'ca' ? 'Centre Sanitari Villaquet — Centre mèdic a Calafell' : 'Centre Sanitari Villaquet — Centro médico en Calafell';
-const defaultDescription = currentLocale === 'ca' ? 'Centre mèdic a Calafell. Medicina general, ginecologia, dermatologia, psicologia, fisioteràpia, podologia i diagnòstic per la imatge.' : 'Centro médico en Calafell. Medicina general, ginecología, dermatología, psicología, fisioterapia, podología y diagnóstico por imagen.';
+const defaultTitle = localeSeo.homeTitle;
+const defaultDescription = localeSeo.homeDescription;
 const {
   title = defaultTitle,
   description = defaultDescription,
@@ -70,10 +71,10 @@ const ogLocaleAlternates = supportedLocales
 
 const pathSegments = normalizedPath.replace(/\/$/, '').split('/').filter(Boolean);
 const segmentTitleMap: Record<string, string> = {
-  servicios: currentLocale === 'ca' ? 'Especialitats' : 'Servicios',
-  'reservar-cita': currentLocale === 'ca' ? 'Reservar visita' : 'Reservar cita',
-  Equipoyservicios: currentLocale === 'ca' ? 'Equip professional' : 'Equipo profesional',
-  ClubCSV: 'Club CSV',
+  servicios: localeContent.services,
+  'reservar-cita': localeContent.book,
+  Equipoyservicios: localeContent.team,
+  ClubCSV: localeContent.club,
 };
 
 const breadcrumbItems = [{ name: localeContent.home, url: esAlternateURL === canonicalURL ? canonicalURL : new URL(localeBase, siteUrl).toString().replace(/\/$/, '') }];
