@@ -74,12 +74,12 @@ const services = {
     ar: ['التمريض', 'سحب العينات والفحوصات والمتابعة السريرية القريبة.'],
   },
   estetica: {
-    es: ['Estética', 'Enfermería dermoestética para cuidar tu piel con seguridad y resultados naturales.'],
-    'en-GB': ['Aesthetic nursing', 'Aesthetic nursing to care for your skin safely and achieve natural results.'],
-    'de-DE': ['Ästhetische Pflege', 'Ästhetische Pflege für eine sichere Hautpflege und natürliche Ergebnisse.'],
-    'fr-FR': ['Soins infirmiers esthétiques', 'Des soins infirmiers esthétiques pour prendre soin de votre peau en toute sécurité.'],
-    'zh-CN': ['美容护理', '以安全护理和自然效果呵护您的肌肤。'],
-    ar: ['التمريض التجميلي', 'تمريض تجميلي للعناية بالبشرة بأمان وتحقيق نتائج طبيعية.'],
+    es: ['Medicina estética y dermoestética', 'Neuromoduladores, tratamientos faciales Zemits y Dermapen, inyectables, PRP estético, maderoterapia y depilación láser.'],
+    'en-GB': ['Aesthetic medicine & aesthetic nursing', 'Neuromodulators, HydraFacial & Zemits radiofrequency, Dermapen, injectables, aesthetic PRP, body therapy and laser.'],
+    'de-DE': ['Ästhetische Medizin & Dermoästhetik', 'Neuromodulatoren, Gesichtsbehandlungen (HydraFacial, Zemits RF, Dermapen), Injektionen, ästhetisches PRP und Laser.'],
+    'fr-FR': ['Médecine esthétique et dermo-esthétique', 'Neuromodulateurs, soins visage (HydraFacial, radiofréquence Zemits, Dermapen), injectables, PRP esthétique et laser.'],
+    'zh-CN': ['医学美容与皮肤护理', '肉毒素神经调节、HydraFacial、Zemits 射频、微针、玻尿酸与生物刺激、美学 PRP 及激光脱毛。'],
+    ar: ['الطب التجميلي والتمريض التجميلي', 'البوتوكس، علاجات الوجه المتقدمة (هيدرافيشال، راديوفريكونسي Zemits، ديرمابن)، الحقن التجميلية، البلازما PRP والليزر.'],
   },
   'diagnostico-por-imagen': {
     es: ['Diagnóstico por imagen', 'Tecnología avanzada para un diagnóstico preciso, ágil y seguro.'],

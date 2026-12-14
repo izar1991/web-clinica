@@ -1,0 +1,131 @@
+---
+import { getEsteticaCatalog } from '../data/estetica';
+
+const { locale = 'es' } = Astro.props;
+const catalog = getEsteticaCatalog(locale);
+---
+
+<section class="section section--alt aesthetic-catalog" aria-labelledby="aesthetic-catalog-title" lang={locale === 'es' || locale === 'ca' ? locale : 'en-GB'} dir="ltr">
+  <div class="container">
+    <div class="section__header">
+      <span class="section__tag">{catalog.tag}</span>
+      <h2 id="aesthetic-catalog-title" class="section__title">{catalog.title}</h2>
+      <p class="section__desc">{catalog.subtitle}</p>
+    </div>
+
+    <div class="aesthetic-catalog__groups">
+      {catalog.categories.map((category) => (
+        <section class="aesthetic-catalog__group" id={category.id}>
+          <div class="aesthetic-catalog__group-head">
+            <h3>{category.name}</h3>
+            <p>{category.lead}</p>
+          </div>
+          <div class="aesthetic-catalog__table-wrap">
+            <table class="aesthetic-catalog__table">
+              <thead>
+                <tr>
+                  <th scope="col">{catalog.colTreatment}</th>
+                  <th scope="col">{catalog.colFormat}</th>
+                  <th scope="col">{catalog.colPrice}</th>
+                  <th scope="col">{catalog.colDetails}</th>
+                </tr>
+              </thead>
+              <tbody>
+                {category.items.map((item) => (
+                  <tr>
+                    <th scope="row">{item.name}</th>
+                    <td>{item.format}</td>
+                    <td class="aesthetic-catalog__price">{item.price}</td>
+                    <td>{item.details}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
+      ))}
+    </div>
+
+    <p class="aesthetic-catalog__disclaimer">{catalog.disclaimer}</p>
+  </div>
+</section>
+
+<style>
+  .aesthetic-catalog__groups {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2rem;
+  }
+
+  .aesthetic-catalog__group {
+    min-width: 0;
+    background: var(--color-bg, #ffffff);
+    border: 1px solid var(--color-border, #e2eaec);
+    border-radius: var(--radius-lg, 20px);
+    padding: 1.5rem;
+    box-shadow: var(--shadow-sm, 0 1px 3px rgba(0, 0, 0, 0.06));
+  }
+
+  .aesthetic-catalog__group-head {
+    margin-bottom: 1.25rem;
+  }
+
+  .aesthetic-catalog__group-head h3 {
+    font-family: var(--font-display);
+    font-size: 1.35rem;
+    color: var(--color-primary-dark, #095456);
+    margin-bottom: 0.35rem;
+  }
+
+  .aesthetic-catalog__group-head p {
+    color: var(--color-text-muted, #5a6578);
+    font-size: 0.95rem;
+  }
+
+  .aesthetic-catalog__table-wrap {
+    overflow-x: auto;
+  }
+
+  .aesthetic-catalog__table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.94rem;
+  }
+
+  .aesthetic-catalog__table th,
+  .aesthetic-catalog__table td {
+    padding: 0.75rem 0.9rem;
+    border-bottom: 1px solid var(--color-border, #e2eaec);
+    text-align: start;
+    vertical-align: top;
+  }
+
+  .aesthetic-catalog__table thead th {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--color-text-muted, #5a6578);
+    background: var(--color-bg-alt, #f4f8f8);
+  }
+
+  .aesthetic-catalog__table tbody th {
+    font-weight: 600;
+    color: var(--color-text, #1a2332);
+  }
+
+  .aesthetic-catalog__price {
+    font-weight: 700;
+    color: var(--color-primary-dark, #095456);
+    white-space: nowrap;
+  }
+
+  .aesthetic-catalog__disclaimer {
+    margin-top: 1.75rem;
+    padding: 1rem 1.25rem;
+    border-inline-start: 3px solid var(--color-primary, #0d7377);
+    background: var(--color-bg, #ffffff);
+    border-radius: 0 var(--radius, 12px) var(--radius, 12px) 0;
+    color: var(--color-text-muted, #5a6578);
+    font-size: 0.9rem;
+  }
+</style>
