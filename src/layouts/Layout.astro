@@ -1,6 +1,7 @@
 ---
 import { especialidades } from '../data/especialidades';
 import { getLocaleContent, getLocaleSeo } from '../i18n/localized';
+import CookieConsent from '../components/CookieConsent.astro';
 
 const siteUrl = 'https://www.villaquet.com';
 const chatwootBaseUrl = (import.meta.env.PUBLIC_CHATWOOT_URL || 'https://chatwoot.villaquet.com').replace(/\/+$/, '');
@@ -227,6 +228,27 @@ const jsonLdEntries = [organizationJsonLd, websiteJsonLd, medicalBusinessJsonLd,
 <!doctype html>
   <html lang={currentLocale} dir={isRtl ? 'rtl' : 'ltr'}>
   <head>
+    <!-- Google Consent Mode v2 (default denied before GTM) -->
+    <script is:inline>
+      (function () {
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { window.dataLayer.push(arguments); }
+        var analyticsGranted = false;
+        try {
+          var saved = JSON.parse(localStorage.getItem('villaquet-cookie-consent') || 'null');
+          analyticsGranted = Boolean(saved && saved.analytics);
+        } catch (e) {}
+        gtag('consent', 'default', {
+          analytics_storage: analyticsGranted ? 'granted' : 'denied',
+          ad_storage: 'denied',
+          ad_user_data: 'denied',
+          ad_personalization: 'denied',
+          functionality_storage: 'granted',
+          security_storage: 'granted',
+          wait_for_update: 500,
+        });
+      })();
+    </script>
     <!-- Google Tag Manager -->
     <script is:inline>
       {(function (w, d, s, l, i) {
@@ -462,8 +484,16 @@ const jsonLdEntries = [organizationJsonLd, websiteJsonLd, medicalBusinessJsonLd,
       </div>
       <div class="footer__bottom container">
         <p>&copy; 2026 Centre Sanitari Villaquet. {localeContent.rights}</p>
+        <nav class="footer__legal" aria-label="Información legal" style="display:flex;flex-wrap:wrap;gap:0.75rem 1.25rem;justify-content:center;margin-top:0.65rem;font-size:0.85rem;">
+          <a href={`${base}aviso-legal`}>Aviso Legal</a>
+          <a href={`${base}politica-privacidad`}>Política de Privacidad</a>
+          <a href={`${base}politica-cookies`}>Política de Cookies</a>
+          <button type="button" onclick="window.openCookiePreferences && window.openCookiePreferences()" style="background:none;border:0;padding:0;color:inherit;font:inherit;text-decoration:underline;cursor:pointer;">Configurar cookies</button>
+        </nav>
       </div>
     </footer>
+
+    <CookieConsent locale={currentLocale} base={base} />
 
     <script is:inline src={`${base}js/main.js`}></script>
 
