@@ -64,7 +64,7 @@ const reservationLink = reservationIdsBySlug[slug || ''] ? `${localeBase}reserva
           <div class="specialty-page__highlights">
             {data.highlights.map(([title, text], index) => (
               <article class="specialty-page__highlight">
-                {data.gallery?.[index] && <img src={data.gallery[index]} alt={`${title} a l’aparell digestiu`} />}
+                {data.gallery?.[index] && <img src={data.gallery[index]} alt={`${title} — ${data.title}`} />}
                 <div class="specialty-page__highlight-body">
                 <h3>{title}</h3>
                 <p>{text}</p>
