@@ -1,4 +1,6 @@
 ---
+import ServiceMenu from '../components/ServiceMenu.astro';
+import { especialitatsCa } from '../data/catala';
 import { especialidades } from '../data/especialidades';
 import { getLocaleContent } from '../i18n/localized';
 
@@ -54,7 +56,9 @@ const {
   extraJsonLd = [],
 } = Astro.props;
 type LocalizedService = { slug: string; title: string; description: string };
-const localizedServices = localeContent.serviceList as LocalizedService[];
+const localizedServices = (localeContent.serviceList as LocalizedService[]).map((service) =>
+  currentLocale === 'ca' ? { ...service, title: especialitatsCa[service.slug] || service.title } : service,
+);
 const resolveAbsoluteUrl = (value: string) => {
   if (/^https?:\/\//i.test(value)) return value;
   return `${siteUrl}${base}${value.replace(/^\//, '')}`;
@@ -328,7 +332,7 @@ const jsonLdEntries = [organizationJsonLd, websiteJsonLd, medicalBusinessJsonLd,
     </div>
     <div class="search-panel">
       <div class="container search-panel__inner">
-        <a href={`${localeBase}#inicio`} class="nav__logo nav__logo--compact nav__logo--brand" aria-label="Inicio">
+        <a href={`${localeBase}#inicio`} class="nav__logo nav__logo--compact nav__logo--brand" aria-label={localeContent.home}>
           <img src={`${base}images/logo_solo.png`} alt="Centre Sanitari Villaquet" width="54" height="54" class="nav__logo-image nav__logo-image--solo" />
           <span class="nav__brand-text" aria-label="Centre Sanitari Villaquet">
             <span class="nav__brand-text--top">Centre Sanitari</span>
@@ -336,25 +340,27 @@ const jsonLdEntries = [organizationJsonLd, websiteJsonLd, medicalBusinessJsonLd,
           </span>
         </a>
 
-        <button class="search-panel__menu-toggle" id="top-menu-toggle" type="button" aria-label={localeContent.menu} aria-controls="nav-menu" aria-expanded="false">
-          <span></span><span></span><span></span>
-        </button>
-
-        <div class="search-panel__search" aria-label={localeContent.searchLabel} role="search">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="m16 16 5 5"/></svg>
-          <input
-            id="site-search-input"
-            type="search"
-            placeholder={localeContent.searchPlaceholder}
-            aria-label={localeContent.searchPlaceholder}
-            aria-autocomplete="list"
-            aria-expanded="false"
-            aria-controls="site-search-results"
-            autocomplete="off"
-            data-search-index={JSON.stringify(searchIndex)}
-            data-base={localeBase}
-          />
-          <ul id="site-search-results" class="search-panel__results" role="listbox" hidden></ul>
+        <div class="search-panel__controls">
+          <div class="search-panel__search" aria-label={localeContent.searchLabel} role="search">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="m16 16 5 5"/></svg>
+            <input
+              id="site-search-input"
+              type="search"
+              placeholder={localeContent.searchPlaceholder}
+              aria-label={localeContent.searchPlaceholder}
+              aria-autocomplete="list"
+              aria-expanded="false"
+              aria-controls="site-search-results"
+              autocomplete="off"
+              data-search-index={JSON.stringify(searchIndex)}
+              data-base={localeBase}
+            />
+            <ul id="site-search-results" class="search-panel__results" role="listbox" hidden></ul>
+          </div>
+          <ServiceMenu localeBase={localeBase} label={localeContent.services} viewAll={localeContent.viewAll} services={localizedServices} compact />
+          <button class="search-panel__menu-toggle" id="top-menu-toggle" type="button" aria-label={localeContent.menu} aria-controls="nav-menu" aria-expanded="false">
+            <span></span><span></span><span></span>
+          </button>
         </div>
 
         <div class="search-panel__actions">
@@ -378,17 +384,7 @@ const jsonLdEntries = [organizationJsonLd, websiteJsonLd, medicalBusinessJsonLd,
         <ul class="nav__menu" id="nav-menu">
           <li><a href={`${localeBase}#inicio`} class="nav__link">{localeContent.home}</a></li>
           <li class="nav-dropdown">
-            <details>
-              <summary class="nav__link nav-dropdown__summary">{localeContent.services}</summary>
-              <div class="nav-dropdown__menu">
-                <a href={`${localeBase}servicios`} class="nav-dropdown__link">{localeContent.viewAll}</a>
-                {localizedServices.map((service) => (
-                  <a href={`${localeBase}servicios/${service.slug}`} class="nav-dropdown__link">
-                    {service.title}
-                  </a>
-                ))}
-              </div>
-            </details>
+            <ServiceMenu localeBase={localeBase} label={localeContent.services} viewAll={localeContent.viewAll} services={localizedServices} />
           </li>
           <li><a href={`${localeBase}Equipoyservicios`} class="nav__link">{localeContent.team}</a></li>
           <li><a href={`${localeBase}#tecnologia`} class="nav__link">{localeContent.technology}</a></li>
@@ -412,9 +408,6 @@ const jsonLdEntries = [organizationJsonLd, websiteJsonLd, medicalBusinessJsonLd,
           <div class="footer__socials">
             <h4>{localeContent.follow}</h4>
             <div class="footer__social-list">
-              <a href="https://www.youtube.com/@villaquet" target="_blank" rel="noopener noreferrer" aria-label="YouTube">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22.8 8.2a2.94 2.94 0 0 0-2.1-2.1C18.8 5.6 12 5.6 12 5.6s-6.8 0-8.7.5A2.94 2.94 0 0 0 1.2 8.2 30.2 30.2 0 0 0 1 12a30.2 30.2 0 0 0 .2 3.8 2.94 2.94 0 0 0 2.1 2.1c1.9.5 8.7.5 8.7.5s6.8 0 8.7-.5a2.94 2.94 0 0 0 2.1-2.1A30.2 30.2 0 0 0 23 12a30.2 30.2 0 0 0-.2-3.8ZM10 15.5v-7l6 3.5-6 3.5Z"/></svg>
-              </a>
               <a href="https://www.linkedin.com/company/centre-sanitari-villaquet" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.94 8.5A1.56 1.56 0 1 1 6.94 5.4a1.56 1.56 0 0 1 0 3.1ZM5.5 9.9h2.88v8.6H5.5V9.9Zm4.68 0h2.76v1.18h.04c.38-.72 1.31-1.48 2.7-1.48 2.88 0 3.41 1.89 3.41 4.35v4.55h-2.88v-4.26c0-1.01-.02-2.31-1.41-2.31-1.4 0-1.62 1.1-1.62 2.23v4.34H10.18V9.9Z"/></svg>
               </a>

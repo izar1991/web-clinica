@@ -1,5 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import CoverageContact from './CoverageContact.astro';
+import { coverageContactUrl, getCoverageText } from '../i18n/coverage';
 import { contenidoEspecialidades } from '../data/especialidades';
 import { getLocaleContent, getLocaleSeo, getServiceContent } from '../i18n/localized';
 import { mutuas } from '../data/mutuas';
@@ -277,7 +279,7 @@ const isUniqueValueInRow = (row: ClubDifferenceRow, value: string) => {
           <div class="container"><div class="section__header"><span class="section__tag">{content.technology}</span><h2 class="section__title">{content.techTitle}</h2><p class="section__desc">{content.techText}</p></div><div class="tech__grid">{techItems.map(([label, text]) => <article class="tech-card"><div class="tech-card__label">{label}</div><h3>{label === techItems[0][0] ? 'CHISON QBit 7' : 'Universal Vertix'}</h3><p>{text}</p></article>)}</div></div>
         </section>
         <section class="mutuas section" id="mutuas">
-          <div class="container mutuas__inner"><div class="section__header"><span class="section__tag">{content.insurers}</span><h2 class="section__title">{content.insurers}</h2></div><div class="mutuas__content"><ul class="mutuas__grid" aria-label={content.insurers}>{mutuas.map((mutua) => <li class="mutua-card"><img src={`${base}images/mutuas/${mutua.file}`} alt={mutua.name} loading="lazy" /></li>)}</ul><p class="mutuas__note">{content.insurerNotice[1]}</p><a href={`${localeBase}reservar-cita`} class="btn btn--outline">{content.contact}</a></div></div>
+          <div class="container mutuas__inner"><div class="section__header"><span class="section__tag">{content.insurers}</span><h2 class="section__title">{content.insurers}</h2></div><div class="mutuas__content"><ul class="mutuas__grid" aria-label={content.insurers}>{mutuas.map((mutua) => <li class="mutua-card"><img src={`${base}images/mutuas/${mutua.file}`} alt={mutua.name} loading="lazy" /></li>)}</ul><p class="mutuas__note">{content.insurerNotice[1]}</p><a href={coverageContactUrl(localeBase)} class="btn btn--outline">{getCoverageText(locale)[0]}</a></div></div>
         </section>
         <section class="club section section--dark" id="club">
           <div class="container club__wrapper"><div class="club__header"><span class="section__tag section__tag--light">{content.club}</span><h2 class="section__title section__title--light">{content.clubTitle}</h2><p>{content.clubText}</p></div><div class="club__plans">{planItems.map(([name, audience], index) => <article class={`club__plan ${index === 0 ? 'club__plan--featured' : ''}`}><div class="club__plan-head"><div class="club__plan-icon" aria-hidden="true">{index === 0 ? '👤' : index === 1 ? '⚡' : '🌿'}</div><span class="club__plan-badge">{name}</span></div><h3>{content.club} {name}</h3><p class="club__plan-audience">{audience}</p><ul class="club__plan-list">{clubCardBenefits[index].map((benefit) => <li>{benefit}</li>)}</ul><a href={`${localeBase}ClubCSV#${index === 0 ? 'general' : index === 1 ? 'sport' : 'senior'}`} class="btn btn--light">{content.viewDetails}</a></article>)}</div><div class="club__actions"><a href={`${localeBase}ClubCSV`} class="btn btn--outline btn--outline-light">{content.viewAll}</a></div></div>
@@ -298,7 +300,7 @@ const isUniqueValueInRow = (row: ClubDifferenceRow, value: string) => {
     {page === 'team' && (
       <>
         <section class="specialties-page__hero"><div class="container"><span class="section__tag">{content.team}</span><h1 class="section__title">{content.teamTitle}</h1><p class="section__desc">{content.appointmentText}</p></div></section>
-        <section class="team section"><div class="container"><div class="team__grid">{localizedProfessionals.map((professional) => <article class="doctor-card"><div class="doctor-card__header"><div class="doctor-card__avatar"><img src={professional.image} alt={professional.nombre} /></div><div><h3>{professional.nombre}</h3><p class="doctor-card__role">{professional.role}</p></div></div><p class="doctor-card__specialty">{content.specialty}: {serviceList.find((item) => item.slug === professional.especialidad)?.title}</p><p class="doctor-card__bio">{professional.bio}</p></article>)}</div></div></section>
+        <section class="team section"><div class="container"><div class="team__grid">{localizedProfessionals.map((professional) => <article class="doctor-card" id={professional.id}><div class="doctor-card__header"><div class="doctor-card__avatar"><img src={professional.image} alt={professional.nombre} /></div><div><h3>{professional.nombre}</h3><p class="doctor-card__role">{professional.role}</p></div></div><p class="doctor-card__specialty">{content.specialty}: {serviceList.find((item) => item.slug === professional.especialidad)?.title}</p><p class="doctor-card__bio">{professional.bio}</p></article>)}</div></div></section>
       </>
     )}
 
@@ -314,7 +316,7 @@ const isUniqueValueInRow = (row: ClubDifferenceRow, value: string) => {
     {page === 'appointment' && (
       <>
         <section class="reservation-page__hero"><div class="container reservation-page__intro"><span class="section__tag">{content.book}</span><h1 class="section__title">{content.appointment}</h1><p class="section__desc">{content.appointmentText}</p></div></section>
-        <section class="container reservation-page__grid"><div class="reservation-widget"><div class="reservation-widget__header"><span class="section__tag">{content.book}</span><h2>{content.appointment}</h2></div><div class="reservation-widget__wrapper"><iframe id="ifrModuloCitaonlineVisualizacion" title={`${content.book} Centre Sanitari Villaquet`} src="https://citaonline.dricloud.net/?URL=dricloud_centresanitarivillaquet_21026811" data-base-src="https://citaonline.dricloud.net/?URL=dricloud_centresanitarivillaquet_21026811" width="100%" height="600" loading="lazy"></iframe></div></div><div class="reservation-page__help"><h3>{content.contact}</h3><p>{content.appointmentText}</p><a href="tel:877643360" class="btn btn--primary">877 643 360</a></div></section>
+        <section class="container reservation-page__grid"><div class="reservation-widget"><div class="reservation-widget__header"><span class="section__tag">{content.book}</span><h2>{content.appointment}</h2></div><div class="reservation-widget__wrapper"><iframe id="ifrModuloCitaonlineVisualizacion" title={`${content.book} Centre Sanitari Villaquet`} src="https://citaonline.dricloud.net/?URL=dricloud_centresanitarivillaquet_21026811" data-base-src="https://citaonline.dricloud.net/?URL=dricloud_centresanitarivillaquet_21026811" width="100%" height="600" loading="lazy"></iframe></div></div><CoverageContact locale={locale} /></section>
         <script is:inline>
           (function () {
             const iframe = document.getElementById('ifrModuloCitaonlineVisualizacion');

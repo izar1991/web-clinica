@@ -63,7 +63,7 @@ const services = {
     'de-DE': ['Podologie', 'Kompetente Fußversorgung für bessere Beweglichkeit und mehr Komfort.'],
     'fr-FR': ['Podologie', 'Soins spécialisés des pieds pour améliorer la mobilité et le confort.'],
     'zh-CN': ['足病科', '专业足部护理，改善行动能力和舒适度。'],
-    ar: ['طب足 القدم', 'رعاية متخصصة للقدم لتحسين الحركة والراحة.'],
+    ar: ['طب القدم', 'رعاية متخصصة للقدم لتحسين الحركة والراحة.'],
   },
   enfermeria: {
     es: ['Enfermería', 'Extracciones, controles y seguimiento clínico cercano.'],
