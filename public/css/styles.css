@@ -2490,6 +2490,8 @@ body.is-scrolled .search-panel__inner {
 .doctor-card__avatar {
   width: 132px;
   height: 132px;
+  flex-shrink: 0;
+  aspect-ratio: 1;
   margin: 0 auto 1rem;
   background: transparent;
   color: #fff;
@@ -2508,6 +2510,7 @@ body.is-scrolled .search-panel__inner {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: top center;
   display: block;
   border-radius: 18px;
   background: transparent;
@@ -2519,6 +2522,16 @@ body.is-scrolled .search-panel__inner {
   align-items: center;
   gap: 1rem;
   margin-bottom: 1rem;
+}
+
+.doctor-card__header .doctor-card__avatar {
+  width: 88px;
+  height: 88px;
+  margin: 0;
+}
+
+.doctor-card__header > div:not(.doctor-card__avatar) {
+  min-width: 0;
 }
 
 .doctor-card h3 {
