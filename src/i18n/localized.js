@@ -157,7 +157,7 @@ const professionalDetails = {
     'meritxell-paredes': { role: 'Medicina', bio: 'Doctora amb experiència en atenció primària i una visió integral del benestar, basada en la seguretat, la confiança i el tractament personalitzat.' },
     'calipso-del-pino': { role: 'Infermeria', bio: 'Infermera amb experiència en extraccions, consultes, urgències, control de tractaments i suport en procediments diagnòstics.' },
     'iliane-casanova-ramos': { role: 'Infermeria dermoestètica', bio: 'Infermera especialitzada en dermoestètica, amb un enfocament personalitzat, segur i natural per a la cura i el benestar de la pell.' },
-    'carolina-labrador': { role: 'Medicina general', bio: 'Metgessa amb formació integral en medicina familiar i atenció primària. Especialista en diagnòstic clínic, seguiment personalitzat i cura preventiva per a totes les edats. Ofereix una atenció propera, accessible i basada en la confiança del pacient.' },
+    'carolina-labrador': { role: 'Medicina general · Diagnòstic per la imatge', bio: 'Metgessa cirurgiana amb formació integral en medicina familiar, atenció primària i diagnòstic ecogràfic. Disposa de Diplomat en Ecografia Integral i Ecofast, Curs d’Ecografia Pulmonar, Diplomat en Medicina Estètica i Diplomat en Teràpia Neural.' },
   },
   'en-GB': {
     'jaime-paredes': { role: 'Medical director · General medicine · Urgent care', bio: 'More than 25 years of experience in urgent care and general medicine, specialising in primary care, clinical diagnosis and complex treatment coordination.' },
@@ -171,7 +171,7 @@ const professionalDetails = {
     'didac-melero': { role: 'Podiatry', bio: 'Podiatry specialist with training in diagnostic imaging, nuclear medicine and forefoot surgery at the universities of Barcelona and Manresa.' },
     'meritxell-paredes': { role: 'Medicine', bio: 'Doctor with primary care experience and a whole-person approach based on safety, trust, professional precision and personalised treatment.' },
     'calipso-del-pino': { role: 'Nursing', bio: 'Nurse experienced in sample collection, consultations, urgent care, treatment monitoring and support during diagnostic procedures.' },
-    'carolina-labrador': { role: 'General medicine', bio: 'Doctor with comprehensive training in family medicine and primary care. Specialist in clinical diagnosis, personalised follow-up and preventive care for all ages. Offers close, accessible care based on patient trust and safety.' },
+    'carolina-labrador': { role: 'General medicine · Diagnostic imaging', bio: 'Medical doctor trained in family medicine, primary care and diagnostic ultrasound, holding diplomas in Comprehensive & E-FAST Ultrasound, Lung Ultrasound, Aesthetic Medicine and Neural Therapy. Provides clinical diagnosis, ultrasound scans and preventive care.' },
   },
   'de-DE': {
     'jaime-paredes': { role: 'Medizinischer Direktor · Allgemeinmedizin · Notfallversorgung', bio: 'Mehr als 25 Jahre Erfahrung in Notfallversorgung und Allgemeinmedizin, mit Schwerpunkt auf Primärversorgung, klinischer Diagnostik und der Koordination komplexer Behandlungen.' },
@@ -183,7 +183,7 @@ const professionalDetails = {
     'didac-melero': { role: 'Podologie', bio: 'Podologe mit Ausbildung in bildgebender Diagnostik, Nuklearmedizin und Vorfußchirurgie an den Universitäten Barcelona und Manresa.' },
     'meritxell-paredes': { role: 'Medizin', bio: 'Ärztin mit Erfahrung in der Primärversorgung und einem ganzheitlichen Ansatz, der auf Sicherheit, Vertrauen und individueller Behandlung beruht.' },
     'calipso-del-pino': { role: 'Krankenpflege', bio: 'Pflegefachkraft mit Erfahrung in Blutentnahmen, Sprechstunden, Notfallversorgung, Behandlungskontrollen und diagnostischer Assistenz.' },
-    'carolina-labrador': { role: 'Allgemeinmedizin', bio: 'Ärztin mit umfassender Ausbildung in Familienmedizin und Primärversorgung. Spezialistin in klinischer Diagnostik, personalisierten Nachuntersuchungen und präventiver Betreuung für alle Altersgruppen. Bietet eine vertraute, zugängliche Betreuung auf Basis von Patientensicherheit.' },
+    'carolina-labrador': { role: 'Allgemeinmedizin · Bildgebende Diagnostik', bio: 'Ärztin mit umfassender Ausbildung in Familienmedizin, Primärversorgung und Ultraschalldiagnostik (Diplom in Umfassender Sonographie & Ecofast, Lungensonographie, Ästhetische Medizin und Neuraltherapie).' },
   },
   'fr-FR': {
     'jaime-paredes': { role: 'Directeur médical · Médecine générale · Urgences', bio: 'Plus de 25 ans d’expérience en urgences et médecine générale, avec une expertise en soins primaires, diagnostic clinique et coordination des traitements complexes.' },
@@ -196,7 +196,7 @@ const professionalDetails = {
     'didac-melero': { role: 'Podologie', bio: 'Spécialiste en podologie, formé en imagerie diagnostique, médecine nucléaire et chirurgie de l’avant-pied aux universités de Barcelone et de Manresa.' },
     'meritxell-paredes': { role: 'Médecine', bio: 'Médecin expérimentée en soins primaires, avec une approche globale fondée sur la sécurité, la confiance, la précision et un traitement personnalisé.' },
     'calipso-del-pino': { role: 'Soins infirmiers', bio: 'Infirmière expérimentée en prélèvements, consultations, urgences, suivi des traitements et assistance aux procédures diagnostiques.' },
-    'carolina-labrador': { role: 'Médecine générale', bio: 'Médecin ayant une formation complète en médecine familiale et soins primaires. Spécialiste en diagnostic clinique, suivi personnalisé et soins préventifs pour tous les âges. Offre une prise en charge proche, accessible et basée sur la confiance et la sécurité du patient.' },
+    'carolina-labrador': { role: 'Médecine générale · Imagerie médicale', bio: 'Médecin formée en médecine familiale, soins primaires et échographie diagnostique (diplôme d’échographie intégrale et Ecofast, échographie pulmonaire, médecine esthétique et thérapie neurale).' },
   },
   'zh-CN': {
     'jaime-paredes': { role: '医疗主任 · 全科医疗 · 急诊护理', bio: '拥有超过 25 年急诊和全科医疗经验，专长于初级医疗、临床诊断和复杂治疗协调。' },
@@ -208,7 +208,7 @@ const professionalDetails = {
     'didac-melero': { role: '足病科', bio: '足病专家，接受过诊断影像、核医学和前足手术培训，培训经历来自巴塞罗那和曼雷萨的大学。' },
     'meritxell-paredes': { role: '医学', bio: '具有初级医疗经验的医生，以安全、信任、专业精准和个性化治疗为基础，提供全方位健康服务。' },
     'calipso-del-pino': { role: '护理', bio: '护士，擅长采样、门诊、急诊护理、治疗监测和诊断操作支持。' },
-    'carolina-labrador': { role: '全科医学', bio: '医生，拥有家庭医学和初级保健的综合培训。临床诊断、个性化随访和各年龄段预防护理专家。提供基于患者信任和安全的亲近、易获得的医疗保健。' },
+    'carolina-labrador': { role: '全科医学 · 影像诊断', bio: '全科医师，拥有综合超声与 Ecofast 文凭、肺部超声课程、医学美容文凭及神经疗法文凭，提供全科诊疗、超声检查及个性化预防护理。' },
   },
   ar: {
     'jaime-paredes': { role: 'المدير الطبي · الطب العام · الرعاية العاجلة', bio: 'أكثر من 25 عاماً من الخبرة في الرعاية العاجلة والطب العام، مع تخصص في الرعاية الأولية والتشخيص السريري وتنسيق العلاجات المعقدة.' },
@@ -220,7 +220,7 @@ const professionalDetails = {
     'didac-melero': { role: 'طب القدم', bio: 'متخصص في طب القدم والتصوير التشخيصي والطب النووي وجراحة مقدمة القدم، مع تدريب في جامعتي برشلونة ومانريسا.' },
     'meritxell-paredes': { role: 'الطب', bio: 'طبيبة تتمتع بخبرة في الرعاية الأولية ونهج شامل قائم على السلامة والثقة والدقة المهنية والعلاج الشخصي.' },
     'calipso-del-pino': { role: 'التمريض', bio: 'ممرضة تتمتع بخبرة في سحب العينات والاستشارات والرعاية العاجلة ومتابعة العلاجات ودعم الإجراءات التشخيصية.' },
-    'carolina-labrador': { role: 'الطب العام', bio: 'طبيبة تتمتع بتدريب شامل في طب الأسرة والرعاية الأولية. متخصصة في التشخيص السريري والمتابعة الشخصية والرعاية الوقائية لجميع الأعمار. تقدم رعاية قريبة وسهلة الوصول بناءً على ثقة المريض وسلامته.' },
+    'carolina-labrador': { role: 'الطب العام · التصوير التشخيصي', bio: 'طبيبة متخصصة في طب الأسرة والتصوير بالموجات فوق الصوتية، حاصلة على دبلوم الإيكو الشامل وإيكوفاست، دورة إيكو الرئة، ودبلوم الطب التجميلي والعلاج العصبي.' },
   },
 };
 
@@ -258,49 +258,49 @@ const homeDetails = {
   es: {
     why: [['Profesionales cualificados', 'Equipo con experiencia clínica y atención cercana, rigurosa y personalizada.'], ['Instalaciones punteras', 'Tecnología moderna para facilitar un diagnóstico ágil y seguro.'], ['Salud integral', 'Especialidades y servicios coordinados para cuidar de toda la familia.']],
     tech: [['Ecografía', 'Ecógrafo Doppler color CHISON QBit 7 con alta definición, ecografía 4D y elastografía.'], ['Radiología', 'Sistema Universal Vertix digitalizado para estudios generales y traumatológicos.']],
-    insurerNotice: ['Próximamente nuevas colaboraciones', 'Estamos ampliando nuestra red de mutuas y seguros colaboradores.'],
+    insurerNotice: ['Cobertura de mutuas', 'La cobertura depende de tu póliza y del servicio solicitado. No trabajamos con el colectivo ISFAS en ninguna mutua; consulta tu cobertura antes de reservar.'],
     plans: [['General', 'Ideal para adultos y familias.', 'Desde 35 € / mes'], ['Sport', 'Para personas activas y deportistas.', 'Desde 40 € / mes'], ['Senior (+60)', 'Para mayores de 60 años.', 'Desde 35 € / mes']],
     address: 'Carrer Molí del Blanquet, 24, baixos', city: 'El Vilarenc, 43820 Calafell, Tarragona', phone: 'Teléfono', email: 'Email', hoursLabel: 'Horario', map: 'Ubicación Centre Sanitari Villaquet', online: 'Reserva tu cita online', onlineText: 'Completa tus datos en nuestra página de reserva dedicada.'
   },
   ca: {
     why: [['Professionals qualificats', 'Equip amb experiència clínica i atenció propera, rigorosa i personalitzada.'], ['Instal·lacions capdavanteres', 'Tecnologia moderna per facilitar un diagnòstic àgil i segur.'], ['Salut integral', 'Especialitats i serveis coordinats per cuidar de tota la família.']],
     tech: [['Ecografia', 'Ecògraf Doppler color CHISON QBit 7 amb alta definició, ecografia 4D i elastografia.'], ['Radiologia', 'Sistema Universal Vertix digitalitzat per a estudis generals i traumatològics.']],
-    insurerNotice: ['Properament, noves col·laboracions', 'Estem ampliant la nostra xarxa de mútues i assegurances col·laboradores.'],
+    insurerNotice: ['Cobertura de mútues', 'La cobertura depèn de la teva pòlissa i del servei sol·licitat. No treballem amb el col·lectiu ISFAS en cap mútua; consulta la cobertura abans de reservar.'],
     plans: [['General', 'Ideal per a adults i famílies.', 'Des de 35 € / mes'], ['Sport', 'Per a persones actives i esportistes.', 'Des de 40 € / mes'], ['Sènior (+60)', 'Per a majors de 60 anys.', 'Des de 35 € / mes']],
     address: 'Carrer Molí del Blanquet, 24, baixos', city: 'El Vilarenc, 43820 Calafell, Tarragona', phone: 'Telèfon', email: 'Email', hoursLabel: 'Horari', map: 'Ubicació Centre Sanitari Villaquet', online: 'Reserva la teva visita en línia', onlineText: 'Completa les teves dades a la nostra pàgina de reserva dedicada.'
   },
   'en-GB': {
     why: [['Qualified professionals', 'An experienced team providing close, rigorous and personalised care.'], ['Leading facilities', 'Modern technology to support fast and safe diagnosis.'], ['Whole-person care', 'Coordinated specialties and services for the whole family.']],
     tech: [['Ultrasound', 'CHISON QBit 7 colour Doppler ultrasound with high definition, 4D imaging and elastography.'], ['Radiology', 'Digital Universal Vertix system for general and trauma examinations.']],
-    insurerNotice: ['New partnerships coming soon', 'We are expanding our network of collaborating insurers.'],
+    insurerNotice: ['Insurance coverage', 'Coverage depends on your policy and the requested service. We do not accept ISFAS policies under any insurer; please confirm your coverage before booking.'],
     plans: [['General', 'Ideal for adults and families.', 'From €35 / month'], ['Sport', 'For active people and athletes.', 'From €40 / month'], ['Senior (+60)', 'For people aged over 60.', 'From €35 / month']],
     address: 'Carrer Molí del Blanquet, 24, baixos', city: 'El Vilarenc, 43820 Calafell, Tarragona', phone: 'Telephone', email: 'Email', hoursLabel: 'Opening hours', map: 'Centre location', online: 'Book your appointment online', onlineText: 'Complete your details on our dedicated booking page.'
   },
   'de-DE': {
     why: [['Qualifizierte Fachkräfte', 'Ein erfahrenes Team mit persönlicher, sorgfältiger und individueller Betreuung.'], ['Moderne Einrichtungen', 'Moderne Technologie für eine schnelle und sichere Diagnostik.'], ['Ganzheitliche Gesundheit', 'Koordinierte Fachbereiche und Leistungen für die ganze Familie.']],
     tech: [['Ultraschall', 'Farbdoppler-Ultraschall CHISON QBit 7 mit hoher Auflösung, 4D-Ultraschall und Elastografie.'], ['Radiologie', 'Digitales Universal-Vertix-System für allgemeine und traumatologische Untersuchungen.']],
-    insurerNotice: ['Neue Kooperationen folgen in Kürze', 'Wir erweitern unser Netzwerk kooperierender Versicherungen.'],
+    insurerNotice: ['Versicherungsdeckung', 'Die Kostenübernahme hängt von Ihrer Police und der gewünschten Leistung ab. Wir arbeiten bei keinem Versicherer mit dem Kollektiv ISFAS zusammen; bitte prüfen Sie Ihren Schutz vor der Buchung.'],
     plans: [['Allgemein', 'Ideal für Erwachsene und Familien.', 'Ab 35 € / Monat'], ['Sport', 'Für aktive Menschen und Sportler.', 'Ab 40 € / Monat'], ['Senior (+60)', 'Für Menschen über 60.', 'Ab 35 € / Monat']],
     address: 'Carrer Molí del Blanquet, 24, baixos', city: 'El Vilarenc, 43820 Calafell, Tarragona', phone: 'Telefon', email: 'E-Mail', hoursLabel: 'Öffnungszeiten', map: 'Standort des Zentrums', online: 'Termin online buchen', onlineText: 'Füllen Sie Ihre Daten auf unserer Buchungsseite aus.'
   },
   'fr-FR': {
     why: [['Professionnels qualifiés', 'Une équipe expérimentée pour un accompagnement proche, rigoureux et personnalisé.'], ['Installations modernes', 'Une technologie actuelle pour un diagnostic rapide et sûr.'], ['Santé globale', 'Des spécialités et services coordonnés pour toute la famille.']],
     tech: [['Échographie', 'Échographe Doppler couleur CHISON QBit 7 avec haute définition, échographie 4D et élastographie.'], ['Radiologie', 'Système Universal Vertix numérique pour les examens généraux et traumatologiques.']],
-    insurerNotice: ['De nouvelles collaborations prochainement', 'Nous développons notre réseau d’assurances partenaires.'],
+    insurerNotice: ['Couverture d’assurance', 'La prise en charge dépend de votre contrat et du service demandé. Nous ne travaillons pas avec le régime ISFAS auprès d’aucune mutuelle ; veuillez confirmer votre couverture avant de réserver.'],
     plans: [['Général', 'Idéal pour les adultes et les familles.', 'À partir de 35 € / mois'], ['Sport', 'Pour les personnes actives et les sportifs.', 'À partir de 40 € / mois'], ['Senior (+60)', 'Pour les personnes de plus de 60 ans.', 'À partir de 35 € / mois']],
     address: 'Carrer Molí del Blanquet, 24, baixos', city: 'El Vilarenc, 43820 Calafell, Tarragona', phone: 'Téléphone', email: 'E-mail', hoursLabel: 'Horaires', map: 'Localisation du centre', online: 'Prenez rendez-vous en ligne', onlineText: 'Complétez vos informations sur notre page de rendez-vous.'
   },
   'zh-CN': {
     why: [['专业医疗团队', '经验丰富的团队，为您提供贴心、严谨和个性化的护理。'], ['先进设施', '现代化技术支持快速、安全的诊断。'], ['全方位健康服务', '协调的专科和服务，守护全家健康。']],
     tech: [['超声检查', 'CHISON QBit 7 彩色多普勒超声，支持高清、四维超声和弹性成像。'], ['放射科', 'Universal Vertix 数字化系统，适用于常规和创伤检查。']],
-    insurerNotice: ['新的合作即将推出', '我们正在扩大合作保险机构网络。'],
+    insurerNotice: ['保险覆盖说明', '报销范围取决于您的保单及所选项目。本中心不接受任何保险公司旗下的 ISFAS 计划，请在预约前确认您的保障范围。'],
     plans: [['普通计划', '适合成人和家庭。', '每月 35 欧元起'], ['运动计划', '适合积极生活和运动人群。', '每月 40 欧元起'], ['长者计划（60岁以上）', '适合 60 岁以上人士。', '每月 35 欧元起']],
     address: 'Carrer Molí del Blanquet, 24, baixos', city: 'El Vilarenc, 43820 Calafell, Tarragona', phone: '电话', email: '电子邮箱', hoursLabel: '服务时间', map: '中心位置', online: '在线预约就诊', onlineText: '请在我们的预约页面填写您的信息。'
   },
   ar: {
     why: [['متخصصون مؤهلون', 'فريق ذو خبرة يقدم رعاية قريبة ودقيقة وشخصية.'], ['مرافق متقدمة', 'تقنيات حديثة لدعم تشخيص سريع وآمن.'], ['رعاية صحية شاملة', 'تخصصات وخدمات منسقة للعناية بالعائلة بأكملها.']],
     tech: [['التصوير بالموجات فوق الصوتية', 'جهاز CHISON QBit 7 دوبلر ملون بدقة عالية وتصوير رباعي الأبعاد وإلاستوغرافيا.'], ['الأشعة', 'نظام Universal Vertix الرقمي للفحوصات العامة وفحوصات الإصابات.']],
-    insurerNotice: ['شراكات جديدة قريباً', 'نعمل على توسيع شبكة شركات التأمين المتعاونة معنا.'],
+    insurerNotice: ['تغطية التأمين', 'تعتمد التغطية على وثيقة التأمين والخدمة المطلوبة. لا يتعامل المركز مع نظام ISFAS في أي شركة تأمين؛ يرجى التحقق من تغطيتك قبل الحجز.'],
     plans: [['عام', 'مثالي للبالغين والعائلات.', 'ابتداءً من 35 يورو / شهر'], ['رياضي', 'للأشخاص النشطين والرياضيين.', 'ابتداءً من 40 يورو / شهر'], ['كبار السن (+60)', 'للأشخاص الذين تزيد أعمارهم عن 60 عاماً.', 'ابتداءً من 35 يورو / شهر']],
     address: 'Carrer Molí del Blanquet, 24, baixos', city: 'El Vilarenc, 43820 Calafell, Tarragona', phone: 'الهاتف', email: 'البريد الإلكتروني', hoursLabel: 'ساعات العمل', map: 'موقع المركز', online: 'احجز موعدك عبر الإنترنت', onlineText: 'أكمل بياناتك في صفحة الحجز المخصصة.'
   },
