@@ -88,6 +88,12 @@ const comparisonRows = [
     senior: 'Bàsica + Vitamina D, PSA, Filtrat Glomerular i TSH/T3/T4',
   },
   {
+    concept: 'Revisió ginecològica anual',
+    general: 'Inclosa (Citologia + Ecografia + Visita)',
+    sport: 'Especialitats: 50 €',
+    senior: 'Especialitats: 50 €',
+  },
+  {
     concept: 'Fisioteràpia inclosa',
     general: '5 sessions (45\') / any',
     sport: '10 sessions (30\') / any',
@@ -158,13 +164,24 @@ const isUniqueValueInRow = (row: { general: string; sport: string; senior: strin
               </div>
 
               <h2>{plan.name}</h2>
+              <p class="club-page__price">
+                <strong>{plan.annual}</strong>
+                <span>o {plan.monthly} · Permanència 1 any</span>
+              </p>
               <p class="club-page__audience">{plan.audience}</p>
 
               <ul class="club-page__list">
                 {plan.benefits.map((benefit) => <li>{benefit}</li>)}
               </ul>
 
-              <a href={`${localeBase}reservar-cita`} class="btn btn--primary btn--full">Sol·licitar informació</a>
+              <a
+                href={`https://wa.me/34877643360?text=${encodeURIComponent(`Hola, vull informació sobre ${plan.name}`)}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn--primary btn--full"
+              >
+                Sol·licitar informació per WhatsApp
+              </a>
             </article>
           ))}
         </div>

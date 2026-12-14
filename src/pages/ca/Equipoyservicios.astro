@@ -11,7 +11,7 @@ const professionals = professionalsCa as Record<string, { role: string; bio: str
 const profesionalesAgrupados = especialidades
   .map((especialidad) => ({
     ...especialidad,
-    profesionales: profesionales.filter((profesional) => profesional.especialidad === especialidad.slug),
+    profesionales: profesionales.filter((profesional) => (profesional.especialidades || [profesional.especialidad]).includes(especialidad.slug)),
   }))
   .filter((especialidad) => especialidad.profesionales.length > 0);
 ---
@@ -41,10 +41,10 @@ const profesionalesAgrupados = especialidades
 
             <div class="team__grid">
               {grupo.profesionales.map((profesional) => (
-                <article class="doctor-card" id={profesional.id}>
+                <article class="doctor-card" id={grupo.slug === profesional.especialidad ? profesional.id : undefined}>
                   <div class="doctor-card__header">
                     <div class="doctor-card__avatar">
-                      <img src={profesional.image} alt={profesional.nombre} />
+                      <img src={profesional.image} alt={profesional.nombre} width="72" height="72" loading="lazy" decoding="async" />
                     </div>
                     <div>
                       <h3>{profesional.nombre}</h3>

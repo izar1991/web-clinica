@@ -19,6 +19,10 @@ const serviceContent: Record<string, { title: string; description: string }> = {
     title: 'Dermatología',
     description: 'Diagnóstico y tratamiento de patologías cutáneas con enfoque preventivo.',
   },
+  traumatologia: {
+    title: 'Traumatología',
+    description: 'Valoración y tratamiento de fracturas, lesiones articulares y aparato locomotor.',
+  },
   'aparato-digestivo': {
     title: 'Aparato Digestivo',
     description: 'Gastroenterología, hepatología, endoscopia digestiva avanzada, ecografía y fibroscan en Calafell.',
@@ -38,6 +42,10 @@ const serviceContent: Record<string, { title: string; description: string }> = {
   enfermeria: {
     title: 'Enfermería',
     description: 'Extracciones, seguimiento clínico y coordinación asistencial.',
+  },
+  estetica: {
+    title: 'Medicina Estética y Dermoestética',
+    description: 'Neuromoduladores, tratamientos faciales Zemits y Dermapen, inyectables, PRP estético y depilación láser.',
   },
   'diagnostico-por-imagen': {
     title: 'Diagnóstico por imagen',
@@ -85,7 +93,7 @@ const serviceContent: Record<string, { title: string; description: string }> = {
                 <span>Horario de atención</span>
               </div>
               <div class="hero__stat">
-                <strong>+10</strong>
+                <strong>{especialidades.length}</strong>
                 <span>Especialidades</span>
               </div>
               <div class="hero__stat">
@@ -169,7 +177,7 @@ const serviceContent: Record<string, { title: string; description: string }> = {
               <a href={`${base}Equipoyservicios#${profesional.id}`} class="doctor-card doctor-card--link" aria-label={`Ir al perfil de ${profesional.nombre}`}>
                 <div class="doctor-card__header">
                   <div class="doctor-card__avatar">
-                    <img src={profesional.image} alt={profesional.nombre} />
+                    <img src={profesional.image} alt={profesional.nombre} width="72" height="72" loading="lazy" decoding="async" />
                   </div>
                   <div>
                     <h3>{profesional.nombre}</h3>
@@ -225,7 +233,7 @@ const serviceContent: Record<string, { title: string; description: string }> = {
           <ul class="mutuas__grid" aria-label="Mutuas y seguros colaboradores">
             {mutuas.map((mutua) => <li class="mutua-card"><img src={`${base}images/mutuas/${mutua.file}`} alt={mutua.name} loading="lazy" /></li>)}
           </ul>
-          <p class="mutuas__note">Consulta la cobertura de tu seguro antes de reservar.</p>
+          <p class="mutuas__note">La cobertura depende de tu póliza y del servicio solicitado. No trabajamos con el colectivo ISFAS en ninguna mutua; consulta tu cobertura antes de reservar.</p>
           <a href={coverageContactUrl(base)} class="btn btn--outline">{getCoverageText('es')[0]}</a>
         </div>
       </div>
@@ -246,6 +254,7 @@ const serviceContent: Record<string, { title: string; description: string }> = {
               <span class="club__plan-badge">General</span>
             </div>
             <h3>Club CSV General</h3>
+            <p class="club__plan-price"><strong>390 € / año</strong> · 35 € / mes</p>
             <p class="club__plan-audience">Ideal para adultos y familias que buscan salud, prevención y atención completa.</p>
             <ul class="club__plan-list">
               <li>Medicina General</li>
@@ -264,6 +273,7 @@ const serviceContent: Record<string, { title: string; description: string }> = {
               <span class="club__plan-badge club__plan-badge--soft">Sport</span>
             </div>
             <h3>Club CSV Sport</h3>
+            <p class="club__plan-price"><strong>449 € / año</strong> · 40 € / mes</p>
             <p class="club__plan-audience">Pensado para personas activas y deportistas que quieren rendimiento y recuperación.</p>
             <ul class="club__plan-list">
               <li>Medicina General</li>
@@ -281,6 +291,7 @@ const serviceContent: Record<string, { title: string; description: string }> = {
               <span class="club__plan-badge club__plan-badge--warm">Senior</span>
             </div>
             <h3>Club CSV Senior (+60)</h3>
+            <p class="club__plan-price"><strong>390 € / año</strong> · 35 € / mes</p>
             <p class="club__plan-audience">Diseñado para mayores de 60 años con atención preventiva y bienestar integral.</p>
             <ul class="club__plan-list">
               <li>Medicina General</li>
@@ -356,6 +367,7 @@ const serviceContent: Record<string, { title: string; description: string }> = {
           <p>La solicitud se realiza en una página dedicada para que puedas completar tus datos sin distraerte del resto de la web.</p>
           <div class="contact__cta-actions">
             <a href={`${base}reservar-cita`} class="btn btn--primary">Reservar cita</a>
+            <a href="https://wa.me/34877643360" target="_blank" rel="noopener noreferrer" class="btn btn--outline">WhatsApp</a>
             <a href="tel:877643360" class="btn btn--outline">Llamar ahora</a>
           </div>
         </div>
