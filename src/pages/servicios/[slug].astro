@@ -1,5 +1,6 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import AestheticCatalog from '../../components/AestheticCatalog.astro';
 import { contenidoEspecialidades, profesionales } from '../../data/especialidades';
 
 export async function getStaticPaths() {
@@ -85,6 +86,8 @@ const reservationLink = reservationIdsBySlug[slug || ''] ? `${base}reservar-cita
         </aside>
       </div>
     </section>
+
+    {slug === 'estetica' && <AestheticCatalog locale="es" />}
 
     {profesionalesEspecialidad.length > 0 && (
       <section class="section section--alt">
