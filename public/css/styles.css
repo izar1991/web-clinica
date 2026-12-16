@@ -3072,6 +3072,10 @@ body.is-scrolled .search-panel__inner {
   transition: transform 400ms ease;
 }
 
+.specialty-page__aside-image img {
+  object-position: center 15%;
+}
+
 .specialty-page__media:hover img,
 .specialty-page__aside-image:hover img {
   transform: scale(1.025);

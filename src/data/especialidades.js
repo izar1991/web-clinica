@@ -178,7 +178,7 @@ export const contenidoEspecialidades = {
     subtitle: 'Recuperación funcional, movilidad y bienestar físico.',
     intro: 'La fisioterapia en Calafell es una herramienta esencial para reducir el dolor, recuperar la movilidad y prevenir lesiones. Nuestro equipo trabaja en rehabilitación funcional, dolor musculoesquelético y bienestar físico para mejorar la calidad de vida de cada paciente, tanto en recuperación como en rendimiento.',
     image: `${base}images/clinica/gimnasio-fisioterapia.webp`,
-    asideImage: `${base}images/reels/luciano-rehab-70.webp`,
+    asideImage: `${base}images/servicios/fisioterapia/Lic.Luciano_Ezequiel_Herlein.png`,
     highlights: [
       { title: 'Dolor y movilidad', text: 'Tratamiento del dolor muscular, articular y postural con enfoque terapéutico integral.' },
       { title: 'Rehabilitación', text: 'Recuperación funcional tras intervenciones, traumatismos o procesos de inmovilización.' },
