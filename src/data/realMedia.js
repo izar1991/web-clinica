@@ -228,6 +228,11 @@ export const specialistMeta = {
     reelId: 'luciano-rehab-70',
     espId: '7',
   },
+  'laura-fisioterapia': {
+    group: 'fisio-podo',
+    tagline: { es: 'Fisioterapia neurológica (neurorrehabilitación) y visitas a domicilio', ca: 'Fisioteràpia neurològica (neurorrehabilitació) i visites a domicili', en: 'Neurological physiotherapy & home visits' },
+    espId: '7',
+  },
   'didac-melero': {
     group: 'fisio-podo',
     tagline: { es: 'Biomecánica, plantillas a medida y cirugía del pie', ca: 'Biomecànica, plantilles a mida i cirurgia del peu', en: 'Biomechanics, custom insoles & foot surgery' },
@@ -294,7 +299,7 @@ export const specialtyAccessMode = {
   traumatologia: { type: 'mixed', es: 'Mutuas colaboradoras (sin ISFAS) y privado', ca: 'Mútues col·laboradores (sense ISFAS) i privat', en: 'Partner insurers (excl. ISFAS) & private' },
   'aparato-digestivo': { type: 'mixed', es: 'Mutuas colaboradoras (sin ISFAS) y privado', ca: 'Mútues col·laboradores (sense ISFAS) i privat', en: 'Partner insurers (excl. ISFAS) & private' },
   psicologia: { type: 'mixed', es: 'Mutuas según póliza y sesiones privadas / bonos', ca: 'Mútues segons pòlissa i sessions privades / bons', en: 'Insurers per policy & private sessions' },
-  fisioterapia: { type: 'mixed', es: 'Mutuas colaboradoras, privado y ventajas Club CSV', ca: 'Mútues col·laboradores, privat i avantatges Club CSV', en: 'Partner insurers, private & Club CSV benefits' },
+  fisioterapia: { type: 'mixed', es: 'Mutuas colaboradoras, privado, visitas a domicilio y Club CSV', ca: 'Mútues col·laboradores, privat, visites a domicili i Club CSV', en: 'Partner insurers, private, home visits & Club CSV' },
   podologia: { type: 'mixed', es: 'Mutuas según póliza, privado y ventajas Club CSV', ca: 'Mútues segons pòlissa, privat i avantatges Club CSV', en: 'Insurers per policy, private & Club CSV' },
   enfermeria: { type: 'mixed', es: 'Mutuas colaboradoras (sin ISFAS), Cerba y privado', ca: 'Mútues col·laboradores (sense ISFAS), Cerba i privat', en: 'Partner insurers (excl. ISFAS), Cerba lab & private' },
   estetica: { type: 'private', es: 'Modalidad exclusivamente privada (no cubierta por mutuas)', ca: 'Modalitat exclusivament privada (no coberta per mútues)', en: 'Private care only (not covered by insurers)' },
