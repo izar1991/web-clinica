@@ -1,6 +1,8 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import AestheticCatalog from '../../components/AestheticCatalog.astro';
+import PodologyCatalog from '../../components/PodologyCatalog.astro';
+import { coverageContactUrl } from '../../i18n/coverage';
 import RealReelsSection from '../../components/RealReelsSection.astro';
 import { contenidoEspecialidades, profesionales } from '../../data/especialidades';
 import { specialtyAccessMode } from '../../data/realMedia';
@@ -57,6 +59,16 @@ const serviceJsonLd = {
         professionals={profesionalesEspecialidad}
         professionalsTag="Profesionales"
         professionalsTitle={`Especialistas de ${data.title}`}
+      />
+    ) : slug === 'podologia' ? (
+      <PodologyCatalog
+        locale="es"
+        reservationLink={reservationLink}
+        servicesLink={`${base}servicios`}
+        coverageUrl={coverageContactUrl(base)}
+        professionals={profesionalesEspecialidad}
+        professionalsTag="Especialista en Podología y Biomecánica"
+        professionalsTitle="Dídac Melero · Tu podólogo en Calafell"
       />
     ) : (
       <>
