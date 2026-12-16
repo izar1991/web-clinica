@@ -59,9 +59,9 @@ const RESEND_API_KEY = (process.env.RESEND_API_KEY || '').trim();
 const EMAIL_FROM = (process.env.EMAIL_FROM || 'Centre Sanitari Villaquet <acceso@villaquet.com>').trim();
 const ALLOW_DEV_OTP_PREVIEW = !IS_PROD && process.env.ALLOW_DEV_OTP_PREVIEW !== 'false';
 
-const DATA_DIR = path.resolve(process.env.DATA_DIR || path.join(__dirname, 'data'));
+const DATA_DIR = path.resolve(__dirname, process.env.DATA_DIR || 'data');
 const USERS_FILE = path.join(DATA_DIR, 'users.json');
-const PRICES_FILE = path.resolve(process.env.PRICES_FILE || path.join(DATA_DIR, 'prices.json'));
+const PRICES_FILE = path.resolve(__dirname, process.env.PRICES_FILE || path.join('data', 'prices.json'));
 
 const SESSION_COOKIE = 'vq_session';
 const OAUTH_COOKIE = 'vq_oauth';
