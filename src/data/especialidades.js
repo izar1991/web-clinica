@@ -194,9 +194,9 @@ export const contenidoEspecialidades = {
     cta: 'Reservar fisioterapia',
   },
   podologia: {
-    title: 'Podología en Calafell',
-    subtitle: 'Cuidado experto del pie para una mejor movilidad y calidad de vida.',
-    intro: 'La podología ayuda a prevenir y tratar dolencias del pie y la extremidad inferior, mejorando la movilidad, el confort y la salud de cada paciente. Desde tratamientos conservadores hasta revisiones preventivas, trabajamos para que cada paso sea más cómodo, seguro y saludable.',
+    title: 'Podología, Estudio Biomecánico y Plantillas a Medida en Calafell',
+    subtitle: 'Especialistas en biomecánica deportiva, plantillas personalizadas, quiropodia y cirugía del pie.',
+    intro: 'Nuestra unidad de Podología y Biomecánica en Calafell combina estudio biomecánico de la marcha y carrera, diseño de plantillas a medida para deportistas y uso diario, quiropodia clínica, pie diabético y cirugía de antepié, con apoyo de ecografía, radiología digital y fisioterapia en la misma clínica.',
     image: `${base}images/clinica/consulta-podologia.webp`,
     asideImage: `${base}images/reels/didac-podologia-consulta.webp`,
     highlights: [

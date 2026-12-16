@@ -2,6 +2,7 @@
 import Layout from '../layouts/Layout.astro';
 import AestheticCatalog from './AestheticCatalog.astro';
 import GynecologyCatalog from './GynecologyCatalog.astro';
+import PodologyCatalog from './PodologyCatalog.astro';
 import RealReelsSection from './RealReelsSection.astro';
 import CoverageContact from './CoverageContact.astro';
 import { coverageContactUrl, getCoverageText } from '../i18n/coverage';
@@ -357,6 +358,16 @@ const isUniqueValueInRow = (row: ClubDifferenceRow, value: string) => {
         <GynecologyCatalog
           locale={locale}
           reservationLink={`${localeBase}reservar-cita?esp_id=${serviceReservationIds['ginecologia-obstetricia']}`}
+          servicesLink={`${localeBase}servicios`}
+          coverageUrl={coverageContactUrl(localeBase)}
+          professionals={serviceProfessionals}
+          professionalsTag={content.team}
+          professionalsTitle={`${content.professionalsOf} ${service.title}`}
+        />
+      ) : slug === 'podologia' ? (
+        <PodologyCatalog
+          locale={locale}
+          reservationLink={`${localeBase}reservar-cita?esp_id=${serviceReservationIds['podologia']}`}
           servicesLink={`${localeBase}servicios`}
           coverageUrl={coverageContactUrl(localeBase)}
           professionals={serviceProfessionals}

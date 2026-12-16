@@ -1,0 +1,1259 @@
+---
+import { getPodologyCatalog, podologyInsurers } from '../data/podologia';
+import RealReelsSection from './RealReelsSection.astro';
+
+interface ProfessionalItem {
+  id: string;
+  nombre: string;
+  role: string;
+  bio: string;
+  image: string;
+}
+
+interface Props {
+  locale?: string;
+  reservationLink: string;
+  servicesLink: string;
+  coverageUrl: string;
+  professionals?: ProfessionalItem[];
+  professionalsTag?: string;
+  professionalsTitle?: string;
+}
+
+const {
+  locale = 'es',
+  reservationLink,
+  servicesLink,
+  coverageUrl,
+  professionals = [],
+  professionalsTag = 'Especialista',
+  professionalsTitle = 'Tu podólogo en Calafell',
+} = Astro.props;
+
+const base = (import.meta.env.BASE_URL || '/').replace(/\/?$/, '/');
+const catalog = getPodologyCatalog(locale);
+const waBase = 'https://wa.me/34877643360?text=';
+const localeBase = servicesLink.replace(/servicios\/?$/, '');
+const clubSportUrl = `${localeBase}ClubCSV#sport`;
+---
+
+<div class="pod-page" lang={catalog.lang} dir={catalog.dir}>
+  <section class="pod-hero">
+    <div class="container pod-hero__grid">
+      <div class="pod-hero__copy">
+        <span class="pod-hero__badge">{catalog.heroBadge}</span>
+        <h1 class="section__title pod-hero__title">{catalog.heroTitle}</h1>
+        <p class="pod-hero__desc">{catalog.heroSubtitle}</p>
+
+        <div class="pod-hero__actions">
+          <a href={reservationLink} class="btn btn--light">{catalog.heroCtaPrimary}</a>
+          <a
+            href={`${waBase}${encodeURIComponent(catalog.heroWhatsappText)}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn--outline-light"
+          >
+            {catalog.heroCtaWhatsapp}
+          </a>
+          <a href="#deportistas-plantillas" class="pod-hero__anchor">
+            {catalog.heroCtaSports} ↓
+          </a>
+        </div>
+
+        <ul class="pod-hero__trust">
+          {catalog.heroTrust.map((item) => (
+            <li>
+              <span class="pod-hero__check" aria-hidden="true">✓</span>
+              <span>{item}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <a href={`#${catalog.heroSpecialist.id}`} class="pod-hero__specialist">
+        <div class="pod-hero__photo">
+          <img
+            src={catalog.heroSpecialist.image}
+            alt={catalog.heroSpecialist.name}
+            width="675"
+            height="900"
+            fetchpriority="high"
+            decoding="async"
+          />
+        </div>
+        <div class="pod-hero__specialist-body">
+          <span class="pod-hero__specialist-badge">{catalog.heroSpecialist.badge}</span>
+          <strong>{catalog.heroSpecialist.name}</strong>
+          <span class="pod-hero__specialist-role">{catalog.heroSpecialist.role}</span>
+          <span class="pod-hero__specialist-cred">{catalog.heroSpecialist.credentials}</span>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <nav class="pod-nav" aria-label={catalog.navLabel}>
+    <div class="container">
+      <ul class="pod-nav__list">
+        <li>
+          <a href="#deportistas-plantillas" class="pod-nav__pill pod-nav__pill--highlight">
+            {catalog.navSports}
+          </a>
+        </li>
+        {catalog.categories.map((category) => (
+          <li>
+            <a href={`#${category.id}`} class="pod-nav__pill">
+              <span class="pod-nav__num" aria-hidden="true">{category.index}</span>
+              <span>{category.shortLabel}</span>
+            </a>
+          </li>
+        ))}
+        <li>
+          <a href="#mutuas-podologia" class="pod-nav__pill pod-nav__pill--soft">
+            {catalog.navInsurers}
+          </a>
+        </li>
+        {professionals.length > 0 && (
+          <li>
+            <a href="#especialista-podologia" class="pod-nav__pill pod-nav__pill--soft">
+              {catalog.navTeam}
+            </a>
+          </li>
+        )}
+        <li>
+          <a href="#faq-podologia" class="pod-nav__pill pod-nav__pill--soft">
+            {catalog.navFaq}
+          </a>
+        </li>
+      </ul>
+    </div>
+  </nav>
+
+  <section class="section">
+    <div class="container">
+      <div class="section__header pod-centered__header">
+        <span class="section__tag">{catalog.pillarsTag}</span>
+        <h2 class="section__title">{catalog.pillarsTitle}</h2>
+        <p class="section__desc">{catalog.pillarsIntro}</p>
+      </div>
+
+      <div class="pod-pillars">
+        {catalog.pillars.map((pillar) => (
+          <article class={`club-page__plan pod-pillar ${pillar.featured ? 'club-page__plan--featured' : ''}`}>
+            <div class="club-page__head">
+              <div class="club-page__icon" aria-hidden="true">{pillar.icon}</div>
+              <span
+                class={`club-page__badge ${
+                  pillar.badgeVariant === 'soft'
+                    ? 'club-page__badge--soft'
+                    : pillar.badgeVariant === 'warm'
+                      ? 'club-page__badge--warm'
+                      : ''
+                }`}
+              >
+                {pillar.badge}
+              </span>
+            </div>
+
+            <h3>{pillar.title}</h3>
+
+            <div class="pod-pillar__highlight-box">
+              <strong>{pillar.subLabel}</strong>
+              <span>{pillar.subNote}</span>
+            </div>
+
+            <p class="club-page__audience">{pillar.audience}</p>
+
+            <ul class="club-page__list">
+              {pillar.highlights.map((item) => <li>{item}</li>)}
+            </ul>
+
+            <footer class="pod-pillar__footer">
+              <a
+                href={`${waBase}${encodeURIComponent(pillar.waText)}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn--light btn--full"
+              >
+                {pillar.cta}
+              </a>
+              <a href={pillar.anchor} class="pod-pillar__jump">
+                {catalog.pillarJumpLabel} →
+              </a>
+            </footer>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section id="deportistas-plantillas" class="section pod-sports">
+    <div class="container">
+      <div class="section__header pod-centered__header">
+        <span class="section__tag section__tag--light">{catalog.sportsTag}</span>
+        <h2 class="section__title section__title--light">{catalog.sportsTitle}</h2>
+        <p class="pod-sports__intro">{catalog.sportsIntro}</p>
+      </div>
+
+      <div class="pod-sports__grid">
+        {catalog.sportsAdvantages.map((adv) => (
+          <article class="pod-sports__card">
+            <span class="pod-sports__badge">{adv.badge}</span>
+            <h3>{adv.title}</h3>
+            <p>{adv.text}</p>
+          </article>
+        ))}
+      </div>
+
+      <div class="pod-sports__injuries">
+        <h3>{catalog.sportsInjuriesTitle}</h3>
+        <ul class="pod-sports__chips">
+          {catalog.sportsInjuries.map((injury) => <li>{injury}</li>)}
+        </ul>
+        <div class="pod-sports__actions">
+          <a href={reservationLink} class="btn btn--light">{catalog.sportsCtaBook}</a>
+          <a href={clubSportUrl} class="btn btn--outline-light">{catalog.sportsCtaClub}</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {catalog.categories.map((category, idx) => {
+    const isPortraitReel =
+      category.id === 'podologia-clinica' || category.id === 'cirugia-podologica';
+    return (
+      <section
+        id={category.id}
+        class={`section pod-cat ${idx % 2 === 0 ? 'section--alt' : ''}`}
+        aria-labelledby={`${category.id}-title`}
+      >
+        <div class="container">
+          <div class="pod-cat__banner-wrap">
+            <div class="pod-cat__banner">
+              <img
+                class={`pod-cat__photo ${isPortraitReel ? 'pod-cat__photo--portrait' : ''}`}
+                src={category.image}
+                alt={category.imageAlt}
+                width="960"
+                height="720"
+                loading="lazy"
+                decoding="async"
+              />
+              <div class="pod-cat__intro">
+                <div class="pod-cat__meta">
+                  <span class="pod-cat__index">{category.index}</span>
+                  <span class="pod-cat__badge">{category.badge}</span>
+                </div>
+                <h2 id={`${category.id}-title`} class="pod-cat__title">{category.name}</h2>
+                <p class="pod-cat__lead">{category.lead}</p>
+                <a
+                  href={`${waBase}${encodeURIComponent(`${catalog.waCategoryPrefix}${category.name}`)}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn--outline pod-cat__wa"
+                >
+                  {catalog.categoryAction}
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <div class="pod-cards">
+            {category.items.map((item) => (
+              <article class="pod-card">
+                <header class="pod-card__head">
+                  <h3>{item.name}</h3>
+                  <span class="pod-card__pill">{item.badge}</span>
+                </header>
+
+                <div class="pod-card__body">
+                  <p class="pod-card__format">{item.format}</p>
+                  <p class="pod-card__details">{item.details}</p>
+                </div>
+
+                <footer class="pod-card__footer">
+                  <a
+                    href={`${waBase}${encodeURIComponent(`${catalog.waItemPrefix}${item.name} (${category.name})`)}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="pod-card__cta"
+                  >
+                    {catalog.cardAction}<span class="sr-only"> {item.name}</span>
+                    <span aria-hidden="true">→</span>
+                  </a>
+                </footer>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+    );
+  })}
+
+  <RealReelsSection
+    locale={locale}
+    localeBase={localeBase}
+    specialtySlug="podologia"
+    compact={true}
+  />
+
+  <section id="mutuas-podologia" class="section section--alt">
+    <div class="container">
+      <div class="section__header pod-centered__header">
+        <span class="section__tag">{catalog.insurersTag}</span>
+        <h2 class="section__title">{catalog.insurersTitle}</h2>
+        <p class="section__desc">{catalog.insurersDesc}</p>
+      </div>
+
+      <div class="pod-insurers__panel">
+        <ul class="mutuas__grid pod-insurers__grid" aria-label={catalog.insurersTitle}>
+          {podologyInsurers.map((mutua) => (
+            <li class="mutua-card">
+              <img
+                src={`${base}images/mutuas/${mutua.file}`}
+                alt={mutua.name}
+                loading="lazy"
+                decoding="async"
+              />
+            </li>
+          ))}
+        </ul>
+
+        <p class="pod-insurers__note">{catalog.insurersNote}</p>
+
+        <div class="pod-insurers__actions">
+          <a href={coverageUrl} class="btn btn--outline">{catalog.insurersCta}</a>
+          <a href={clubSportUrl} class="btn btn--primary">{catalog.insurersClubCta}</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {professionals.length > 0 && (
+    <section id="especialista-podologia" class="section">
+      <div class="container">
+        <div class="section__header pod-centered__header">
+          <span class="section__tag">{professionalsTag}</span>
+          <h2 class="section__title">{professionalsTitle}</h2>
+        </div>
+
+        <div class="pod-team__single">
+          {professionals.map((professional) => (
+            <article id={professional.id} class="doctor-card pod-team__card">
+              <div class="doctor-card__header">
+                <div class="doctor-card__avatar pod-team__avatar">
+                  <img
+                    src={professional.image}
+                    alt={professional.nombre}
+                    width="112"
+                    height="112"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+                <div>
+                  <h3>{professional.nombre}</h3>
+                  <p class="doctor-card__role">{professional.role}</p>
+                </div>
+              </div>
+              <p class="doctor-card__bio">{professional.bio}</p>
+              <div class="pod-team__actions">
+                <a href={reservationLink} class="btn btn--primary">{catalog.heroCtaPrimary}</a>
+                <a
+                  href={`${waBase}${encodeURIComponent(catalog.heroWhatsappText)}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn--outline"
+                >
+                  {catalog.heroCtaWhatsapp}
+                </a>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <section class="section section--alt">
+    <div class="container">
+      <div class="section__header pod-centered__header">
+        <span class="section__tag">{catalog.processTag}</span>
+        <h2 class="section__title">{catalog.processTitle}</h2>
+      </div>
+
+      <div class="club-page__features">
+        {catalog.processSteps.map((step) => (
+          <article class="club-page__feature">
+            <h3>{step.title}</h3>
+            <p>{step.text}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section id="faq-podologia" class="section">
+    <div class="container">
+      <div class="section__header pod-centered__header">
+        <span class="section__tag">{catalog.faqTag}</span>
+        <h2 class="section__title">{catalog.faqTitle}</h2>
+      </div>
+
+      <div class="pod-faq__list">
+        {catalog.faqs.map((faq, index) => (
+          <details class="pod-faq__item" open={index === 0}>
+            <summary class="pod-faq__summary">
+              <span>{faq.q}</span>
+              <span class="pod-faq__icon" aria-hidden="true">+</span>
+            </summary>
+            <div class="pod-faq__answer">
+              <p>{faq.a}</p>
+            </div>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--alt">
+    <div class="container">
+      <div class="club-page__cta pod-closing">
+        <div>
+          <span class="section__tag">{catalog.closingTag}</span>
+          <h2 class="section__title">{catalog.closingTitle}</h2>
+        </div>
+        <p>{catalog.closingText}</p>
+        <div class="club-page__cta-actions">
+          <a href={reservationLink} class="btn btn--primary">{catalog.closingCtaBook}</a>
+          <a
+            href={`${waBase}${encodeURIComponent(catalog.heroWhatsappText)}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn--outline"
+          >
+            {catalog.heroCtaWhatsapp}
+          </a>
+          <a href="tel:877643360" class="btn btn--outline">{catalog.closingCtaCall}</a>
+          <a href={servicesLink} class="btn btn--outline">{catalog.navAllSpecialties}</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<style>
+  .pod-hero {
+    padding: 5.5rem 0 3.75rem;
+    background: linear-gradient(135deg, rgba(15, 91, 95, 0.98), rgba(8, 50, 52, 0.94));
+    color: #ffffff;
+  }
+
+  .pod-hero__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.18fr) minmax(0, 0.82fr);
+    gap: 2.5rem;
+    align-items: center;
+  }
+
+  .pod-hero__badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.4rem 0.9rem;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    color: #ffffff;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+  }
+
+  .pod-hero__title {
+    color: #ffffff;
+    margin-bottom: 1rem;
+  }
+
+  .pod-hero__desc {
+    color: rgba(255, 255, 255, 0.88);
+    font-size: 1.05rem;
+    line-height: 1.7;
+    margin-bottom: 1.65rem;
+    max-width: 60ch;
+  }
+
+  .pod-hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.85rem;
+    margin-bottom: 1.75rem;
+  }
+
+  .pod-hero__anchor {
+    display: inline-flex;
+    align-items: center;
+    color: rgba(255, 255, 255, 0.92);
+    font-size: 0.92rem;
+    font-weight: 700;
+    padding: 0.35rem 0.2rem;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  .pod-hero__anchor:hover {
+    color: #ffffff;
+  }
+
+  .pod-hero__trust {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem 1.35rem;
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 0.9rem;
+  }
+
+  .pod-hero__trust li {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+  }
+
+  .pod-hero__check {
+    width: 20px;
+    height: 20px;
+    border-radius: 999px;
+    display: inline-grid;
+    place-items: center;
+    background: rgba(20, 163, 168, 0.34);
+    color: #ffffff;
+    font-size: 0.75rem;
+    font-weight: 700;
+    flex: none;
+  }
+
+  .pod-hero__specialist {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-width: 380px;
+    justify-self: end;
+    background: rgba(255, 255, 255, 0.09);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: 24px;
+    overflow: clip;
+    color: #ffffff;
+    box-shadow: 0 24px 48px rgba(4, 29, 31, 0.34);
+    transition: transform 0.2s ease, border-color 0.2s ease;
+  }
+
+  .pod-hero__specialist:hover,
+  .pod-hero__specialist:focus-visible {
+    transform: translateY(-3px);
+    border-color: rgba(255, 255, 255, 0.44);
+  }
+
+  .pod-hero__photo {
+    aspect-ratio: 4 / 4.2;
+    width: 100%;
+    padding: 0.6rem 0.6rem 0;
+    background: linear-gradient(180deg, #e7f4f4 0%, #d2eaea 100%);
+    overflow: hidden;
+  }
+
+  .pod-hero__photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: bottom center;
+    display: block;
+  }
+
+  .pod-hero__specialist-body {
+    padding: 1.05rem 1.2rem 1.2rem;
+    display: grid;
+    gap: 0.35rem;
+  }
+
+  .pod-hero__specialist-badge {
+    display: inline-flex;
+    width: fit-content;
+    padding: 0.24rem 0.65rem;
+    border-radius: 999px;
+    background: rgba(20, 163, 168, 0.34);
+    color: #e8fafa;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+  }
+
+  .pod-hero__specialist-body strong {
+    font-size: 1.15rem;
+    color: #ffffff;
+  }
+
+  .pod-hero__specialist-role {
+    font-size: 0.86rem;
+    line-height: 1.45;
+    color: rgba(255, 255, 255, 0.9);
+  }
+
+  .pod-hero__specialist-cred {
+    font-size: 0.78rem;
+    line-height: 1.4;
+    color: rgba(255, 255, 255, 0.76);
+  }
+
+  .pod-nav {
+    background: #ffffff;
+    border-bottom: 1px solid var(--color-border, #e2eaec);
+    padding: 0.9rem 0;
+  }
+
+  .pod-nav__list {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    overflow-x: auto;
+    scroll-padding-inline: 1rem;
+    padding-block: 0.15rem;
+    scrollbar-width: thin;
+  }
+
+  @media (min-width: 960px) {
+    .pod-nav__list {
+      flex-wrap: wrap;
+      justify-content: center;
+      overflow-x: visible;
+    }
+  }
+
+  .pod-nav__list li {
+    flex: none;
+  }
+
+  .pod-nav__pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.42rem;
+    padding: 0.45rem 0.85rem;
+    border-radius: 999px;
+    background: var(--color-bg-alt, #f4f8f8);
+    border: 1px solid var(--color-border, #e2eaec);
+    color: var(--color-primary-dark, #095456);
+    font-size: 0.85rem;
+    font-weight: 600;
+    white-space: nowrap;
+    transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+  }
+
+  .pod-nav__pill:hover,
+  .pod-nav__pill:focus-visible {
+    background: var(--color-primary, #0d7377);
+    border-color: var(--color-primary, #0d7377);
+    color: #ffffff;
+  }
+
+  .pod-nav__pill:hover .pod-nav__num,
+  .pod-nav__pill:focus-visible .pod-nav__num {
+    background: rgba(255, 255, 255, 0.2);
+    color: #ffffff;
+  }
+
+  .pod-nav__pill--highlight {
+    background: var(--color-primary-dark, #095456);
+    border-color: var(--color-primary-dark, #095456);
+    color: #ffffff;
+  }
+
+  .pod-nav__pill--soft {
+    background: rgba(13, 115, 119, 0.1);
+    border-color: rgba(13, 115, 119, 0.24);
+  }
+
+  .pod-nav__num {
+    display: inline-grid;
+    place-items: center;
+    min-width: 22px;
+    height: 22px;
+    padding: 0 0.3rem;
+    border-radius: 999px;
+    background: rgba(13, 115, 119, 0.12);
+    color: var(--color-primary-dark, #095456);
+    font-size: 0.72rem;
+    font-weight: 700;
+  }
+
+  .pod-centered__header {
+    max-width: 780px;
+    margin-inline: auto;
+    text-align: center;
+    margin-bottom: 2.5rem;
+  }
+
+  .pod-pillars {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.5rem;
+    align-items: stretch;
+  }
+
+  .pod-pillar {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  .pod-pillar h3 {
+    font-family: var(--font-display);
+    font-size: 1.42rem;
+    color: #ffffff;
+    margin: 0 0 0.75rem;
+    line-height: 1.25;
+  }
+
+  .pod-pillar__highlight-box {
+    display: grid;
+    gap: 0.2rem;
+    padding: 0.8rem 0.95rem;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    margin-bottom: 1rem;
+  }
+
+  .pod-pillar__highlight-box strong {
+    color: #ffffff;
+    font-size: 0.94rem;
+    line-height: 1.35;
+  }
+
+  .pod-pillar__highlight-box span {
+    color: rgba(255, 255, 255, 0.84);
+    font-size: 0.82rem;
+    line-height: 1.4;
+  }
+
+  .pod-pillar .club-page__audience {
+    min-height: 0;
+    margin-bottom: 1.15rem;
+  }
+
+  .pod-pillar .club-page__list {
+    margin-bottom: 1.5rem;
+    flex: 1 1 auto;
+  }
+
+  .pod-pillar__footer {
+    display: grid;
+    gap: 0.65rem;
+    margin-top: auto;
+  }
+
+  .pod-pillar__jump {
+    text-align: center;
+    color: rgba(255, 255, 255, 0.86);
+    font-size: 0.88rem;
+    font-weight: 600;
+    padding: 0.25rem;
+  }
+
+  .pod-pillar__jump:hover {
+    color: #ffffff;
+    text-decoration: underline;
+  }
+
+  /* Sports persuasion showcase */
+  .pod-sports {
+    background: linear-gradient(155deg, #0b4a4d 0%, #073235 100%);
+    color: #ffffff;
+  }
+
+  .pod-sports__intro {
+    color: rgba(255, 255, 255, 0.86);
+    font-size: 1.02rem;
+    line-height: 1.7;
+    margin-top: 0.85rem;
+  }
+
+  .pod-sports__grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem;
+    margin-bottom: 2rem;
+  }
+
+  .pod-sports__card {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 22px;
+    padding: 1.6rem;
+    display: grid;
+    gap: 0.65rem;
+    align-content: start;
+  }
+
+  .pod-sports__badge {
+    display: inline-flex;
+    width: fit-content;
+    padding: 0.26rem 0.72rem;
+    border-radius: 999px;
+    background: rgba(20, 163, 168, 0.34);
+    color: #e8fafa;
+    font-size: 0.76rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .pod-sports__card h3 {
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    color: #ffffff;
+    line-height: 1.3;
+    margin: 0;
+  }
+
+  .pod-sports__card p {
+    color: rgba(255, 255, 255, 0.86);
+    font-size: 0.94rem;
+    line-height: 1.62;
+    margin: 0;
+  }
+
+  .pod-sports__injuries {
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 24px;
+    padding: 1.8rem;
+    text-align: center;
+    display: grid;
+    gap: 1.25rem;
+    justify-items: center;
+  }
+
+  .pod-sports__injuries h3 {
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    color: #ffffff;
+    margin: 0;
+  }
+
+  .pod-sports__chips {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.55rem;
+    max-width: 900px;
+  }
+
+  .pod-sports__chips li {
+    padding: 0.42rem 0.9rem;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    color: #ffffff;
+    font-size: 0.86rem;
+    font-weight: 600;
+  }
+
+  .pod-sports__actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.85rem;
+    margin-top: 0.25rem;
+  }
+
+  /* Category banners & subgrid cards */
+  .pod-cat__banner-wrap {
+    container-type: inline-size;
+    margin-bottom: 2rem;
+  }
+
+  .pod-cat__banner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.5rem;
+    align-items: center;
+    background: #ffffff;
+    border: 1px solid var(--color-border, #e2eaec);
+    border-radius: 24px;
+    padding: 1.25rem;
+    box-shadow: 0 12px 28px rgba(9, 77, 79, 0.06);
+  }
+
+  @container (inline-size >= 680px) {
+    .pod-cat__banner {
+      grid-template-columns: minmax(260px, 0.9fr) minmax(0, 1.35fr);
+      gap: 2rem;
+      padding: 1.5rem;
+    }
+  }
+
+  .pod-cat__photo {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    object-position: center 35%;
+    border-radius: 16px;
+    display: block;
+  }
+
+  .pod-cat__photo--portrait {
+    object-position: center 14%;
+  }
+
+  .pod-cat__intro {
+    min-width: 0;
+    display: grid;
+    gap: 0.75rem;
+    justify-items: start;
+  }
+
+  .pod-cat__meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.55rem;
+  }
+
+  .pod-cat__index {
+    display: inline-grid;
+    place-items: center;
+    min-width: 30px;
+    height: 30px;
+    padding: 0 0.45rem;
+    border-radius: 10px;
+    background: var(--color-primary-dark, #095456);
+    color: #ffffff;
+    font-size: 0.8rem;
+    font-weight: 700;
+  }
+
+  .pod-cat__badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.3rem 0.75rem;
+    border-radius: 999px;
+    background: var(--color-accent, #e8f6f6);
+    color: var(--color-primary-dark, #095456);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .pod-cat__title {
+    font-family: var(--font-display);
+    font-size: clamp(1.45rem, 2.8vw, 1.95rem);
+    color: var(--color-primary-dark, #095456);
+    line-height: 1.2;
+    margin: 0;
+  }
+
+  .pod-cat__lead {
+    color: var(--color-text-muted, #5a6578);
+    font-size: 0.98rem;
+    line-height: 1.65;
+    margin: 0;
+    max-width: 62ch;
+  }
+
+  .pod-cat__wa {
+    margin-top: 0.35rem;
+    border-radius: 14px;
+    text-align: center;
+  }
+
+  .pod-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 285px), 1fr));
+    gap: 1.25rem;
+  }
+
+  .pod-card {
+    min-width: 0;
+    grid-row: span 3;
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    grid-template-rows: subgrid;
+    row-gap: 0.85rem;
+    background: #ffffff;
+    border: 1px solid var(--color-border, #e2eaec);
+    border-radius: 20px;
+    padding: 1.35rem 1.4rem;
+    box-shadow: 0 6px 18px rgba(9, 77, 79, 0.05);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+  }
+
+  .pod-card:hover {
+    transform: translateY(-3px);
+    border-color: rgba(13, 115, 119, 0.34);
+    box-shadow: 0 14px 28px rgba(9, 77, 79, 0.11);
+  }
+
+  .pod-card__head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+
+  .pod-card__head h3 {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--color-text, #1a2332);
+    line-height: 1.35;
+    margin: 0;
+  }
+
+  .pod-card__pill {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    padding: 0.28rem 0.68rem;
+    border-radius: 999px;
+    background: var(--color-accent, #e8f6f6);
+    color: var(--color-primary-dark, #095456);
+    font-size: 0.76rem;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  .pod-card__body {
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+    min-width: 0;
+  }
+
+  .pod-card__format {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--color-primary, #0d7377);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin: 0;
+  }
+
+  .pod-card__details {
+    font-size: 0.93rem;
+    color: var(--color-text-muted, #5a6578);
+    line-height: 1.55;
+    margin: 0;
+  }
+
+  .pod-card__footer {
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--color-border, #e2eaec);
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+  }
+
+  .pod-card__cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: var(--color-primary-dark, #095456);
+  }
+
+  .pod-card__cta:hover {
+    color: var(--color-primary, #0d7377);
+    text-decoration: underline;
+  }
+
+  .pod-insurers__panel {
+    background: #ffffff;
+    border: 1px solid var(--color-border, #e2eaec);
+    border-radius: 24px;
+    padding: 2rem;
+    box-shadow: 0 12px 28px rgba(9, 77, 79, 0.05);
+    display: grid;
+    gap: 1.5rem;
+    justify-items: center;
+  }
+
+  .pod-insurers__grid {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .pod-insurers__note {
+    max-width: 78ch;
+    text-align: center;
+    padding: 1rem 1.25rem;
+    border-radius: 14px;
+    background: var(--color-bg-alt, #f4f8f8);
+    border-inline-start: 3px solid var(--color-primary, #0d7377);
+    color: var(--color-text-muted, #5a6578);
+    font-size: 0.92rem;
+    line-height: 1.6;
+    margin: 0;
+  }
+
+  .pod-insurers__actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.85rem;
+  }
+
+  .pod-team__single {
+    max-width: 720px;
+    margin-inline: auto;
+  }
+
+  .pod-team__card {
+    padding: 2rem;
+    display: grid;
+    gap: 1.15rem;
+    scroll-margin-top: 6rem;
+  }
+
+  .pod-team__avatar {
+    width: 112px;
+    height: 112px;
+    flex: none;
+    background: linear-gradient(180deg, #ebf6f6 0%, #d8eded 100%);
+  }
+
+  .pod-team__avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: bottom center;
+  }
+
+  .pod-team__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.85rem;
+  }
+
+  .pod-faq__list {
+    max-width: 840px;
+    margin-inline: auto;
+    display: grid;
+    gap: 0.85rem;
+  }
+
+  .pod-faq__item {
+    background: #ffffff;
+    border: 1px solid var(--color-border, #e2eaec);
+    border-radius: 18px;
+    padding: 0 1.4rem;
+    box-shadow: 0 4px 14px rgba(9, 77, 79, 0.04);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .pod-faq__item[open] {
+    border-color: rgba(13, 115, 119, 0.34);
+    box-shadow: 0 10px 24px rgba(9, 77, 79, 0.08);
+  }
+
+  .pod-faq__summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1.2rem 0;
+    cursor: pointer;
+    list-style: none;
+    font-size: 1.02rem;
+    font-weight: 700;
+    color: var(--color-primary-dark, #095456);
+    line-height: 1.4;
+  }
+
+  .pod-faq__summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .pod-faq__icon {
+    flex: none;
+    width: 28px;
+    height: 28px;
+    border-radius: 999px;
+    display: inline-grid;
+    place-items: center;
+    background: var(--color-accent, #e8f6f6);
+    color: var(--color-primary-dark, #095456);
+    font-size: 1.1rem;
+    font-weight: 700;
+    transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease;
+  }
+
+  .pod-faq__item[open] .pod-faq__icon {
+    transform: rotate(45deg);
+    background: var(--color-primary, #0d7377);
+    color: #ffffff;
+  }
+
+  .pod-faq__answer {
+    padding: 0 0 1.25rem;
+    color: var(--color-text-muted, #5a6578);
+    font-size: 0.96rem;
+    line-height: 1.65;
+  }
+
+  .pod-faq__answer p {
+    margin: 0;
+  }
+
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  @media (max-width: 960px) {
+    .pod-hero__grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .pod-hero__specialist {
+      justify-self: center;
+    }
+
+    .pod-pillars {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .pod-sports__grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  @media (max-width: 560px) {
+    .pod-insurers__panel {
+      padding: 1.35rem 1rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .pod-card,
+    .pod-nav__pill,
+    .pod-hero__specialist,
+    .pod-faq__item,
+    .pod-faq__icon {
+      transition: none;
+    }
+
+    .pod-card:hover,
+    .pod-hero__specialist:hover {
+      transform: none;
+    }
+  }
+</style>
