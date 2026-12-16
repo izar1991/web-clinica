@@ -1,0 +1,14 @@
+{
+  "name": "villaquet-patient-auth",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Self-hosted patient authentication & protected pricing API for Centre Sanitari Villaquet (Google OAuth + Email OTP).",
+  "scripts": {
+    "start": "node index.mjs",
+    "dev": "NODE_ENV=development ALLOW_DEV_OTP_PREVIEW=true node index.mjs"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

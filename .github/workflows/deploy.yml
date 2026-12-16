@@ -37,6 +37,8 @@ jobs:
         run: npm run ai:prompt:check
 
       - name: Build Astro site
+        env:
+          PUBLIC_PATIENT_API: ${{ vars.PUBLIC_PATIENT_API }}
         run: npm run build
 
       - name: Upload Pages artifact
