@@ -48,8 +48,8 @@ const serviceContent: Record<string, { title: string; description: string }> = {
     description: 'Extracciones Cerba (+3.300 pruebas), curas, seguimiento clínico y coordinación asistencial.',
   },
   estetica: {
-    title: 'Medicina Estética y Dermoestética',
-    description: 'Hidrafacial, radiofrecuencia Zemits, Dermapen, neuromoduladores, PRP estético y depilación láser.',
+    title: 'Tratamientos Estéticos y Dermoestética',
+    description: 'Hidrafacial, radiofrecuencia Zemits, Dermapen, técnicas médicas, neuromoduladores, PRP estético y depilación láser.',
   },
   nutricion: {
     title: 'Nutrición y Obesidad',
@@ -269,7 +269,7 @@ const journeys = patientJourneys.es;
           <ul class="mutuas__grid" aria-label="Mutuas y seguros colaboradores">
             {mutuas.map((mutua) => <li class="mutua-card"><img src={`${base}images/mutuas/${mutua.file}`} alt={mutua.name} loading="lazy" /></li>)}
           </ul>
-          <p class="mutuas__note">La cobertura depende de tu póliza y del servicio solicitado. No trabajamos con el colectivo ISFAS en ninguna mutua; Medicina Estética, Nutrición y Fertilidad NatuVitro son servicios privados. Consulta tu cobertura antes de reservar.</p>
+          <p class="mutuas__note">La cobertura depende de tu póliza y del servicio solicitado. No trabajamos con el colectivo ISFAS en ninguna mutua; Tratamientos Estéticos, Nutrición y Fertilidad NatuVitro son servicios privados. Consulta tu cobertura antes de reservar.</p>
           <a href={coverageContactUrl(base)} class="btn btn--outline">{getCoverageText('es')[0]}</a>
         </div>
       </div>

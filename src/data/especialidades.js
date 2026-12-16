@@ -231,15 +231,15 @@ export const contenidoEspecialidades = {
     cta: 'Reservar enfermería',
   },
   estetica: {
-    title: 'Medicina Estética y Dermoestética en Calafell',
-    subtitle: 'Medicina estética y enfermería dermoestética para cuidar tu piel y armonizar tus rasgos con seguridad clínica y resultados naturales.',
-    intro: 'Nuestra Unidad de Medicina Estética y Enfermería Dermoestética combina indicación médica individualizada, aparatología avanzada y cuidados dermoestéticos bajo supervisión médica, consentimiento informado y trazabilidad completa de cada producto. Ofrecemos neuromoduladores (toxina botulínica), tratamientos faciales (Hidrafacial, radiofrecuencia Zemits Eau Santé, Dermapen, peelings BioRePeel), inyectables y bioestimulación (ácido hialurónico, skin boosters, polinucleótidos, exosomas), PRP estético facial y capilar, maderoterapia corporal y depilación láser.',
+    title: 'Tratamientos Estéticos y Dermoestética en Calafell',
+    subtitle: 'Tratamientos de estética, técnicas médicas y enfermería dermoestética para cuidar tu piel y armonizar tus rasgos con seguridad clínica y resultados naturales.',
+    intro: 'Nuestra Unidad de Tratamientos Estéticos y Enfermería Dermoestética combina técnicas médicas individualizadas, aparatología avanzada y cuidados dermoestéticos bajo supervisión médica, consentimiento informado y trazabilidad completa de cada producto. Ofrecemos neuromoduladores (toxina botulínica), tratamientos faciales (Hidrafacial, radiofrecuencia Zemits Eau Santé, Dermapen, peelings BioRePeel), inyectables y bioestimulación (ácido hialurónico, skin boosters, polinucleótidos, exosomas), PRP estético facial y capilar, maderoterapia corporal y depilación láser.',
     image: `${base}images/servicios/estetica/enfermera-iliane-casanova-ramos.jpeg`,
     asideImage: `${base}images/servicios/estetica/enfermera-iliane-casanova-ramos.jpeg`,
     highlights: [
-      { title: 'Medicina estética (neuromoduladores, inyectables y PRP)', text: 'Toxina botulínica (1 a 3 zonas, full face, cuello Nefertiti, bruxismo, sonrisa gingival, hiperhidrosis), ácido hialurónico labial y armonización facial, polinucleótidos, exosomas y PRP estético facial y capilar en sistema cerrado CE.' },
+      { title: 'Técnicas médicas (neuromoduladores, inyectables y PRP)', text: 'Toxina botulínica (1 a 3 zonas, full face, cuello Nefertiti, bruxismo, sonrisa gingival, hiperhidrosis), ácido hialurónico labial y armonización facial, polinucleótidos, exosomas y PRP estético facial y capilar en sistema cerrado CE.' },
       { title: 'Valoración facial, Hidrafacial y aparatología Zemits', text: 'Análisis integral cutáneo con lámpara de Wood, rutina dermocosmética personalizada, higiene Hidrafacial, radiofrecuencia facial bipolar Zemits Eau Santé, Dermapen (microneedling) y peelings BioRePeel o específicos para acné.' },
-      { title: 'Seguridad clínica, trazabilidad y seguimiento', text: 'Primera valoración previa, historia clínica, consentimiento informado, productos autorizados con control de lote/caducidad y acompañamiento médico-estético integral. Modalidad exclusivamente privada.' },
+      { title: 'Seguridad clínica, trazabilidad y seguimiento', text: 'Primera valoración previa, historia clínica, consentimiento informado, productos autorizados con control de lote/caducidad y acompañamiento clínico integral. Modalidad exclusivamente privada.' },
     ],
     bullets: [
       'Toxina botulínica (1, 2 y 3 zonas, full face, cuello Nefertiti, bruxismo, sonrisa gingival, mesobotox e hiperhidrosis axilar)',

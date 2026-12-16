@@ -51,8 +51,8 @@ const serviceContent: Record<string, { title: string; description: string }> = {
     description: 'Extraccions Cerba (+3.300 proves), cures, seguiment clínic i coordinació assistencial.',
   },
   estetica: {
-    title: 'Medicina Estètica i Dermoestètica',
-    description: 'Hidrafacial, radiofreqüència Zemits, Dermapen, neuromoduladors, PRP estètic i depilació làser.',
+    title: 'Tractaments Estètics i Dermoestètica',
+    description: 'Hidrafacial, radiofreqüència Zemits, Dermapen, tècniques mèdiques, neuromoduladors, PRP estètic i depilació làser.',
   },
   nutricion: {
     title: 'Nutrició i Obesitat',
@@ -272,7 +272,7 @@ const journeys = patientJourneys.ca;
           <ul class="mutuas__grid" aria-label="Mútues i assegurances col·laboradores">
             {mutuas.map((mutua) => <li class="mutua-card"><img src={`${base}images/mutuas/${mutua.file}`} alt={mutua.name} loading="lazy" /></li>)}
           </ul>
-          <p class="mutuas__note">La cobertura depèn de la teva pòlissa i del servei sol·licitat. No treballem amb el col·lectiu ISFAS en cap mútua; Medicina Estètica, Nutrició i Fertilitat NatuVitro són serveis privats. Consulta la cobertura abans de reservar.</p>
+          <p class="mutuas__note">La cobertura depèn de la teva pòlissa i del servei sol·licitat. No treballem amb el col·lectiu ISFAS en cap mútua; Tractaments Estètics, Nutrició i Fertilitat NatuVitro són serveis privats. Consulta la cobertura abans de reservar.</p>
           <a href={coverageContactUrl(localeBase)} class="btn btn--outline">{getCoverageText('ca')[0]}</a>
         </div>
       </div>

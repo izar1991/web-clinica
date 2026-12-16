@@ -74,12 +74,12 @@ const services = {
     ar: ['التمريض', 'سحب العينات والفحوصات والمتابعة السريرية القريبة.'],
   },
   estetica: {
-    es: ['Medicina estética y dermoestética', 'Neuromoduladores, tratamientos faciales Zemits y Dermapen, inyectables, PRP estético, maderoterapia y depilación láser.'],
-    'en-GB': ['Aesthetic medicine & aesthetic nursing', 'Neuromodulators, HydraFacial & Zemits radiofrequency, Dermapen, injectables, aesthetic PRP, body therapy and laser.'],
-    'de-DE': ['Ästhetische Medizin & Dermoästhetik', 'Neuromodulatoren, Gesichtsbehandlungen (HydraFacial, Zemits RF, Dermapen), Injektionen, ästhetisches PRP und Laser.'],
-    'fr-FR': ['Médecine esthétique et dermo-esthétique', 'Neuromodulateurs, soins visage (HydraFacial, radiofréquence Zemits, Dermapen), injectables, PRP esthétique et laser.'],
-    'zh-CN': ['医学美容与皮肤护理', '肉毒素神经调节、HydraFacial、Zemits 射频、微针、玻尿酸与生物刺激、美学 PRP 及激光脱毛。'],
-    ar: ['الطب التجميلي والتمريض التجميلي', 'البوتوكس، علاجات الوجه المتقدمة (هيدرافيشال، راديوفريكونسي Zemits، ديرمابن)، الحقن التجميلية، البلازما PRP والليزر.'],
+    es: ['Tratamientos estéticos y dermoestética', 'Técnicas médicas, tratamientos faciales Zemits y Dermapen, neuromoduladores, inyectables, PRP estético, maderoterapia y depilación láser.'],
+    'en-GB': ['Aesthetic treatments & aesthetic nursing', 'Medical techniques, HydraFacial & Zemits radiofrequency, Dermapen, neuromodulators, injectables, aesthetic PRP, body therapy and laser.'],
+    'de-DE': ['Ästhetische Behandlungen & Dermoästhetik', 'Medizinische Verfahren, Gesichtsbehandlungen (HydraFacial, Zemits RF, Dermapen), Neuromodulatoren, Injektionen, ästhetisches PRP und Laser.'],
+    'fr-FR': ['Traitements esthétiques et dermo-esthétique', 'Techniques médicales, soins visage (HydraFacial, radiofréquence Zemits, Dermapen), neuromodulateurs, injectables, PRP esthétique et laser.'],
+    'zh-CN': ['美学护理与皮肤管理', '临床美学技术、HydraFacial、Zemits 射频、微针、肉毒素神经调节、玻尿酸与生物刺激、美学 PRP 及激光脱毛。'],
+    ar: ['العلاجات التجميلية والتمريض التجميلي', 'تقنيات طبية وعلاجات تجميلية: البوتوكس، علاجات الوجه المتقدمة (هيدرافيشال، راديوفريكونسي Zemits، ديرمابن)، الحقن التجميلية، البلازما PRP والليزر.'],
   },
   nutricion: {
     es: ['Nutrición y obesidad', 'Nutrición deportiva, pérdida de peso con bioimpedancia Tanita y seguimiento médico-nutricional.'],

@@ -2,16 +2,16 @@ const base = (import.meta.env.BASE_URL || '/').replace(/\/?$/, '/');
 
 export const esteticaCatalog = {
   es: {
-    tag: 'Unidad Médico-Estética y Dermoestética',
+    tag: 'Unidad de Tratamientos Estéticos y Dermoestética',
     heroBadge: 'Modalidad 100% privada · Calafell',
-    heroTitle: 'Medicina Estética y Dermoestética en Calafell',
+    heroTitle: 'Tratamientos Estéticos y Dermoestética en Calafell',
     heroSubtitle:
       'Protocolos médicos y de enfermería dermoestética orientados a resultados naturales, seguridad clínica y trazabilidad completa de producto.',
     heroImage: `${base}images/servicios/estetica/enfermera-iliane-casanova-ramos.jpeg`,
     heroImageAlt: 'Iliane Casanova Ramos — Enfermera especializada en dermoestética en Centre Sanitari Villaquet',
     heroCtaPrimary: 'Reservar valoración estética',
     heroCtaWhatsapp: 'Consultar por WhatsApp',
-    heroWhatsappText: 'Hola, quiero información sobre Medicina Estética y Dermoestética en Centre Sanitari Villaquet',
+    heroWhatsappText: 'Hola, quiero información sobre Tratamientos Estéticos y Dermoestética en Centre Sanitari Villaquet',
     heroTrust: [
       'Supervisión médica y valoración previa',
       'Productos autorizados con trazabilidad CE',
@@ -20,15 +20,15 @@ export const esteticaCatalog = {
     pillarsTag: 'Cómo trabajamos',
     pillarsTitle: 'Tres pilares para cuidar tu piel y armonizar tus rasgos',
     pillarsIntro:
-      'Combinamos medicina estética, enfermería dermoestética y bioestimulación regenerativa en protocolos transparentes y personalizados.',
+      'Combinamos técnicas médicas, tratamientos de estética, enfermería dermoestética y bioestimulación regenerativa en protocolos transparentes y personalizados.',
     pillars: [
       {
-        id: 'medicina-estetica',
+        id: 'tecnicas-medicas',
         badge: 'Acto médico',
         badgeVariant: '',
         icon: '✨',
         featured: false,
-        title: 'Medicina Estética',
+        title: 'Técnicas Médicas y Estéticas',
         priceFrom: 'Desde [[VQp0078]]',
         priceSub: 'Valoración clínica individualizada',
         audience: 'Armonización facial, suavizado de arrugas de expresión y terapias regenerativas realizadas por médico.',
@@ -39,8 +39,8 @@ export const esteticaCatalog = {
           'Skin boosters, polinucleótidos y exosomas',
           'Control médico, consentimiento informado y trazabilidad',
         ],
-        cta: 'Consultar medicina estética',
-        waText: 'Hola, quiero información sobre Medicina Estética (toxina botulínica / inyectables)',
+        cta: 'Consultar técnicas médicas',
+        waText: 'Hola, quiero información sobre Técnicas Médicas y Tratamientos Estéticos (toxina botulínica / inyectables)',
         anchor: '#toxina-botulinica',
       },
       {
@@ -120,7 +120,7 @@ export const esteticaCatalog = {
     ],
     disclaimer:
       'Modalidad exclusivamente privada (no cubierta por mutuas). Todos los precios son orientativos y están sujetos a valoración clínica previa individualizada, indicación profesional y consentimiento informado. Bonos no reembolsables. No ofrecemos remodelación muscular HIFEM Sculpt GT.',
-    closingTag: 'Unidad de Medicina Estética',
+    closingTag: 'Unidad de Tratamientos Estéticos',
     closingTitle: '¿No sabes qué tratamiento encaja mejor con tu piel?',
     closingText:
       'Empieza con una valoración personalizada en Centre Sanitari Villaquet. Nuestro equipo médico y de enfermería dermoestética te orientará sin compromiso hacia un plan realista y seguro.',
@@ -135,7 +135,7 @@ export const esteticaCatalog = {
         image: `${base}images/clinica/consulta-medica.webp`,
         imageAlt: 'Armonización facial natural con toxina botulínica en Centre Sanitari Villaquet',
         name: 'Toxina Botulínica (Neuromoduladores)',
-        lead: 'Acto médico estético para suavizar arrugas de expresión, redefinir el óvalo facial y tratar bruxismo o hiperhidrosis.',
+        lead: 'Técnica médica para suavizar arrugas de expresión, redefinir el óvalo facial y tratar bruxismo o hiperhidrosis.',
         items: [
           { name: 'Neuromodulador 1 zona', format: 'Frente, entrecejo o patas de gallo', price: '[[VQp0086]]', details: 'Precio por zona individual para una expresión relajada y natural.' },
           { name: 'Neuromodulador 2 zonas', format: '2 zonas combinadas', price: '[[VQp0087]]', details: 'Combinación estándar a valorar según mímica facial.' },
@@ -285,16 +285,16 @@ export const esteticaCatalog = {
     ],
   },
   ca: {
-    tag: 'Unitat Medicoestètica i Dermoestètica',
+    tag: 'Unitat de Tractaments Estètics i Dermoestètica',
     heroBadge: 'Modalitat 100% privada · Calafell',
-    heroTitle: 'Medicina Estètica i Dermoestètica a Calafell',
+    heroTitle: 'Tractaments Estètics i Dermoestètica a Calafell',
     heroSubtitle:
       'Protocols mèdics i d’infermeria dermoestètica orientats a resultats naturals, seguretat clínica i traçabilitat completa de producte.',
     heroImage: `${base}images/servicios/estetica/enfermera-iliane-casanova-ramos.jpeg`,
     heroImageAlt: 'Iliane Casanova Ramos — Infermera especialitzada en dermoestètica a Centre Sanitari Villaquet',
     heroCtaPrimary: 'Reservar valoració estètica',
     heroCtaWhatsapp: 'Consultar per WhatsApp',
-    heroWhatsappText: 'Hola, vull informació sobre Medicina Estètica i Dermoestètica a Centre Sanitari Villaquet',
+    heroWhatsappText: 'Hola, vull informació sobre Tractaments Estètics i Dermoestètica a Centre Sanitari Villaquet',
     heroTrust: [
       'Supervisió mèdica i valoració prèvia',
       'Productes autoritzats amb traçabilitat CE',
@@ -303,15 +303,15 @@ export const esteticaCatalog = {
     pillarsTag: 'Com treballem',
     pillarsTitle: 'Tres pilars per cuidar la teva pell i harmonitzar els trets',
     pillarsIntro:
-      'Combinem medicina estètica, infermeria dermoestètica i bioestimulació regenerativa en protocols transparents i personalitzats.',
+      'Combinem tècniques mèdiques, tractaments d’estètica, infermeria dermoestètica i bioestimulació regenerativa en protocols transparents i personalitzats.',
     pillars: [
       {
-        id: 'medicina-estetica',
+        id: 'tecnicas-medicas',
         badge: 'Acte mèdic',
         badgeVariant: '',
         icon: '✨',
         featured: false,
-        title: 'Medicina Estètica',
+        title: 'Tècniques Mèdiques i Estètiques',
         priceFrom: 'Des de [[VQp0129]]',
         priceSub: 'Valoració clínica individualitzada',
         audience: 'Harmonització facial, suavitzat d’arrugues d’expressió i teràpies regeneratives realitzades per metge.',
@@ -322,8 +322,8 @@ export const esteticaCatalog = {
           'Skin boosters, polinucleòtids i exosomes',
           'Control mèdic, consentiment informat i traçabilitat',
         ],
-        cta: 'Consultar medicina estètica',
-        waText: 'Hola, vull informació sobre Medicina Estètica (toxina botulínica / injectables)',
+        cta: 'Consultar tècniques mèdiques',
+        waText: 'Hola, vull informació sobre Tècniques Mèdiques i Tractaments Estètics (toxina botulínica / injectables)',
         anchor: '#toxina-botulinica',
       },
       {
@@ -403,7 +403,7 @@ export const esteticaCatalog = {
     ],
     disclaimer:
       'Modalitat exclusivament privada (no coberta per mútues). Tots els preus són orientatius i estan subjectes a valoració clínica prèvia individualitzada, indicació professional i consentiment informat. Bons no reemborsables. No oferim remodelació muscular HIFEM Sculpt GT.',
-    closingTag: 'Unitat de Medicina Estètica',
+    closingTag: 'Unitat de Tractaments Estètics',
     closingTitle: 'No saps quin tractament encaixa millor amb la teva pell?',
     closingText:
       'Comença amb una valoració personalitzada a Centre Sanitari Villaquet. El nostre equip mèdic i d’infermeria dermoestètica t’orientarà sense compromís cap a un pla realista i segur.',
@@ -418,7 +418,7 @@ export const esteticaCatalog = {
         image: `${base}images/clinica/consulta-medica.webp`,
         imageAlt: 'Harmonització facial natural amb toxina botulínica a Centre Sanitari Villaquet',
         name: 'Toxina Botulínica (Neuromoduladors)',
-        lead: 'Acte medicoestètic per suavitzar arrugues d’expressió, redefinir l’òval facial i tractar el bruxisme o la hiperhidrosi.',
+        lead: 'Tècnica mèdica per suavitzar arrugues d’expressió, redefinir l’òval facial i tractar el bruxisme o la hiperhidrosi.',
         items: [
           { name: 'Neuromodulador 1 zona', format: 'Front, entrecella o potes de gall', price: '[[VQp0137]]', details: 'Preu per zona individual per a una expressió relaxada i natural.' },
           { name: 'Neuromodulador 2 zones', format: '2 zones combinades', price: '[[VQp0138]]', details: 'Combinació estàndard a valorar segons la mímica facial.' },
@@ -568,16 +568,16 @@ export const esteticaCatalog = {
     ],
   },
   'en-GB': {
-    tag: 'Aesthetic Medicine & Aesthetic Nursing Unit',
+    tag: 'Aesthetic Treatments & Aesthetic Nursing Unit',
     heroBadge: '100% Private Care · Calafell',
-    heroTitle: 'Aesthetic Medicine & Aesthetic Nursing in Calafell',
+    heroTitle: 'Aesthetic Treatments & Aesthetic Nursing in Calafell',
     heroSubtitle:
-      'Medical aesthetic and aesthetic nursing protocols designed for natural results, clinical safety and full product traceability.',
+      'Medical techniques, aesthetic treatments and aesthetic nursing protocols designed for natural results, clinical safety and full product traceability.',
     heroImage: `${base}images/servicios/estetica/enfermera-iliane-casanova-ramos.jpeg`,
     heroImageAlt: 'Iliane Casanova Ramos — Aesthetic Nurse at Centre Sanitari Villaquet',
     heroCtaPrimary: 'Book aesthetic assessment',
     heroCtaWhatsapp: 'Enquire on WhatsApp',
-    heroWhatsappText: 'Hello, I would like information about Aesthetic Medicine & Aesthetic Nursing at Centre Sanitari Villaquet',
+    heroWhatsappText: 'Hello, I would like information about Aesthetic Treatments & Aesthetic Nursing at Centre Sanitari Villaquet',
     heroTrust: [
       'Medical supervision & prior skin assessment',
       'CE-certified authorised products & traceability',
@@ -586,15 +586,15 @@ export const esteticaCatalog = {
     pillarsTag: 'How we work',
     pillarsTitle: 'Three pillars for healthy skin and natural facial harmony',
     pillarsIntro:
-      'We combine medical aesthetic procedures, aesthetic nursing and regenerative biostimulation in clear, tailored protocols.',
+      'We combine medical techniques, aesthetic treatments, aesthetic nursing and regenerative biostimulation in clear, tailored protocols.',
     pillars: [
       {
-        id: 'medicina-estetica',
+        id: 'tecnicas-medicas',
         badge: 'Doctor-led',
         badgeVariant: '',
         icon: '✨',
         featured: false,
-        title: 'Medical Aesthetics',
+        title: 'Medical Techniques & Aesthetics',
         priceFrom: 'From [[VQp0180]]',
         priceSub: 'Individualised clinical assessment',
         audience: 'Facial harmony, expression-line softening and regenerative injectables performed by our medical doctor.',
@@ -605,8 +605,8 @@ export const esteticaCatalog = {
           'Skin boosters, polynucleotides & exosomes',
           'Full medical consent & product batch traceability',
         ],
-        cta: 'Enquire about medical aesthetics',
-        waText: 'Hello, I would like information about Medical Aesthetics (botulinum toxin / injectables)',
+        cta: 'Enquire about medical techniques',
+        waText: 'Hello, I would like information about Medical Techniques & Aesthetic Treatments (botulinum toxin / injectables)',
         anchor: '#botulinum-toxin',
       },
       {
@@ -686,7 +686,7 @@ export const esteticaCatalog = {
     ],
     disclaimer:
       'Private service only (not covered by health insurance). All prices are indicative and subject to prior individual clinical assessment, professional indication and informed consent. Packages are non-refundable.',
-    closingTag: 'Aesthetic Medicine Unit',
+    closingTag: 'Aesthetic Treatments Unit',
     closingTitle: 'Not sure which treatment best suits your skin?',
     closingText:
       'Start with a personalised assessment at Centre Sanitari Villaquet. Our doctor and aesthetic nurse will guide you toward a safe, realistic plan.',
@@ -701,7 +701,7 @@ export const esteticaCatalog = {
         image: `${base}images/clinica/consulta-medica.webp`,
         imageAlt: 'Natural facial harmony with botulinum toxin neuromodulators',
         name: 'Botulinum Toxin (Neuromodulators)',
-        lead: 'Medical aesthetic treatments for expression lines, facial contour, bruxism and axillary hyperhidrosis.',
+        lead: 'Medical techniques for expression lines, facial contour, bruxism and axillary hyperhidrosis.',
         items: [
           { name: 'Neuromodulator 1 area', format: 'Forehead, glabella or crow’s feet', price: '[[VQp0188]]', details: 'Single area for a relaxed, natural expression.' },
           { name: 'Neuromodulator 2 areas', format: '2 combined areas', price: '[[VQp0189]]', details: 'Standard combination tailored to facial dynamics.' },
