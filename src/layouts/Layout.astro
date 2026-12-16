@@ -435,6 +435,7 @@ const jsonLdEntries = [organizationJsonLd, websiteJsonLd, medicalBusinessJsonLd,
           <li><a href={`${localeBase}#tecnologia`} class="nav__link">{localeContent.technology}</a></li>
           <li><a href={`${localeBase}#mutuas`} class="nav__link">{localeContent.insurers}</a></li>
           <li><a href={`${localeBase}#club`} class="nav__link">Club CSV</a></li>
+          <li><a href="/acceso/" class="nav__link">{localeContent.portal}</a></li>
           <li><a href={`${localeBase}reservar-cita`} class="nav__link nav__link--cta">{localeContent.book}</a></li>
         </ul>
       </nav>
@@ -482,7 +483,8 @@ const jsonLdEntries = [organizationJsonLd, websiteJsonLd, medicalBusinessJsonLd,
             <li><a href="tel:877643360">877 643 360</a></li>
             <li><a href="https://wa.me/34877643360" target="_blank" rel="noopener noreferrer">WhatsApp</a></li>
             <li><a href="mailto:info@villaquet.com">info@villaquet.com</a></li>
-            <li><a href={`${localeBase}reservar-cita`}>{localeContent.book}</a></li>
+            <li><a href="/acceso/" class="nav__link">{localeContent.portal}</a></li>
+          <li><a href={`${localeBase}reservar-cita`}>{localeContent.book}</a></li>
             <li><a href="https://g.page/r/Ce8ilW0XWDw9EAE/review" target="_blank" rel="noopener noreferrer">Google Reviews ★</a></li>
           </ul>
         </div>
@@ -529,5 +531,6 @@ const jsonLdEntries = [organizationJsonLd, websiteJsonLd, medicalBusinessJsonLd,
         };
       })(document, 'script');
     </script>
+    <script>import '../patient.js';</script>
   </body>
 </html>
