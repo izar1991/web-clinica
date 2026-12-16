@@ -1,9 +1,10 @@
 ---
 import Layout from '../../../layouts/Layout.astro';
 import AestheticCatalog from '../../../components/AestheticCatalog.astro';
+import GynecologyCatalog from '../../../components/GynecologyCatalog.astro';
 import PodologyCatalog from '../../../components/PodologyCatalog.astro';
-import { coverageContactUrl } from '../../../i18n/coverage';
 import RealReelsSection from '../../../components/RealReelsSection.astro';
+import { coverageContactUrl } from '../../../i18n/coverage';
 import { contenidoEspecialidades, profesionales } from '../../../data/especialidades';
 import { contingutEspecialitatsCa, professionalsCa } from '../../../data/catala';
 import { specialtyAccessMode } from '../../../data/realMedia';
@@ -74,6 +75,20 @@ const serviceJsonLd = {
         }))}
         professionalsTag="Professionals"
         professionalsTitle={`Especialistes de ${data.title}`}
+      />
+    ) : slug === 'ginecologia-obstetricia' ? (
+      <GynecologyCatalog
+        locale="ca"
+        reservationLink={reservationLink}
+        servicesLink={`${localeBase}servicios`}
+        coverageUrl={coverageContactUrl(localeBase)}
+        professionals={profesionalesEspecialidad.map((profesional) => ({
+          ...profesional,
+          role: professionals[profesional.id]?.role || profesional.role,
+          bio: professionals[profesional.id]?.bio || profesional.bio,
+        }))}
+        professionalsTag="Professionals"
+        professionalsTitle="Especialistes de Ginecologia, Obstetrícia i Fertilitat"
       />
     ) : slug === 'podologia' ? (
       <PodologyCatalog
