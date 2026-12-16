@@ -20,7 +20,7 @@ export const esteticaCatalog = {
     pillarsTag: 'Cómo trabajamos',
     pillarsTitle: 'Tres pilares para cuidar tu piel y armonizar tus rasgos',
     pillarsIntro:
-      'Combinamos medicina estética médica, enfermería dermoestética y bioestimulación regenerativa en protocolos transparentes y personalizados.',
+      'Combinamos medicina estética, enfermería dermoestética y bioestimulación regenerativa en protocolos transparentes y personalizados.',
     pillars: [
       {
         id: 'medicina-estetica',
@@ -28,7 +28,7 @@ export const esteticaCatalog = {
         badgeVariant: '',
         icon: '✨',
         featured: false,
-        title: 'Medicina Estética Médica',
+        title: 'Medicina Estética',
         priceFrom: 'Desde [[VQp0078]]',
         priceSub: 'Valoración clínica individualizada',
         audience: 'Armonización facial, suavizado de arrugas de expresión y terapias regenerativas realizadas por médico.',
@@ -40,7 +40,7 @@ export const esteticaCatalog = {
           'Control médico, consentimiento informado y trazabilidad',
         ],
         cta: 'Consultar medicina estética',
-        waText: 'Hola, quiero información sobre Medicina Estética Médica (toxina botulínica / inyectables)',
+        waText: 'Hola, quiero información sobre Medicina Estética (toxina botulínica / inyectables)',
         anchor: '#toxina-botulinica',
       },
       {
@@ -303,7 +303,7 @@ export const esteticaCatalog = {
     pillarsTag: 'Com treballem',
     pillarsTitle: 'Tres pilars per cuidar la teva pell i harmonitzar els trets',
     pillarsIntro:
-      'Combinem medicina estètica mèdica, infermeria dermoestètica i bioestimulació regenerativa en protocols transparents i personalitzats.',
+      'Combinem medicina estètica, infermeria dermoestètica i bioestimulació regenerativa en protocols transparents i personalitzats.',
     pillars: [
       {
         id: 'medicina-estetica',
@@ -311,7 +311,7 @@ export const esteticaCatalog = {
         badgeVariant: '',
         icon: '✨',
         featured: false,
-        title: 'Medicina Estètica Mèdica',
+        title: 'Medicina Estètica',
         priceFrom: 'Des de [[VQp0129]]',
         priceSub: 'Valoració clínica individualitzada',
         audience: 'Harmonització facial, suavitzat d’arrugues d’expressió i teràpies regeneratives realitzades per metge.',
@@ -323,7 +323,7 @@ export const esteticaCatalog = {
           'Control mèdic, consentiment informat i traçabilitat',
         ],
         cta: 'Consultar medicina estètica',
-        waText: 'Hola, vull informació sobre Medicina Estètica Mèdica (toxina botulínica / injectables)',
+        waText: 'Hola, vull informació sobre Medicina Estètica (toxina botulínica / injectables)',
         anchor: '#toxina-botulinica',
       },
       {
