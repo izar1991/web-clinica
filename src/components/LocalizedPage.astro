@@ -1,6 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import AestheticCatalog from './AestheticCatalog.astro';
+import RealReelsSection from './RealReelsSection.astro';
 import CoverageContact from './CoverageContact.astro';
 import { coverageContactUrl, getCoverageText } from '../i18n/coverage';
 import { contenidoEspecialidades } from '../data/especialidades';
@@ -68,17 +69,17 @@ const clubTablesByLocale = {
     differencesLegend: 'Aquí solo se muestran los puntos que no son iguales entre modalidades.',
     commonIncludes: [
       { concept: 'Medicina General', value: '12 visitas / año' },
-      { concept: 'Visitas posteriores', value: '25€' },
+      { concept: 'Visitas posteriores', value: '[[VQp0001]]' },
       { concept: 'Enfermería', value: '12 visitas / año (Curas e Inyectables*)' },
       { concept: 'Analíticas posteriores', value: '15% DTO' },
-      { concept: 'Descuentos especiales', value: 'Especialidades 50€ / Psicología 40€ / Pruebas diagnósticas Eco/RX 20% DTO / Otros servicios 10% DTO' },
+      { concept: 'Descuentos especiales', value: 'Especialidades [[VQp0002]] / Psicología [[VQp0003]] / Pruebas diagnósticas Eco/RX 20% DTO / Otros servicios 10% DTO' },
     ] as ClubCommonItem[],
     differences: [
       { concept: 'Analítica anual', general: 'Básica', sport: 'Básica + Gamma, Fosfatasa, TSH/T3/T4, Cortisol, Vitamina D, Creatina-Cinasa, Hierro y Hemoglobina Glicosilada', senior: 'Básica + Vitamina D, PSA, Filtrado Glomerular y TSH/T3/T4' },
       { concept: 'Fisioterapia incluida', general: '5 sesiones (45\') / año', sport: '10 sesiones (30\') / año', senior: '5 sesiones (45\') / año' },
-      { concept: 'Condiciones extra fisio', general: 'Sesiones posteriores: 36€', sport: 'Sesiones posteriores: 30€ / Bono 5 sesiones: 135€ / MEP-EPI: 40€', senior: 'Bono 5 sesiones (mensual): 180€' },
+      { concept: 'Condiciones extra fisio', general: 'Sesiones posteriores: [[VQp0004]]', sport: 'Sesiones posteriores: [[VQp0005]] / Bono 5 sesiones: [[VQp0006]] / MEP-EPI: [[VQp0007]]', senior: 'Bono 5 sesiones (mensual): [[VQp0008]]' },
       { concept: 'Podología incluida', general: '1 quiropedia / año', sport: '1 quiropedia / año + Estudio biomecánico anual', senior: '2 quiropedias / año' },
-      { concept: 'Podología posterior', general: 'Quiropedias posteriores: 25€', sport: 'Quiropedias posteriores: 25€ / Plantillas: 160€', senior: 'Quiropedias posteriores: Bono 3x2' },
+      { concept: 'Podología posterior', general: 'Quiropedias posteriores: [[VQp0009]]', sport: 'Quiropedias posteriores: [[VQp0010]] / Plantillas: [[VQp0011]]', senior: 'Quiropedias posteriores: Bono 3x2' },
     ] as ClubDifferenceRow[],
   },
   ca: {
@@ -90,17 +91,17 @@ const clubTablesByLocale = {
     differencesLegend: 'Aquí només es mostren els punts que no són iguals entre modalitats.',
     commonIncludes: [
       { concept: 'Medicina general', value: '12 visites / any' },
-      { concept: 'Visites posteriors', value: '25€' },
+      { concept: 'Visites posteriors', value: '[[VQp0012]]' },
       { concept: 'Infermeria', value: '12 visites / any (cures i injectables*)' },
       { concept: 'Analítiques posteriors', value: '15% de descompte' },
-      { concept: 'Descomptes especials', value: 'Especialitats 50€ / Psicologia 40€ / Proves diagnòstiques Eco/RX 20% / Altres serveis 10%' },
+      { concept: 'Descomptes especials', value: 'Especialitats [[VQp0013]] / Psicologia [[VQp0014]] / Proves diagnòstiques Eco/RX 20% / Altres serveis 10%' },
     ] as ClubCommonItem[],
     differences: [
       { concept: 'Analítica anual', general: 'Bàsica', sport: 'Bàsica + Gamma, Fosfatasa, TSH/T3/T4, Cortisol, Vitamina D, Creatina-Cinasa, Ferro i Hemoglobina Glicosilada', senior: 'Bàsica + Vitamina D, PSA, Filtrat Glomerular i TSH/T3/T4' },
       { concept: 'Fisioteràpia inclosa', general: '5 sessions (45\') / any', sport: '10 sessions (30\') / any', senior: '5 sessions (45\') / any' },
-      { concept: 'Condicions extra de fisio', general: 'Sessions posteriors: 36€', sport: 'Sessions posteriors: 30€ / Bono de 5 sessions: 135€ / MEP-EPI: 40€', senior: 'Bono de 5 sessions (mensual): 180€' },
+      { concept: 'Condicions extra de fisio', general: 'Sessions posteriors: [[VQp0015]]', sport: 'Sessions posteriors: [[VQp0016]] / Bono de 5 sessions: [[VQp0017]] / MEP-EPI: [[VQp0018]]', senior: 'Bono de 5 sessions (mensual): [[VQp0019]]' },
       { concept: 'Podologia inclosa', general: '1 quiropòdia / any', sport: '1 quiropòdia / any + estudi biomecànic anual', senior: '2 quiropòdies / any' },
-      { concept: 'Podologia posterior', general: 'Quiropòdies posteriors: 25€', sport: 'Quiropòdies posteriors: 25€ / Plantilles: 160€', senior: 'Quiropòdies posteriors: bono 3x2' },
+      { concept: 'Podologia posterior', general: 'Quiropòdies posteriors: [[VQp0020]]', sport: 'Quiropòdies posteriors: [[VQp0021]] / Plantilles: [[VQp0022]]', senior: 'Quiropòdies posteriors: bono 3x2' },
     ] as ClubDifferenceRow[],
   },
   'en-GB': {
@@ -112,17 +113,17 @@ const clubTablesByLocale = {
     differencesLegend: 'Only points that differ between plans are shown here.',
     commonIncludes: [
       { concept: 'General medicine', value: '12 visits / year' },
-      { concept: 'Further visits', value: '€25' },
+      { concept: 'Further visits', value: '[[VQp0023]]' },
       { concept: 'Nursing', value: '12 visits / year (dressings and injections*)' },
       { concept: 'Further blood tests', value: '15% discount' },
-      { concept: 'Special discounts', value: 'Specialties €50 / Psychology €40 / Diagnostic tests Eco/X-ray 20% discount / Other services 10% discount' },
+      { concept: 'Special discounts', value: 'Specialties [[VQp0024]] / Psychology [[VQp0025]] / Diagnostic tests Eco/X-ray 20% discount / Other services 10% discount' },
     ] as ClubCommonItem[],
     differences: [
       { concept: 'Annual blood test', general: 'Basic', sport: 'Basic + Gamma, phosphatase, TSH/T3/T4, cortisol, vitamin D, creatine kinase, iron and glycated haemoglobin', senior: 'Basic + vitamin D, PSA, glomerular filtration and TSH/T3/T4' },
       { concept: 'Included physiotherapy', general: '5 sessions (45 minutes) / year', sport: '10 sessions (30 minutes) / year', senior: '5 sessions (45 minutes) / year' },
-      { concept: 'Extra physio conditions', general: 'Further sessions: €36', sport: 'Further sessions: €30 / 5-session package: €135 / MEP-EPI: €40', senior: '5-session monthly package: €180' },
+      { concept: 'Extra physio conditions', general: 'Further sessions: [[VQp0026]]', sport: 'Further sessions: [[VQp0027]] / 5-session package: [[VQp0028]] / MEP-EPI: [[VQp0029]]', senior: '5-session monthly package: [[VQp0030]]' },
       { concept: 'Included podiatry', general: '1 treatment / year', sport: '1 treatment / year + annual biomechanical assessment', senior: '2 treatments / year' },
-      { concept: 'Further podiatry', general: 'Further treatments: €25', sport: 'Further treatments: €25 / Insoles: €160', senior: 'Further treatments: 3-for-2 package' },
+      { concept: 'Further podiatry', general: 'Further treatments: [[VQp0031]]', sport: 'Further treatments: [[VQp0032]] / Insoles: [[VQp0033]]', senior: 'Further treatments: 3-for-2 package' },
     ] as ClubDifferenceRow[],
   },
   'de-DE': {
@@ -134,17 +135,17 @@ const clubTablesByLocale = {
     differencesLegend: 'Hier werden nur die Punkte angezeigt, die sich zwischen den Varianten unterscheiden.',
     commonIncludes: [
       { concept: 'Allgemeinmedizin', value: '12 Besuche / Jahr' },
-      { concept: 'Weitere Besuche', value: '25 €' },
+      { concept: 'Weitere Besuche', value: '[[VQp0034]]' },
       { concept: 'Krankenpflege', value: '12 Besuche / Jahr (Verbände und Injektionen*)' },
       { concept: 'Weitere Analysen', value: '15 % Rabatt' },
-      { concept: 'Sonderrabatte', value: 'Fachgebiete 50 € / Psychologie 40 € / Diagnostik Eco/RX 20 % Rabatt / Andere Leistungen 10 % Rabatt' },
+      { concept: 'Sonderrabatte', value: 'Fachgebiete [[VQp0035]] / Psychologie [[VQp0036]] / Diagnostik Eco/RX 20 % Rabatt / Andere Leistungen 10 % Rabatt' },
     ] as ClubCommonItem[],
     differences: [
       { concept: 'Jährliche Analyse', general: 'Basis', sport: 'Basis + Gamma-GT, Phosphatase, TSH/T3/T4, Cortisol, Vitamin D, Kreatinkinase, Eisen und glykiertes Hämoglobin', senior: 'Basis + Vitamin D, PSA, glomeruläre Filtration und TSH/T3/T4' },
       { concept: 'Enthaltene Physiotherapie', general: '5 Sitzungen (45 Minuten) / Jahr', sport: '10 Sitzungen (30 Minuten) / Jahr', senior: '5 Sitzungen (45 Minuten) / Jahr' },
-      { concept: 'Zusätzliche Physio-Bedingungen', general: 'Weitere Sitzungen: 36 €', sport: 'Weitere Sitzungen: 30 € / 5er-Paket: 135 € / MEP-EPI: 40 €', senior: 'Monatliches 5er-Paket: 180 €' },
+      { concept: 'Zusätzliche Physio-Bedingungen', general: 'Weitere Sitzungen: [[VQp0037]]', sport: 'Weitere Sitzungen: [[VQp0038]] / 5er-Paket: [[VQp0039]] / MEP-EPI: [[VQp0040]]', senior: 'Monatliches 5er-Paket: [[VQp0041]]' },
       { concept: 'Enthaltene Podologie', general: '1 Behandlung / Jahr', sport: '1 Behandlung / Jahr + jährliche biomechanische Untersuchung', senior: '2 Behandlungen / Jahr' },
-      { concept: 'Weitere Podologie', general: 'Weitere Behandlungen: 25 €', sport: 'Weitere Behandlungen: 25 € / Einlagen: 160 €', senior: 'Weitere Behandlungen: 3-für-2-Paket' },
+      { concept: 'Weitere Podologie', general: 'Weitere Behandlungen: [[VQp0042]]', sport: 'Weitere Behandlungen: [[VQp0043]] / Einlagen: [[VQp0044]]', senior: 'Weitere Behandlungen: 3-für-2-Paket' },
     ] as ClubDifferenceRow[],
   },
   'fr-FR': {
@@ -156,17 +157,17 @@ const clubTablesByLocale = {
     differencesLegend: 'Seuls les points qui diffèrent entre les formules sont affichés ici.',
     commonIncludes: [
       { concept: 'Médecine générale', value: '12 visites / an' },
-      { concept: 'Visites supplémentaires', value: '25 €' },
+      { concept: 'Visites supplémentaires', value: '[[VQp0045]]' },
       { concept: 'Soins infirmiers', value: '12 visites / an (pansements et injections*)' },
       { concept: 'Analyses supplémentaires', value: '15 % de remise' },
-      { concept: 'Remises spéciales', value: 'Spécialités 50 € / Psychologie 40 € / Examens diagnostiques Écho/RX 20 % de remise / Autres services 10 % de remise' },
+      { concept: 'Remises spéciales', value: 'Spécialités [[VQp0046]] / Psychologie [[VQp0047]] / Examens diagnostiques Écho/RX 20 % de remise / Autres services 10 % de remise' },
     ] as ClubCommonItem[],
     differences: [
       { concept: 'Bilan annuel', general: 'De base', sport: 'Bilan de base + gamma-GT, phosphatase, TSH/T3/T4, cortisol, vitamine D, créatine kinase, fer et hémoglobine glyquée', senior: 'Bilan de base + vitamine D, PSA, filtration glomérulaire et TSH/T3/T4' },
       { concept: 'Kinésithérapie incluse', general: '5 séances (45 minutes) / an', sport: '10 séances (30 minutes) / an', senior: '5 séances (45 minutes) / an' },
-      { concept: 'Conditions supplémentaires kiné', general: 'Séances supplémentaires : 36 €', sport: 'Séances supplémentaires : 30 € / Forfait 5 séances : 135 € / MEP-EPI : 40 €', senior: 'Forfait mensuel de 5 séances : 180 €' },
+      { concept: 'Conditions supplémentaires kiné', general: 'Séances supplémentaires : [[VQp0048]]', sport: 'Séances supplémentaires : [[VQp0049]] / Forfait 5 séances : [[VQp0050]] / MEP-EPI : [[VQp0051]]', senior: 'Forfait mensuel de 5 séances : [[VQp0052]]' },
       { concept: 'Podologie incluse', general: '1 soin / an', sport: '1 soin / an + bilan biomécanique annuel', senior: '2 soins / an' },
-      { concept: 'Podologie supplémentaire', general: 'Soins supplémentaires : 25 €', sport: 'Soins supplémentaires : 25 € / Semelles : 160 €', senior: 'Soins supplémentaires : forfait 3 pour 2' },
+      { concept: 'Podologie supplémentaire', general: 'Soins supplémentaires : [[VQp0053]]', sport: 'Soins supplémentaires : [[VQp0054]] / Semelles : [[VQp0055]]', senior: 'Soins supplémentaires : forfait 3 pour 2' },
     ] as ClubDifferenceRow[],
   },
   'zh-CN': {
@@ -178,17 +179,17 @@ const clubTablesByLocale = {
     differencesLegend: '这里仅显示各方案之间不同的项目。',
     commonIncludes: [
       { concept: '全科医疗', value: '每年 12 次就诊' },
-      { concept: '后续就诊', value: '25 欧元' },
+      { concept: '后续就诊', value: '[[VQp0056]]' },
       { concept: '护理', value: '每年 12 次（换药和注射*）' },
       { concept: '后续检查', value: '优惠 15%' },
-      { concept: '专属折扣', value: '专科 50 欧元 / 心理 40 欧元 / 影像诊断检查（超声/X 光）8 折 / 其他服务 9 折' },
+      { concept: '专属折扣', value: '专科 [[VQp0057]] / 心理 [[VQp0058]] / 影像诊断检查（超声/X 光）8 折 / 其他服务 9 折' },
     ] as ClubCommonItem[],
     differences: [
       { concept: '年度检查', general: '基础检查', sport: '基础检查 + γ-GT、磷酸酶、TSH/T3/T4、皮质醇、维生素D、肌酸激酶、铁和糖化血红蛋白', senior: '基础检查 + 维生素D、PSA、肾小球滤过和TSH/T3/T4' },
       { concept: '包含物理治疗', general: '每年 5 次（45 分钟）', sport: '每年 10 次（30 分钟）', senior: '每年 5 次（45 分钟）' },
-      { concept: '额外物理治疗条件', general: '后续治疗：36 欧元', sport: '后续治疗：30 欧元 / 5 次套餐：135 欧元 / MEP-EPI：40 欧元', senior: '每月 5 次套餐：180 欧元' },
+      { concept: '额外物理治疗条件', general: '后续治疗：[[VQp0059]]', sport: '后续治疗：[[VQp0060]] / 5 次套餐：[[VQp0061]] / MEP-EPI：[[VQp0062]]', senior: '每月 5 次套餐：[[VQp0063]]' },
       { concept: '包含足病护理', general: '每年 1 次护理', sport: '每年 1 次护理 + 年度生物力学评估', senior: '每年 2 次护理' },
-      { concept: '后续足病护理', general: '后续护理：25 欧元', sport: '后续护理：25 欧元 / 鞋垫：160 欧元', senior: '后续护理：买二送一套餐' },
+      { concept: '后续足病护理', general: '后续护理：[[VQp0064]]', sport: '后续护理：[[VQp0065]] / 鞋垫：[[VQp0066]]', senior: '后续护理：买二送一套餐' },
     ] as ClubDifferenceRow[],
   },
   ar: {
@@ -200,17 +201,17 @@ const clubTablesByLocale = {
     differencesLegend: 'يتم عرض النقاط المختلفة فقط بين البطاقات.',
     commonIncludes: [
       { concept: 'الطب العام', value: '12 زيارة / السنة' },
-      { concept: 'الزيارات اللاحقة', value: '25 يورو' },
+      { concept: 'الزيارات اللاحقة', value: '[[VQp0067]]' },
       { concept: 'التمريض', value: '12 زيارة / السنة (تغيير الضمادات والحقن*)' },
       { concept: 'التحاليل اللاحقة', value: 'خصم 15%' },
-      { concept: 'خصومات خاصة', value: 'التخصصات 50 يورو / علم النفس 40 يورو / الفحوص التشخيصية إيكو/أشعة 20% خصم / خدمات أخرى 10% خصم' },
+      { concept: 'خصومات خاصة', value: 'التخصصات [[VQp0068]] / علم النفس [[VQp0069]] / الفحوص التشخيصية إيكو/أشعة 20% خصم / خدمات أخرى 10% خصم' },
     ] as ClubCommonItem[],
     differences: [
       { concept: 'التحليل السنوي', general: 'أساسي', sport: 'أساسي + غاما وفوسفاتاز وTSH/T3/T4 وكورتيزول وفيتامين د وكرياتين كيناز وحديد وهيموغلوبين سكري', senior: 'أساسي + فيتامين د وPSA والترشيح الكبيبي وTSH/T3/T4' },
       { concept: 'العلاج الطبيعي المشمول', general: '5 جلسات (45 دقيقة) / السنة', sport: '10 جلسات (30 دقيقة) / السنة', senior: '5 جلسات (45 دقيقة) / السنة' },
-      { concept: 'شروط إضافية للعلاج الطبيعي', general: 'الجلسات اللاحقة: 36 يورو', sport: 'الجلسات اللاحقة: 30 يورو / باقة 5 جلسات: 135 يورو / MEP-EPI: 40 يورو', senior: 'باقة شهرية من 5 جلسات: 180 يورو' },
+      { concept: 'شروط إضافية للعلاج الطبيعي', general: 'الجلسات اللاحقة: [[VQp0070]]', sport: 'الجلسات اللاحقة: [[VQp0071]] / باقة 5 جلسات: [[VQp0072]] / MEP-EPI: [[VQp0073]]', senior: 'باقة شهرية من 5 جلسات: [[VQp0074]]' },
       { concept: 'العناية بالقدم المشمولة', general: 'جلسة واحدة / السنة', sport: 'جلسة واحدة / السنة + تقييم ميكانيكا حيوية سنوي', senior: 'جلستان / السنة' },
-      { concept: 'العناية اللاحقة بالقدم', general: 'جلسات لاحقة: 25 يورو', sport: 'جلسات لاحقة: 25 يورو / نعل طبي: 160 يورو', senior: 'جلسات لاحقة: باقة 3 مقابل 2' },
+      { concept: 'العناية اللاحقة بالقدم', general: 'جلسات لاحقة: [[VQp0075]]', sport: 'جلسات لاحقة: [[VQp0076]] / نعل طبي: [[VQp0077]]', senior: 'جلسات لاحقة: باقة 3 مقابل 2' },
     ] as ClubDifferenceRow[],
   },
 } as const;
@@ -256,7 +257,7 @@ const isUniqueValueInRow = (row: ClubDifferenceRow, value: string) => {
           <div class="container">
             <div class="section__header"><span class="section__tag">{content.services}</span><h2 class="section__title">{content.viewAll}</h2></div>
             <div class="services__grid">
-                {serviceList.map((item) => <a href={`${localeBase}servicios/${item.slug}`} class="service-card service-card--link"><div class="service-card__icon" aria-hidden="true"><span class={`medical-icon-${item.slug === 'medicina-general' ? 'i-family-practice' : item.slug === 'ginecologia-obstetricia' ? 'i-womens-health' : item.slug === 'dermatologia' ? 'i-dermatology' : item.slug === 'traumatologia' ? 'i-outpatient' : item.slug === 'aparato-digestivo' ? 'i-internal-medicine' : item.slug === 'psicologia' ? 'i-mental-health' : item.slug === 'fisioterapia' ? 'i-physical-therapy' : item.slug === 'enfermeria' ? 'i-care-staff-area' : item.slug === 'estetica' ? 'i-alternative-complementary' : item.slug === 'diagnostico-por-imagen' ? 'i-radiology' : ''}`} />
+                {serviceList.map((item) => <a href={`${localeBase}servicios/${item.slug}`} class="service-card service-card--link"><div class="service-card__icon" aria-hidden="true"><span class={`medical-icon-${item.slug === 'medicina-general' ? 'i-family-practice' : item.slug === 'ginecologia-obstetricia' ? 'i-womens-health' : item.slug === 'dermatologia' ? 'i-dermatology' : item.slug === 'traumatologia' ? 'i-outpatient' : item.slug === 'aparato-digestivo' ? 'i-internal-medicine' : item.slug === 'psicologia' ? 'i-mental-health' : item.slug === 'fisioterapia' ? 'i-physical-therapy' : item.slug === 'enfermeria' ? 'i-care-staff-area' : item.slug === 'estetica' ? 'i-alternative-complementary' : item.slug === 'nutricion' ? 'i-nutrition' : item.slug === 'diagnostico-por-imagen' ? 'i-radiology' : ''}`} />
                   {item.slug === 'podologia' && <img src={`${base}images/podologia-pie.svg`} alt="" aria-hidden="true" />}
                 </div><h3>{item.title}</h3><p>{item.description}</p></a>)}
             </div>
@@ -355,7 +356,8 @@ const isUniqueValueInRow = (row: ClubDifferenceRow, value: string) => {
         <>
           <section class="specialty-page__hero"><div class="container"><span class="section__tag">{content.services}</span><h1 class="section__title">{service.title}</h1><p class="section__subtitle">{service.subtitle}</p></div></section>
           <section class="section"><div class="container specialty-page__grid"><div class="specialty-page__content"><p>{service.intro}</p><div class="specialty-page__media"><img src={serviceData?.image} alt={service.title} decoding="async" /></div><div class="specialty-page__highlights">{serviceHighlights.map((highlight, index) => <article class="specialty-page__highlight">{serviceGallery[index] && <img src={serviceGallery[index]} alt={highlight.title} loading="lazy" decoding="async" />}<div class="specialty-page__highlight-body"><h3>{highlight.title}</h3><p>{highlight.text}</p></div></article>)}</div><ul class="specialty-page__list">{serviceBullets.map((bullet) => <li>{bullet}</li>)}</ul><div class="specialty-page__actions"><a href={`${localeBase}servicios`} class="btn btn--outline">{content.viewAll}</a></div></div><aside class="specialty-page__card"><h3>{content.appointment}</h3><p>{content.appointmentText}</p><div class="specialty-page__contact"><a href={service && serviceReservationIds[slug || ''] ? `${localeBase}reservar-cita?esp_id=${serviceReservationIds[slug || '']}` : `${localeBase}reservar-cita`} class="btn btn--primary btn--full">{content.book}</a><a href="tel:877643360">877 643 360</a><a href="mailto:info@villaquet.com">info@villaquet.com</a></div><div class="specialty-page__aside-image"><img src={serviceData?.asideImage || serviceData?.image} alt={service.title} loading="lazy" decoding="async" /></div></aside></div></section>
-          {serviceProfessionals.length > 0 && <section class="section section--alt"><div class="container"><div class="section__header"><span class="section__tag">{content.team}</span><h2 class="section__title">{content.professionalsOf} {service.title}</h2></div><div class="team__grid">{serviceProfessionals.map((professional) => <article class="doctor-card"><div class="doctor-card__header"><div class="doctor-card__avatar"><img src={professional.image} alt={professional.nombre} width="72" height="72" loading="lazy" decoding="async" /></div><div><h3>{professional.nombre}</h3><p class="doctor-card__role">{professional.role}</p></div></div><p class="doctor-card__specialty">{content.specialty}: {service.title}</p><p class="doctor-card__bio">{professional.bio}</p></article>)}</div></div></section>}
+          {serviceProfessionals.length > 0 && <section class="section section--alt"><div class="container"><div class="section__header"><span class="section__tag">{content.team}</span><h2 class="section__title">{content.professionalsOf} {service.title}</h2></div><div class="team__grid">{serviceProfessionals.map((professional) => <article class="doctor-card"><div class="doctor-card__header"><div class="doctor-card__avatar"><img src={professional.image} alt={professional.nombre} width="88" height="88" loading="lazy" decoding="async" /></div><div><h3>{professional.nombre}</h3><p class="doctor-card__role">{professional.role}</p></div></div><p class="doctor-card__specialty">{content.specialty}: {service.title}</p><p class="doctor-card__bio">{professional.bio}</p></article>)}</div></div></section>}
+          <RealReelsSection locale={locale} localeBase={localeBase} specialtySlug={slug} />
         </>
       )
     )}

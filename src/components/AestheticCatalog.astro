@@ -1,5 +1,6 @@
 ---
 import { getEsteticaCatalog } from '../data/estetica';
+import RealReelsSection from './RealReelsSection.astro';
 
 interface ProfessionalItem {
   id: string;
@@ -29,6 +30,7 @@ const {
 
 const catalog = getEsteticaCatalog(locale);
 const waBase = 'https://wa.me/34877643360?text=';
+const localeBase = servicesLink.replace(/servicios\/?$/, '');
 ---
 
 <div class="aesthetic-page" lang={catalog.lang} dir={catalog.dir}>
@@ -153,6 +155,8 @@ const waBase = 'https://wa.me/34877643360?text=';
       </div>
     </div>
   </section>
+
+  <RealReelsSection locale={locale} localeBase={localeBase} specialtySlug="estetica" compact={true} />
 
   {catalog.categories.map((category, idx) => (
     <section
@@ -397,6 +401,7 @@ const waBase = 'https://wa.me/34877643360?text=';
     height: auto;
     aspect-ratio: 4 / 3;
     object-fit: cover;
+    object-position: center 18%;
     display: block;
   }
 
@@ -562,6 +567,7 @@ const waBase = 'https://wa.me/34877643360?text=';
     height: auto;
     aspect-ratio: 4 / 3;
     object-fit: cover;
+    object-position: center 20%;
     border-radius: 16px;
     display: block;
   }
