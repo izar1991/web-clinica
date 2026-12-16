@@ -3076,6 +3076,17 @@ body.is-scrolled .search-panel__inner {
   object-position: center 15%;
 }
 
+.specialty-page__aside-image img[src$=".png"] {
+  aspect-ratio: auto;
+  width: 100%;
+  height: auto;
+  max-height: 460px;
+  object-fit: contain;
+  object-position: bottom center;
+  padding: 0.9rem 0.75rem 0;
+  background: linear-gradient(180deg, #eff8f8 0%, #dceeee 100%);
+}
+
 .specialty-page__media:hover img,
 .specialty-page__aside-image:hover img {
   transform: scale(1.025);

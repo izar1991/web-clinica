@@ -282,6 +282,12 @@ const orderedTeam = [...profesionales].sort((a, b) => {
     display: block;
   }
 
+  .pro-card__media img[src$=".png"] {
+    object-fit: contain;
+    object-position: bottom center;
+    padding: 0.65rem 0.5rem 0;
+  }
+
   .pro-card__spec-pill {
     position: absolute;
     bottom: 0.7rem;
