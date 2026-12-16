@@ -1,0 +1,405 @@
+---
+import { clinicPhotos, googleReviews } from '../data/realMedia';
+
+interface Props {
+  locale?: string;
+}
+
+const { locale = 'es' } = Astro.props;
+const isCa = locale === 'ca';
+const langKey = isCa ? 'ca' : 'es';
+
+const copy = isCa
+  ? {
+      reviewsTag: 'Opinió real de pacients · Google Maps',
+      reviewsTitle: 'La confiança dels nostres veïns a Calafell',
+      reviewsRatingLabel: `${googleReviews.rating} ★ a Google (${googleReviews.totalCount} ressenyes · ${googleReviews.fiveStarCount} de 5★)`,
+      reviewsCta: 'Veure totes les ressenyes a Google',
+      writeReview: 'Deixar una ressenya',
+      giftTitle: 'Tracte humà que deixa empremta',
+      giftText: 'Detall real d’agraïment d’una pacient al nostre equip d’infermeria. La proximitat i la cura real són la nostra millor targeta de presentació.',
+      congressTitle: 'Equip en formació contínua',
+      congressText: 'Assistència activa del nostre equip mèdic, d’infermeria i nutrició a congressos científics per aplicar protocols actualitzats.',
+      galleryTag: 'Les nostres instal·lacions reals',
+      galleryTitle: 'Així és Centre Sanitari Villaquet per dins',
+      galleryDesc: 'Fotografies reals de la nostra clínica al Carrer Molí del Blanquet, 24 (El Vilarenc, Calafell).',
+      badges: [
+        'Accés 100 % adaptat a cadira de rodes',
+        'Aparcament gratuït al carrer',
+        'Atenció en 7 idiomes',
+        'Pagament amb targeta i contactless',
+      ],
+    }
+  : {
+      reviewsTag: 'Opinión real de pacientes · Google Maps',
+      reviewsTitle: 'La confianza de nuestros vecinos en Calafell',
+      reviewsRatingLabel: `${googleReviews.rating} ★ en Google (${googleReviews.totalCount} reseñas · ${googleReviews.fiveStarCount} de 5★)`,
+      reviewsCta: 'Ver todas las reseñas en Google',
+      writeReview: 'Dejar una reseña',
+      giftTitle: 'Trato humano que deja huella',
+      giftText: 'Detalle real de agradecimiento de una paciente a nuestro equipo de enfermería. La cercanía real es nuestra mejor carta de presentación.',
+      congressTitle: 'Equipo en formación continua',
+      congressText: 'Asistencia activa de nuestro equipo médico, de enfermería y nutrición a congresos científicos para aplicar protocolos actualizados.',
+      galleryTag: 'Nuestras instalaciones reales',
+      galleryTitle: 'Así es Centre Sanitari Villaquet por dentro',
+      galleryDesc: 'Fotografías reales de nuestra clínica en Carrer Molí del Blanquet, 24 (El Vilarenc, Calafell).',
+      badges: [
+        'Acceso 100 % adaptado a silla de ruedas',
+        'Aparcamiento gratuito en la calle',
+        'Atención en 7 idiomas',
+        'Pago con tarjeta y contactless',
+      ],
+    };
+---
+
+<section class="section" id="resenas">
+  <div class="container">
+    <div class="reviews-header">
+      <div>
+        <span class="section__tag">{copy.reviewsTag}</span>
+        <h2 class="section__title">{copy.reviewsTitle}</h2>
+      </div>
+      <div class="reviews-badge">
+        <span class="reviews-badge__stars" aria-hidden="true">★★★★★</span>
+        <strong>{copy.reviewsRatingLabel}</strong>
+        <div class="reviews-badge__links">
+          <a href={googleReviews.mapsUrl} target="_blank" rel="noopener noreferrer">{copy.reviewsCta} ↗</a>
+          <span>·</span>
+          <a href={googleReviews.reviewUrl} target="_blank" rel="noopener noreferrer">{copy.writeReview}</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="reviews-grid">
+      {googleReviews.items.map((review) => (
+        <article class="review-card">
+          <div class="review-card__top">
+            <span class="review-card__stars" aria-label={`${review.stars} estrellas`}>{'★'.repeat(review.stars)}</span>
+            <span class="review-card__service">{review.service[langKey]}</span>
+          </div>
+          <p class="review-card__quote">{review.text}</p>
+          <footer class="review-card__author">
+            <strong>{review.author}</strong>
+            <span>{review.tag}</span>
+          </footer>
+        </article>
+      ))}
+    </div>
+
+    <div class="human-moments">
+      <article class="moment-card">
+        <img
+          src={googleReviews.patientGiftPhoto}
+          alt={copy.giftTitle}
+          width="640"
+          height="640"
+          loading="lazy"
+          decoding="async"
+        />
+        <div class="moment-card__body">
+          <h3>{copy.giftTitle}</h3>
+          <p>{copy.giftText}</p>
+        </div>
+      </article>
+      <article class="moment-card">
+        <img
+          src={googleReviews.teamCongressPhoto}
+          alt={copy.congressTitle}
+          width="640"
+          height="640"
+          loading="lazy"
+          decoding="async"
+        />
+        <div class="moment-card__body">
+          <h3>{copy.congressTitle}</h3>
+          <p>{copy.congressText}</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section section--alt" id="instalaciones">
+  <div class="container">
+    <div class="section__header gallery-header">
+      <span class="section__tag">{copy.galleryTag}</span>
+      <h2 class="section__title">{copy.galleryTitle}</h2>
+      <p class="section__desc">{copy.galleryDesc}</p>
+    </div>
+
+    <ul class="clinic-amenities" aria-label="Comodidades del centro">
+      {copy.badges.map((badge) => (
+        <li>
+          <span aria-hidden="true">✓</span>
+          <span>{badge}</span>
+        </li>
+      ))}
+    </ul>
+
+    <div class="clinic-gallery">
+      {clinicPhotos.map((photo, index) => (
+        <figure class={`clinic-gallery__item ${index === 0 ? 'clinic-gallery__item--wide' : ''}`}>
+          <img
+            src={photo.src}
+            alt={photo.title[langKey]}
+            width={photo.width}
+            height={photo.height}
+            loading="lazy"
+            decoding="async"
+          />
+          <figcaption>
+            <strong>{photo.title[langKey]}</strong>
+            <span>{photo.caption[langKey]}</span>
+          </figcaption>
+        </figure>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .reviews-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+  }
+
+  .reviews-badge {
+    background: var(--color-bg-alt, #f4f8f8);
+    border: 1px solid var(--color-border, #e2eaec);
+    border-radius: 18px;
+    padding: 0.95rem 1.25rem;
+    display: grid;
+    gap: 0.25rem;
+  }
+
+  .reviews-badge__stars {
+    color: #d97706;
+    font-size: 1.05rem;
+    letter-spacing: 0.08em;
+  }
+
+  .reviews-badge strong {
+    color: var(--color-primary-dark, #095456);
+    font-size: 0.95rem;
+  }
+
+  .reviews-badge__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    font-size: 0.83rem;
+    font-weight: 600;
+  }
+
+  .reviews-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr));
+    gap: 1.25rem;
+    margin-bottom: 1.75rem;
+  }
+
+  .review-card {
+    background: #ffffff;
+    border: 1px solid var(--color-border, #e2eaec);
+    border-radius: 20px;
+    padding: 1.35rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+    box-shadow: 0 6px 18px rgba(9, 77, 79, 0.05);
+  }
+
+  .review-card__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+  }
+
+  .review-card__stars {
+    color: #d97706;
+    font-size: 0.95rem;
+    letter-spacing: 0.06em;
+  }
+
+  .review-card__service {
+    font-size: 0.74rem;
+    font-weight: 700;
+    color: var(--color-primary-dark, #095456);
+    background: var(--color-accent, #e8f6f6);
+    padding: 0.22rem 0.6rem;
+    border-radius: 999px;
+  }
+
+  .review-card__quote {
+    font-size: 0.93rem;
+    line-height: 1.6;
+    color: var(--color-text, #1a2332);
+    margin: 0;
+    flex: 1 1 auto;
+  }
+
+  .review-card__author {
+    border-top: 1px solid var(--color-border, #e2eaec);
+    padding-top: 0.7rem;
+    display: flex;
+    flex-direction: column;
+    font-size: 0.82rem;
+  }
+
+  .review-card__author strong {
+    color: var(--color-text, #1a2332);
+  }
+
+  .review-card__author span {
+    color: var(--color-text-muted, #5a6578);
+  }
+
+  .human-moments {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem;
+  }
+
+  .moment-card {
+    display: grid;
+    grid-template-columns: 140px minmax(0, 1fr);
+    gap: 1.15rem;
+    align-items: center;
+    background: var(--color-bg-alt, #f4f8f8);
+    border: 1px solid var(--color-border, #e2eaec);
+    border-radius: 20px;
+    padding: 0.95rem;
+  }
+
+  .moment-card img {
+    width: 140px;
+    height: 140px;
+    object-fit: cover;
+    border-radius: 14px;
+    display: block;
+  }
+
+  .moment-card__body h3 {
+    font-size: 1rem;
+    color: var(--color-primary-dark, #095456);
+    margin: 0 0 0.35rem;
+  }
+
+  .moment-card__body p {
+    font-size: 0.88rem;
+    line-height: 1.55;
+    color: var(--color-text-muted, #5a6578);
+    margin: 0;
+  }
+
+  .gallery-header {
+    max-width: 720px;
+    margin-inline: auto;
+    text-align: center;
+    margin-bottom: 1.5rem;
+  }
+
+  .clinic-amenities {
+    display: flex;
+    flex-wrap: wrap;
+    flex-wrap: balance;
+    justify-content: center;
+    gap: 0.65rem;
+    margin-bottom: 2rem;
+  }
+
+  .clinic-amenities li {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.45rem 0.9rem;
+    border-radius: 999px;
+    background: #ffffff;
+    border: 1px solid var(--color-border, #e2eaec);
+    color: var(--color-primary-dark, #095456);
+    font-size: 0.85rem;
+    font-weight: 600;
+  }
+
+  .clinic-gallery {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.15rem;
+  }
+
+  .clinic-gallery__item {
+    margin: 0;
+    background: #ffffff;
+    border: 1px solid var(--color-border, #e2eaec);
+    border-radius: 20px;
+    overflow: clip;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 6px 18px rgba(9, 77, 79, 0.05);
+  }
+
+  .clinic-gallery__item--wide {
+    grid-column: span 2;
+  }
+
+  .clinic-gallery__item img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    display: block;
+  }
+
+  .clinic-gallery__item--wide img {
+    aspect-ratio: 16 / 9;
+  }
+
+  .clinic-gallery__item figcaption {
+    padding: 0.9rem 1.05rem;
+    display: grid;
+    gap: 0.2rem;
+  }
+
+  .clinic-gallery__item strong {
+    font-size: 0.95rem;
+    color: var(--color-text, #1a2332);
+  }
+
+  .clinic-gallery__item span {
+    font-size: 0.84rem;
+    color: var(--color-text-muted, #5a6578);
+  }
+
+  @media (max-width: 900px) {
+    .human-moments,
+    .clinic-gallery {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .clinic-gallery__item--wide {
+      grid-column: span 1;
+    }
+
+    .clinic-gallery__item--wide img {
+      aspect-ratio: 4 / 3;
+    }
+  }
+
+  @media (max-width: 520px) {
+    .moment-card {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .moment-card img {
+      width: 100%;
+      height: auto;
+      aspect-ratio: 16 / 10;
+    }
+  }
+</style>

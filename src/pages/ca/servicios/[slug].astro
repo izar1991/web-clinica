@@ -1,8 +1,10 @@
 ---
 import Layout from '../../../layouts/Layout.astro';
 import AestheticCatalog from '../../../components/AestheticCatalog.astro';
+import RealReelsSection from '../../../components/RealReelsSection.astro';
 import { contenidoEspecialidades, profesionales } from '../../../data/especialidades';
 import { contingutEspecialitatsCa, professionalsCa } from '../../../data/catala';
+import { specialtyAccessMode } from '../../../data/realMedia';
 
 export async function getStaticPaths() {
   return Object.entries(contingutEspecialitatsCa).map(([slug, data]) => {
@@ -35,6 +37,7 @@ const reservationIdsBySlug: Record<string, string> = {
 };
 const profesionalesEspecialidad = profesionales.filter((profesional) => (profesional.especialidades || [profesional.especialidad]).includes(slug || ''));
 const professionals = professionalsCa as Record<string, { role: string; bio: string }>;
+const accessMode = specialtyAccessMode[(slug || '') as keyof typeof specialtyAccessMode];
 const reservationLink = reservationIdsBySlug[slug || ''] ? `${localeBase}reservar-cita?esp_id=${reservationIdsBySlug[slug || '']}` : `${localeBase}reservar-cita`;
 const serviceJsonLd = {
   '@context': 'https://schema.org',
@@ -77,6 +80,11 @@ const serviceJsonLd = {
             <span class="section__tag">Especialitat</span>
             <h1 class="section__title">{data.title}</h1>
             <p class="section__subtitle">{data.subtitle}</p>
+            {accessMode && (
+              <p class="specialty-access-pill" data-access-type={accessMode.type}>
+                {accessMode.ca}
+              </p>
+            )}
           </div>
         </section>
 
@@ -137,7 +145,7 @@ const serviceJsonLd = {
                   <article class="doctor-card">
                     <div class="doctor-card__header">
                       <div class="doctor-card__avatar">
-                        <img src={profesional.image} alt={profesional.nombre} width="72" height="72" loading="lazy" decoding="async" />
+                        <img src={profesional.image} alt={profesional.nombre} width="88" height="88" loading="lazy" decoding="async" />
                       </div>
                       <div>
                         <h3>{profesional.nombre}</h3>
@@ -151,7 +159,30 @@ const serviceJsonLd = {
             </div>
           </section>
         )}
+
+        <RealReelsSection locale="ca" localeBase={localeBase} specialtySlug={slug} />
       </>
     )}
   </main>
 </Layout>
+
+<style>
+  .specialty-access-pill {
+    display: inline-flex;
+    align-items: center;
+    margin-top: 0.9rem;
+    padding: 0.42rem 0.95rem;
+    border-radius: 999px;
+    background: rgba(13, 115, 119, 0.1);
+    border: 1px solid rgba(13, 115, 119, 0.25);
+    color: var(--color-primary-dark, #095456);
+    font-size: 0.84rem;
+    font-weight: 700;
+  }
+
+  .specialty-access-pill[data-access-type="private"] {
+    background: rgba(180, 83, 9, 0.1);
+    border-color: rgba(180, 83, 9, 0.28);
+    color: #92400e;
+  }
+</style>
