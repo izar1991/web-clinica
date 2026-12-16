@@ -381,6 +381,7 @@ const server = http.createServer(async (req, res) => {
       const saved = verifyToken(cookies[OAUTH_COOKIE]);
 
       if (!code || !saved || !returnedState || saved.state !== returnedState) {
+        console.warn('[google callback] invalid state/code', { hasCode: Boolean(code), hasSaved: Boolean(saved), stateMatch: saved?.state === returnedState });
         return redirect(res, `${PUBLIC_WEB_ORIGIN}/acceso/?error=google_state`, [clearOauth]);
       }
 
@@ -398,6 +399,7 @@ const server = http.createServer(async (req, res) => {
       });
 
       if (!tokenRes.ok) {
+        console.warn('[google callback] token exchange failed:', tokenRes.status, await tokenRes.text().catch(() => ''));
         return redirect(res, `${PUBLIC_WEB_ORIGIN}/acceso/?error=google_token`, [clearOauth]);
       }
 
