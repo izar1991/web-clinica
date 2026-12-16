@@ -22,6 +22,8 @@ function isValidApiUrl(url) {
 const clearPrices = () => {
   prices.forEach((el, i) => {
     el.textContent = originalPrices[i];
+    el.style.textDecoration = 'underline';
+    el.style.pointerEvents = '';
   });
 };
 
@@ -150,7 +152,11 @@ async function render() {
     if (active && prices.length) {
       const values = await post('/patient/prices', { keys: prices.map((el) => el.dataset.amount) });
       for (const el of prices) {
-        if (values[el.dataset.amount]) el.textContent = values[el.dataset.amount];
+        if (values[el.dataset.amount]) {
+          el.textContent = values[el.dataset.amount];
+          el.style.textDecoration = 'none';
+          el.style.pointerEvents = 'none';
+        }
       }
     }
   } catch {
