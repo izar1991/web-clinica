@@ -1,3 +1,4 @@
+import protectedPrices from './scripts/protected.mjs';
 // @ts-check
 import { defineConfig } from 'astro/config';
 
@@ -17,6 +18,7 @@ export default defineConfig({
   },
 
   integrations: [
+    protectedPrices,
     sitemap({
       filter: (page) => !/\/gracias(-redirect|\/redirect)?\/?$/.test(new URL(page).pathname),
     }),
