@@ -2306,12 +2306,17 @@ body.is-scrolled .search-panel__inner {
   min-width: 130px;
 }
 
+.nowrap {
+  white-space: nowrap;
+}
+
 .hero__stat strong {
   display: block;
   font-family: var(--font-display);
-  font-size: 1.8rem;
+  font-size: clamp(1.3rem, 2.2vw, 1.75rem);
   color: var(--color-primary);
-  line-height: 1;
+  line-height: 1.15;
+  white-space: nowrap;
   margin-bottom: 0.25rem;
 }
 

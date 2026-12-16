@@ -115,9 +115,9 @@ const journeys = patientJourneys.ca;
               <strong>{mutuas.length}</strong>
               <span>Mútues i privat</span>
             </div>
-            <div class="home-hero__stat">
-              <strong>Dl–Dv 8–13 · 15–20</strong>
-              <span>Horari a Calafell</span>
+            <div class="home-hero__stat home-hero__stat--hours">
+              <strong>8:00–13:00 · 15:00–20:00</strong>
+              <span>Horari Dl–Dv · Calafell</span>
             </div>
           </div>
         </div>
@@ -381,7 +381,7 @@ const journeys = patientJourneys.ca;
             </div>
             <div>
               <strong>Horari</strong>
-              <p>Dilluns - Divendres: 8:00–13:00, 15:00–20:00</p>
+              <p>Dilluns a divendres: <span class="nowrap">8:00–13:00</span> · <span class="nowrap">15:00–20:00</span></p>
             </div>
           </div>
 
@@ -481,22 +481,35 @@ const journeys = patientJourneys.ca;
 
   .home-hero__stats {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 0.75rem;
+    grid-template-columns: repeat(3, minmax(0, auto)) minmax(max-content, 1fr);
+    gap: 0.9rem 1.35rem;
+    align-items: start;
     padding-top: 1.25rem;
     border-top: 1px solid rgba(255, 255, 255, 0.16);
+  }
+
+  .home-hero__stat {
+    min-width: 0;
   }
 
   .home-hero__stat strong {
     display: block;
     font-size: 1.15rem;
     color: #ffffff;
-    line-height: 1.2;
+    line-height: 1.25;
+    white-space: nowrap;
+  }
+
+  .home-hero__stat--hours strong {
+    font-size: 1rem;
+    letter-spacing: -0.01em;
   }
 
   .home-hero__stat span {
+    display: block;
     font-size: 0.78rem;
     color: rgba(255, 255, 255, 0.78);
+    margin-top: 0.15rem;
   }
 
   .home-hero__collage {
@@ -659,6 +672,12 @@ const journeys = patientJourneys.ca;
     margin-bottom: 1.15rem;
   }
 
+  @media (max-width: 1220px) and (min-width: 1025px) {
+    .home-hero__stats {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
   @media (max-width: 1024px) {
     .home-hero__grid {
       grid-template-columns: minmax(0, 1fr);
@@ -669,9 +688,13 @@ const journeys = patientJourneys.ca;
     }
   }
 
-  @media (max-width: 640px) {
+  @media (max-width: 680px) {
     .home-hero__stats {
       grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .home-hero__stat--hours {
+      grid-column: 1 / -1;
     }
 
     .journeys-grid {
