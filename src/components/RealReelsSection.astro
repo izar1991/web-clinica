@@ -1,0 +1,604 @@
+---
+import { socialReels } from '../data/realMedia';
+
+interface Props {
+  locale?: string;
+  localeBase?: string;
+  specialtySlug?: string;
+  compact?: boolean;
+}
+
+const { locale = 'es', localeBase = '/', specialtySlug, compact = false } = Astro.props;
+const langKey = locale === 'ca' ? 'ca' : locale === 'es' ? 'es' : 'en';
+
+const reels = specialtySlug
+  ? socialReels.filter((r) => r.specialtySlug === specialtySlug)
+  : socialReels;
+
+const copy = {
+  es: {
+    tag: 'En acción · @csv_calafell',
+    title: specialtySlug ? 'Nuestros especialistas en consulta (vídeos reales)' : 'Así trabajamos cada día en consulta',
+    desc: specialtySlug
+      ? 'Descubre en vídeos reales de nuestra clínica cómo realizamos las valoraciones y tratamientos.'
+      : 'Vídeos reales publicados por nuestro equipo de podología, fisioterapia, enfermería dermoestética, nutrición y fertilidad.',
+    watch: 'Ver vídeo',
+    openIg: 'Ver en Instagram ↗',
+    goSpecialty: 'Ver especialidad',
+    followIg: 'Seguir a @csv_calafell en Instagram',
+    prev: 'Vídeos anteriores',
+    next: 'Siguientes vídeos',
+    close: 'Cerrar vídeo',
+    note: 'Al abrir el vídeo se carga el reproductor oficial de Instagram. También puedes verlo directamente en nuestra cuenta.',
+  },
+  ca: {
+    tag: 'En acció · @csv_calafell',
+    title: specialtySlug ? 'Els nostres especialistes a consulta (vídeos reals)' : 'Així treballem cada dia a consulta',
+    desc: specialtySlug
+      ? 'Descobreix en vídeos reals del nostre centre com fem les valoracions i tractaments.'
+      : 'Vídeos reals publicats pel nostre equip de podologia, fisioteràpia, infermeria dermoestètica, nutrició i fertilitat.',
+    watch: 'Veure vídeo',
+    openIg: 'Obrir a Instagram ↗',
+    goSpecialty: 'Veure especialitat',
+    followIg: 'Seguir @csv_calafell a Instagram',
+    prev: 'Vídeos anteriors',
+    next: 'Següents vídeos',
+    close: 'Tancar vídeo',
+    note: 'En obrir el vídeo es carrega el reproductor oficial d’Instagram. També el pots veure directament al nostre perfil.',
+  },
+  en: {
+    tag: 'In action · @csv_calafell',
+    title: specialtySlug ? 'Our specialists in clinic (real videos)' : 'Inside our consultations every day',
+    desc: specialtySlug
+      ? 'Watch real clinic reels showing how our specialists assess and treat patients.'
+      : 'Real videos shared by our podiatry, physiotherapy, aesthetic nursing, nutrition and fertility team in Calafell.',
+    watch: 'Watch reel',
+    openIg: 'Open on Instagram ↗',
+    goSpecialty: 'View specialty',
+    followIg: 'Follow @csv_calafell on Instagram',
+    prev: 'Previous videos',
+    next: 'Next videos',
+    close: 'Close video',
+    note: 'Opening a video loads Instagram’s official player, or you can open it directly on Instagram.',
+  },
+}[langKey];
+
+const sectionId = specialtySlug ? `reels-${specialtySlug}` : 'en-accion';
+const dialogId = `reel-dialog-${specialtySlug || 'home'}`;
+---
+
+{reels.length > 0 && (
+  <section
+    id={sectionId}
+    class={`section reels-section ${compact ? 'reels-section--compact' : 'section--alt'}`}
+    aria-labelledby={`${sectionId}-title`}
+  >
+    <div class="container">
+      <div class="reels-section__top">
+        <div class="reels-section__heading">
+          <span class="section__tag">{copy.tag}</span>
+          <h2 id={`${sectionId}-title`} class="section__title">{copy.title}</h2>
+          <p class="section__desc">{copy.desc}</p>
+        </div>
+
+        <div class="reels-section__controls">
+          {reels.length > 2 && (
+            <div class="reels-nav" aria-label="Navegación del carrusel">
+              <button type="button" class="reels-nav__btn" data-reel-prev={sectionId} aria-label={copy.prev}>←</button>
+              <button type="button" class="reels-nav__btn" data-reel-next={sectionId} aria-label={copy.next}>→</button>
+            </div>
+          )}
+          <a
+            href="https://www.instagram.com/csv_calafell/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn--outline"
+          >
+            {copy.followIg}
+          </a>
+        </div>
+      </div>
+
+      <div
+        class="reels-track"
+        role="region"
+        aria-roledescription="carousel"
+        aria-label={copy.title}
+        data-reel-track={sectionId}
+        tabindex="0"
+      >
+        {reels.map((reel, idx) => (
+          <article
+            class="reel-card"
+            role="group"
+            aria-roledescription="slide"
+            aria-label={`${idx + 1} / ${reels.length}`}
+            data-reel-id={reel.id}
+          >
+            <button
+              type="button"
+              class="reel-card__media"
+              data-open-reel
+              data-dialog-target={dialogId}
+              data-embed-url={reel.embedUrl}
+              data-ig-url={reel.instagramUrl}
+              data-reel-title={reel.title[langKey]}
+              data-reel-pro={reel.professionalName}
+              data-reel-spec-url={`${localeBase}servicios/${reel.specialtySlug}`}
+              aria-label={`${copy.watch}: ${reel.title[langKey]} (${reel.professionalName})`}
+            >
+              <img
+                src={reel.poster}
+                alt={`${reel.professionalName} — ${reel.title[langKey]}`}
+                width="360"
+                height="640"
+                loading="lazy"
+                decoding="async"
+              />
+              <span class="reel-card__badge">{reel.badge[langKey]}</span>
+              <span class="reel-card__play" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="currentColor" width="24" height="24"><path d="M8 5v14l11-7z"/></svg>
+              </span>
+              <span class="reel-card__gradient" aria-hidden="true"></span>
+              <span class="reel-card__pro">{reel.professionalName}</span>
+            </button>
+
+            <div class="reel-card__body">
+              <h3>{reel.title[langKey]}</h3>
+              <p>{reel.summary[langKey]}</p>
+            </div>
+
+            <footer class="reel-card__footer">
+              <a href={`${localeBase}servicios/${reel.specialtySlug}`} class="reel-card__link">
+                {copy.goSpecialty} →
+              </a>
+              <a
+                href={reel.instagramUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="reel-card__ig"
+              >
+                {copy.openIg}
+              </a>
+            </footer>
+          </article>
+        ))}
+      </div>
+    </div>
+
+    <dialog id={dialogId} class="reel-dialog" closedby="any" aria-labelledby={`${dialogId}-title`}>
+      <div class="reel-dialog__shell">
+        <header class="reel-dialog__head">
+          <div>
+            <p class="reel-dialog__pro" data-reel-dialog-pro></p>
+            <h1 id={`${dialogId}-title`} class="reel-dialog__title" data-reel-dialog-title></h1>
+          </div>
+          <form method="dialog">
+            <button type="submit" class="reel-dialog__close" aria-label={copy.close} autofocus>✕</button>
+          </form>
+        </header>
+
+        <div class="reel-dialog__frame" data-reel-dialog-frame></div>
+
+        <footer class="reel-dialog__foot">
+          <p class="reel-dialog__note">{copy.note}</p>
+          <div class="reel-dialog__actions">
+            <a href="#" class="btn btn--primary" data-reel-dialog-spec>{copy.goSpecialty}</a>
+            <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn--outline" data-reel-dialog-ig>{copy.openIg}</a>
+          </div>
+        </footer>
+      </div>
+    </dialog>
+  </section>
+)}
+
+<script is:inline>
+  (function () {
+    if (window.__csvReelsInitialized) return;
+    window.__csvReelsInitialized = true;
+
+    function openReelModal(trigger) {
+      const dialogId = trigger.getAttribute('data-dialog-target');
+      const dialog = dialogId ? document.getElementById(dialogId) : document.querySelector('.reel-dialog');
+      if (!dialog || typeof dialog.showModal !== 'function') {
+        const fallbackUrl = trigger.getAttribute('data-ig-url');
+        if (fallbackUrl) window.open(fallbackUrl, '_blank', 'noopener,noreferrer');
+        return;
+      }
+
+      const embedUrl = trigger.getAttribute('data-embed-url') || '';
+      const igUrl = trigger.getAttribute('data-ig-url') || '#';
+      const title = trigger.getAttribute('data-reel-title') || '';
+      const pro = trigger.getAttribute('data-reel-pro') || '';
+      const specUrl = trigger.getAttribute('data-reel-spec-url') || '#';
+
+      const titleEl = dialog.querySelector('[data-reel-dialog-title]');
+      const proEl = dialog.querySelector('[data-reel-dialog-pro]');
+      const frameEl = dialog.querySelector('[data-reel-dialog-frame]');
+      const igEl = dialog.querySelector('[data-reel-dialog-ig]');
+      const specEl = dialog.querySelector('[data-reel-dialog-spec]');
+
+      if (titleEl) titleEl.textContent = title;
+      if (proEl) proEl.textContent = pro;
+      if (igEl) igEl.setAttribute('href', igUrl);
+      if (specEl) specEl.setAttribute('href', specUrl);
+      if (frameEl) {
+        frameEl.innerHTML = '';
+        const iframe = document.createElement('iframe');
+        iframe.src = embedUrl;
+        iframe.title = title || 'Instagram Reel Centre Sanitari Villaquet';
+        iframe.loading = 'eager';
+        iframe.allowFullscreen = true;
+        iframe.setAttribute('allow', 'autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share');
+        iframe.className = 'reel-dialog__iframe';
+        frameEl.appendChild(iframe);
+      }
+
+      dialog.showModal();
+    }
+
+    document.addEventListener('click', function (e) {
+      const trigger = e.target.closest('[data-open-reel]');
+      if (trigger) {
+        e.preventDefault();
+        openReelModal(trigger);
+        return;
+      }
+
+      const prevBtn = e.target.closest('[data-reel-prev]');
+      if (prevBtn) {
+        const track = document.querySelector(`[data-reel-track="${prevBtn.getAttribute('data-reel-prev')}"]`);
+        if (track) track.scrollBy({ left: -340, behavior: 'smooth' });
+        return;
+      }
+
+      const nextBtn = e.target.closest('[data-reel-next]');
+      if (nextBtn) {
+        const track = document.querySelector(`[data-reel-track="${nextBtn.getAttribute('data-reel-next')}"]`);
+        if (track) track.scrollBy({ left: 340, behavior: 'smooth' });
+      }
+    });
+
+    document.querySelectorAll('.reel-dialog').forEach(function (dialog) {
+      dialog.addEventListener('close', function () {
+        const frameEl = dialog.querySelector('[data-reel-dialog-frame]');
+        if (frameEl) frameEl.innerHTML = '';
+        dialog.returnValue = '';
+      });
+
+      if (!('closedBy' in HTMLDialogElement.prototype)) {
+        let pressedOutside = false;
+        const outside = function (e) {
+          const r = dialog.getBoundingClientRect();
+          return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+        };
+        dialog.addEventListener('pointerdown', function (e) { pressedOutside = outside(e); });
+        dialog.addEventListener('pointerup', function (e) { if (pressedOutside && outside(e)) dialog.close(); });
+      }
+    });
+
+    window.__openVillaquetReelById = function (reelId) {
+      const cardBtn = document.querySelector(`[data-reel-id="${reelId}"] [data-open-reel]`);
+      if (cardBtn) openReelModal(cardBtn);
+    };
+  })();
+</script>
+
+<style>
+  .reels-section__top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+  }
+
+  .reels-section__heading {
+    max-width: 640px;
+  }
+
+  .reels-section__controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .reels-nav {
+    display: inline-flex;
+    gap: 0.45rem;
+  }
+
+  .reels-nav__btn {
+    width: 42px;
+    height: 42px;
+    border-radius: 999px;
+    border: 1px solid var(--color-border, #e2eaec);
+    background: #ffffff;
+    color: var(--color-primary-dark, #095456);
+    font-size: 1.1rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+    touch-action: manipulation;
+    transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+  }
+
+  .reels-nav__btn:hover,
+  .reels-nav__btn:focus-visible {
+    background: var(--color-primary, #0d7377);
+    border-color: var(--color-primary, #0d7377);
+    color: #ffffff;
+  }
+
+  .reels-track {
+    display: flex;
+    gap: 1.25rem;
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+    overscroll-behavior-x: contain;
+    padding-bottom: 0.75rem;
+    touch-action: manipulation;
+    scrollbar-width: thin;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .reels-track {
+      scroll-behavior: smooth;
+    }
+  }
+
+  .reel-card {
+    flex: 0 0 min(290px, 82vw);
+    scroll-snap-align: start;
+    display: flex;
+    flex-direction: column;
+    background: #ffffff;
+    border: 1px solid var(--color-border, #e2eaec);
+    border-radius: 22px;
+    overflow: clip;
+    box-shadow: 0 10px 24px rgba(9, 77, 79, 0.07);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .reel-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 16px 32px rgba(9, 77, 79, 0.12);
+  }
+
+  .reel-card__media {
+    position: relative;
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    padding: 0;
+    border: 0;
+    background: #0b3c3e;
+    cursor: pointer;
+    overflow: clip;
+    text-align: left;
+  }
+
+  .reel-card__media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 22%;
+    display: block;
+    transition: transform 0.35s ease;
+  }
+
+  .reel-card__media:hover img {
+    transform: scale(1.03);
+  }
+
+  .reel-card__gradient {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(6, 36, 38, 0.25) 0%, rgba(6, 36, 38, 0.05) 45%, rgba(6, 36, 38, 0.82) 100%);
+    pointer-events: none;
+  }
+
+  .reel-card__badge {
+    position: absolute;
+    top: 0.85rem;
+    inset-inline-start: 0.85rem;
+    z-index: 2;
+    padding: 0.32rem 0.72rem;
+    border-radius: 999px;
+    background: rgba(9, 84, 86, 0.9);
+    color: #ffffff;
+    font-size: 0.73rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .reel-card__play {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 2;
+    width: 58px;
+    height: 58px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.92);
+    color: var(--color-primary-dark, #095456);
+    display: grid;
+    place-items: center;
+    box-shadow: 0 12px 26px rgba(0, 0, 0, 0.28);
+    transition: transform 0.2s ease, background 0.2s ease;
+  }
+
+  .reel-card__media:hover .reel-card__play {
+    transform: translate(-50%, -50%) scale(1.08);
+    background: #ffffff;
+  }
+
+  .reel-card__pro {
+    position: absolute;
+    bottom: 0.85rem;
+    inset-inline-start: 0.95rem;
+    inset-inline-end: 0.95rem;
+    z-index: 2;
+    color: #ffffff;
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
+  }
+
+  .reel-card__body {
+    padding: 1.1rem 1.15rem 0.75rem;
+    flex: 1 1 auto;
+  }
+
+  .reel-card__body h3 {
+    font-size: 1rem;
+    line-height: 1.35;
+    color: var(--color-text, #1a2332);
+    margin: 0 0 0.45rem;
+  }
+
+  .reel-card__body p {
+    font-size: 0.87rem;
+    line-height: 1.5;
+    color: var(--color-text-muted, #5a6578);
+    margin: 0;
+  }
+
+  .reel-card__footer {
+    padding: 0.8rem 1.15rem 1.05rem;
+    border-top: 1px solid var(--color-border, #e2eaec);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    font-size: 0.83rem;
+  }
+
+  .reel-card__link {
+    font-weight: 700;
+    color: var(--color-primary-dark, #095456);
+  }
+
+  .reel-card__ig {
+    color: var(--color-text-muted, #5a6578);
+    font-weight: 600;
+  }
+
+  .reel-dialog {
+    padding: 0;
+    border: 0;
+    border-radius: 24px;
+    width: min(460px, 94vw);
+    max-height: 92dvh;
+    margin: auto;
+    background: #ffffff;
+    box-shadow: 0 28px 60px rgba(4, 24, 26, 0.42);
+    overflow: hidden;
+  }
+
+  .reel-dialog:modal {
+    overscroll-behavior: contain;
+  }
+
+  .reel-dialog::backdrop {
+    background: rgba(6, 30, 32, 0.72);
+    backdrop-filter: blur(4px);
+    overflow: hidden;
+    overscroll-behavior: contain;
+  }
+
+  .reel-dialog__shell {
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    max-height: 92dvh;
+  }
+
+  .reel-dialog__head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1rem 1.25rem;
+    border-bottom: 1px solid var(--color-border, #e2eaec);
+  }
+
+  .reel-dialog__pro {
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--color-primary, #0d7377);
+    margin: 0 0 0.2rem;
+  }
+
+  .reel-dialog__title {
+    font-family: var(--font-display);
+    font-size: 1.1rem;
+    line-height: 1.3;
+    color: var(--color-text, #1a2332);
+    margin: 0;
+  }
+
+  .reel-dialog__close {
+    width: 36px;
+    height: 36px;
+    border-radius: 999px;
+    border: 1px solid var(--color-border, #e2eaec);
+    background: var(--color-bg-alt, #f4f8f8);
+    color: var(--color-text, #1a2332);
+    font-size: 1rem;
+    cursor: pointer;
+    flex: none;
+  }
+
+  .reel-dialog__frame {
+    background: #0c1f20;
+    min-height: 460px;
+    max-height: 62dvh;
+    overflow-y: auto;
+  }
+
+  .reel-dialog__iframe {
+    width: 100%;
+    height: 540px;
+    border: 0;
+    display: block;
+  }
+
+  .reel-dialog__foot {
+    padding: 0.9rem 1.25rem 1.1rem;
+    border-top: 1px solid var(--color-border, #e2eaec);
+    display: grid;
+    gap: 0.75rem;
+  }
+
+  .reel-dialog__note {
+    font-size: 0.78rem;
+    color: var(--color-text-muted, #5a6578);
+    margin: 0;
+  }
+
+  .reel-dialog__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .reel-card,
+    .reel-card__media img,
+    .reel-card__play {
+      transition: none;
+    }
+
+    .reel-card:hover,
+    .reel-card__media:hover img {
+      transform: none;
+    }
+  }
+</style>

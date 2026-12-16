@@ -1,23 +1,27 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import TeamShowcase from '../components/TeamShowcase.astro';
+import RealReelsSection from '../components/RealReelsSection.astro';
+import ClinicGalleryReviews from '../components/ClinicGalleryReviews.astro';
 import { coverageContactUrl, getCoverageText } from '../i18n/coverage';
 import { especialidades, profesionales } from '../data/especialidades';
 import { mutuas } from '../data/mutuas';
+import { googleReviews, patientJourneys } from '../data/realMedia';
 
 const base = (import.meta.env.BASE_URL || '/').replace(/\/?$/, '/');
 
 const serviceContent: Record<string, { title: string; description: string }> = {
   'medicina-general': {
     title: 'Medicina General',
-    description: 'Atención primaria, urgencias y certificados médicos para toda la familia.',
+    description: 'Atención primaria, urgencias diurnas, chequeos y certificados médicos para toda la familia.',
   },
   'ginecologia-obstetricia': {
-    title: 'Ginecología y Obstetricia',
-    description: 'Salud femenina integral con seguimiento personalizado y atención cercana.',
+    title: 'Ginecología, Obstetricia y Fertilidad',
+    description: 'Salud femenina integral, ecografías, embarazo y consulta de fertilidad con NatuVitro en Calafell.',
   },
   dermatologia: {
     title: 'Dermatología',
-    description: 'Diagnóstico y tratamiento de patologías cutáneas con enfoque preventivo.',
+    description: 'Diagnóstico y tratamiento de patologías de piel, cabello y uñas con dermatoscopia.',
   },
   traumatologia: {
     title: 'Traumatología',
@@ -25,132 +29,185 @@ const serviceContent: Record<string, { title: string; description: string }> = {
   },
   'aparato-digestivo': {
     title: 'Aparato Digestivo',
-    description: 'Gastroenterología, hepatología, endoscopia digestiva avanzada, ecografía y fibroscan en Calafell.',
+    description: 'Gastroenterología, hepatología, endoscopia digestiva avanzada, ecografía y fibroscan.',
   },
   psicologia: {
     title: 'Psicología',
-    description: 'Acompañamiento emocional y terapéutico para adultos, familias y adolescentes.',
+    description: 'Acompañamiento emocional y terapéutico para adultos, familias, adolescentes e infantil.',
   },
   fisioterapia: {
-    title: 'Fisioterapia',
-    description: 'Recuperación funcional, movilidad y prevención de lesiones.',
+    title: 'Fisioterapia y Rehabilitación',
+    description: 'Fisioterapia deportiva, EPI ecoguiada, recuperación postquirúrgica y gimnasio propio.',
   },
   podologia: {
-    title: 'Podología',
-    description: 'Diagnóstico y tratamiento del pie para mejorar la movilidad y el confort.',
+    title: 'Podología y Plantillas',
+    description: 'Estudio biomecánico deportivo, plantillas a medida (Pack Ahorro), quiropodia y cirugía del pie.',
   },
   enfermeria: {
-    title: 'Enfermería',
-    description: 'Extracciones, seguimiento clínico y coordinación asistencial.',
+    title: 'Enfermería y Analíticas',
+    description: 'Extracciones Cerba (+3.300 pruebas), curas, seguimiento clínico y coordinación asistencial.',
   },
   estetica: {
     title: 'Tratamientos Estéticos y Dermoestética',
-    description: 'Neuromoduladores, tratamientos faciales Zemits y Dermapen, inyectables, PRP estético y depilación láser.',
+    description: 'Hidrafacial, radiofrecuencia Zemits, Dermapen, técnicas médicas, neuromoduladores, PRP estético y depilación láser.',
+  },
+  nutricion: {
+    title: 'Nutrición y Obesidad',
+    description: 'Nutrición deportiva, bioimpedancia Tanita y plan médico-nutricional. Primera visita informativa gratuita.',
   },
   'diagnostico-por-imagen': {
     title: 'Diagnóstico por imagen',
-    description: 'Tecnología avanzada para un diagnóstico preciso, ágil y seguro.',
+    description: 'Ecografía Doppler color CHISON QBit 7 y radiología digital en la propia clínica.',
   },
 };
+
+const journeys = patientJourneys.es;
 ---
 
 <Layout
   title="Centro médico en Calafell | Centre Sanitari Villaquet"
-  description="Centro médico en Calafell para pacientes de Cunit, Cubelles, El Vendrell, Segur de Calafell, Sant Salvador y Coma-ruga."
-  keywords="centro médico Calafell, centro médico Cunit, centro médico Cubelles, centro médico El Vendrell, centro médico Segur de Calafell, centro médico Sant Salvador, centro médico Comarruga, centro médico Coma-ruga"
+  description="Centro médico en Calafell con profesionales reales, diagnóstico por imagen, fisioterapia, podología, nutrición, estética y 13 mutuas para pacientes de Calafell, Cunit, Cubelles y El Vendrell."
+  keywords="centro médico Calafell, centro médico Cunit, centro médico Cubelles, centro médico El Vendrell, fisioterapia Calafell, podología Calafell, nutrición Calafell, Centre Sanitari Villaquet"
 >
   <main>
-    <section class="hero" id="inicio">
-      <div class="hero__bg"></div>
-      <div class="container hero__grid">
-        <div class="hero__content">
-          <div class="hero__content-panel">
-            <p class="hero__tag">Centre Sanitari Villaquet · Calafell</p>
-            <h1 class="hero__title">Tu centro de confianza en <em>Calafell</em></h1>
-            <p class="hero__subtitle">Un centro médico de excelencia y proximidad. Atendemos pacientes de Calafell, Cunit, Cubelles, El Vendrell, Segur de Calafell, Sant Salvador y Coma-ruga, con profesionales de sólida trayectoria, tecnología de vanguardia y atención personalizada.</p>
+    <section class="home-hero" id="inicio">
+      <div class="container home-hero__grid">
+        <div class="home-hero__copy">
+          <a href="#resenas" class="home-hero__trust-pill">
+            <span class="home-hero__stars" aria-hidden="true">★★★★★</span>
+            <span>{googleReviews.rating} en Google ({googleReviews.totalCount} reseñas) · {mutuas.length} mutuas</span>
+          </a>
 
-            <div class="hero__cta-group">
-              <a href={`${base}reservar-cita`} class="btn btn--primary btn--icon btn--hero-primary">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M8 7V5a4 4 0 1 1 8 0v2"/><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M12 12v4M10 14h4"/></svg>
-                Reservar cita
-              </a>
+          <h1 class="home-hero__title">Tu centro médico de confianza en <em>Calafell</em></h1>
+          <p class="home-hero__subtitle">
+            Profesionales reales, trato cercano y pruebas diagnósticas en la propia clínica para pacientes de Calafell, Cunit, Cubelles, El Vendrell, Segur de Calafell y Coma-ruga.
+          </p>
+
+          <div class="home-hero__actions">
+            <a href={`${base}reservar-cita`} class="btn btn--light btn--icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M8 7V5a4 4 0 1 1 8 0v2"/><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M12 12v4M10 14h4"/></svg>
+              Reservar cita online
+            </a>
+            <a
+              href="https://wa.me/34877643360?text=Hola%2C%20quiero%20pedir%20informaci%C3%B3n%20o%20cita%20en%20Centre%20Sanitari%20Villaquet"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn--outline-light"
+            >
+              WhatsApp · 877 643 360
+            </a>
+            <a href="#equipo" class="btn btn--outline-light">Conocer al equipo</a>
+          </div>
+
+          <div class="home-hero__stats" aria-label="Datos del centro">
+            <div class="home-hero__stat">
+              <strong>{profesionales.length}</strong>
+              <span>Profesionales reales</span>
             </div>
-
-            <div class="hero__secondary-actions">
-              <a href={`${base}#servicios`} class="btn btn--outline btn--icon">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 19V5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v14"/><path d="M8 9h8M8 13h8M8 17h5"/></svg>
-                Especialidades
-              </a>
-              <a href={`${base}#mutuas`} class="btn btn--outline btn--icon">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s-8-4.35-8-10a4 4 0 0 1 7-2.65A4 4 0 0 1 20 11c0 5.65-8 10-8 10Z"/><path d="M12 9v3M9.5 11.5h5"/></svg>
-                Mutuas
-              </a>
+            <div class="home-hero__stat">
+              <strong>{especialidades.length}</strong>
+              <span>Especialidades</span>
             </div>
-
-            <div class="hero__stats" aria-label="Datos del centro">
-              <div class="hero__stat">
-                <strong>8:00–13:00, 15:00–20:00</strong>
-                <span>Horario de atención</span>
-              </div>
-              <div class="hero__stat">
-                <strong>{especialidades.length}</strong>
-                <span>Especialidades</span>
-              </div>
-              <div class="hero__stat">
-                <strong>Calafell</strong>
-                <span>Centro médico local</span>
-              </div>
+            <div class="home-hero__stat">
+              <strong>{mutuas.length}</strong>
+              <span>Mutuas y privado</span>
+            </div>
+            <div class="home-hero__stat home-hero__stat--hours">
+              <strong>8:00–13:00 · 15:00–20:00</strong>
+              <span>Horario L–V · Calafell</span>
             </div>
           </div>
         </div>
+
+        <div class="home-hero__collage" aria-label="Imágenes reales de Centre Sanitari Villaquet">
+          <figure class="home-hero__photo home-hero__photo--main">
+            <img
+              src={`${base}images/clinica/sala-espera-csv.webp`}
+              alt="Sala de espera real de Centre Sanitari Villaquet en Calafell"
+              width="1400"
+              height="1050"
+              fetchpriority="high"
+              decoding="async"
+            />
+            <figcaption>Instalaciones reales en El Vilarenc, Calafell</figcaption>
+          </figure>
+          <figure class="home-hero__photo">
+            <img
+              src={`${base}images/reels/didac-podologia-consulta.webp`}
+              alt="Dídac Melero atendiendo en consulta de podología"
+              width="361"
+              height="640"
+              decoding="async"
+            />
+            <figcaption>Podología · Dídac Melero</figcaption>
+          </figure>
+          <figure class="home-hero__photo">
+            <img
+              src={`${base}images/servicios/estetica/enfermera-iliane-casanova-ramos.jpeg`}
+              alt="Iliane Casanova Ramos — Enfermera especializada en dermoestética"
+              width="1086"
+              height="1448"
+              decoding="async"
+            />
+            <figcaption>Dermoestética · Iliane</figcaption>
+          </figure>
+        </div>
       </div>
     </section>
 
-    <section class="why section" id="nosotros">
+    <section class="section journeys-section" id="nosotros">
       <div class="container">
-        <div class="section__header">
-          <span class="section__tag">Por qué elegirnos</span>
-          <h2 class="section__title">Calidad, rapidez y atención cercana</h2>
-          <p class="section__desc">Profesionales de sólida trayectoria y reputación, comprometidos con tu bienestar.</p>
+        <div class="section__header journeys-header">
+          <span class="section__tag">¿En qué podemos ayudarte hoy?</span>
+          <h2 class="section__title">Atención real adaptada a tu momento de salud</h2>
+          <p class="section__desc">Elige tu objetivo y accede directamente a los especialistas y tratamientos adecuados.</p>
         </div>
-        <div class="why__grid">
-          <article class="why-card">
-            <div class="why-card__icon">
-              <span class="medical-icon-i-health-education" aria-hidden="true"></span>
-            </div>
-            <h3>Profesionales altamente cualificados</h3>
-            <p>Equipo con sólida trayectoria clínica y amplia experiencia en distintas especialidades médicas y sanitarias. Atención cercana, rigurosa y personalizada.</p>
-          </article>
-          <article class="why-card">
-            <div class="why-card__icon">
-              <span class="medical-icon-i-cath-lab" aria-hidden="true"></span>
-            </div>
-            <h3>Instalaciones punteras</h3>
-            <p>Tecnología de última generación: ecógrafos, rayos X, electrocardiógrafos y cardiotocógrafos. Resonancias magnéticas y TACs en centros colaboradores.</p>
-          </article>
-          <article class="why-card">
-            <div class="why-card__icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
-            </div>
-            <h3>Salud integral</h3>
-            <p>Fisioterapia, tratamientos estéticos avanzados y podología con instrumental de alta calidad. Enfoque profesional orientado al bienestar y la prevención.</p>
-          </article>
+
+        <div class="journeys-grid">
+          {journeys.map((journey) => (
+            <article class="journey-card">
+              <div class="journey-card__media">
+                <img
+                  src={journey.photo}
+                  alt={journey.title}
+                  width="640"
+                  height="420"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <span class="journey-card__tag">{journey.tag}</span>
+              </div>
+              <div class="journey-card__body">
+                <h3>{journey.title}</h3>
+                <p>{journey.text}</p>
+                <div class="journey-card__links">
+                  {journey.links.map((link) => (
+                    <a href={link.href} class="journey-card__chip">{link.label} →</a>
+                  ))}
+                </div>
+              </div>
+            </article>
+          ))}
         </div>
       </div>
     </section>
 
-    <section class="services section section--alt" id="servicios">
+    <TeamShowcase locale="es" localeBase={base} />
+
+    <RealReelsSection locale="es" localeBase={base} />
+
+    <section class="services section" id="servicios">
       <div class="container">
         <div class="section__header">
           <span class="section__tag">Nuestra cartera de servicios</span>
           <h2 class="section__title">Atención integral y multidisciplinar</h2>
-          <p class="section__desc">Amplia cartera de especialidades médicas y servicios complementarios para una atención completa, ágil y de máxima calidad.</p>
+          <p class="section__desc">Amplia cartera de especialidades médicas y servicios complementarios coordinados en el mismo centro.</p>
         </div>
         <div class="services__grid">
           {especialidades.map((especialidad) => (
             <a href={`${base}servicios/${especialidad.slug}`} class="service-card service-card--link" aria-label={`Ir a ${especialidad.title}`}>
               <div class="service-card__icon">
-                <span class={`medical-icon-${especialidad.slug === 'medicina-general' ? 'i-family-practice' : especialidad.slug === 'ginecologia-obstetricia' ? 'i-womens-health' : especialidad.slug === 'dermatologia' ? 'i-dermatology' : especialidad.slug === 'traumatologia' ? 'i-outpatient' : especialidad.slug === 'aparato-digestivo' ? 'i-internal-medicine' : especialidad.slug === 'psicologia' ? 'i-mental-health' : especialidad.slug === 'fisioterapia' ? 'i-physical-therapy' : especialidad.slug === 'enfermeria' ? 'i-care-staff-area' : especialidad.slug === 'estetica' ? 'i-alternative-complementary' : especialidad.slug === 'diagnostico-por-imagen' ? 'i-radiology' : ''}`} aria-hidden="true"></span>
+                <span class={`medical-icon-${especialidad.slug === 'medicina-general' ? 'i-family-practice' : especialidad.slug === 'ginecologia-obstetricia' ? 'i-womens-health' : especialidad.slug === 'dermatologia' ? 'i-dermatology' : especialidad.slug === 'traumatologia' ? 'i-outpatient' : especialidad.slug === 'aparato-digestivo' ? 'i-internal-medicine' : especialidad.slug === 'psicologia' ? 'i-mental-health' : especialidad.slug === 'fisioterapia' ? 'i-physical-therapy' : especialidad.slug === 'enfermeria' ? 'i-care-staff-area' : especialidad.slug === 'estetica' ? 'i-alternative-complementary' : especialidad.slug === 'nutricion' ? 'i-nutrition' : especialidad.slug === 'diagnostico-por-imagen' ? 'i-radiology' : ''}`} aria-hidden="true"></span>
                 {especialidad.slug === 'podologia' && <img src={`${base}images/podologia-pie.svg`} alt="" aria-hidden="true" />}
               </div>
               <h3>{serviceContent[especialidad.slug]?.title || especialidad.title}</h3>
@@ -161,62 +218,41 @@ const serviceContent: Record<string, { title: string; description: string }> = {
       </div>
     </section>
 
-    <section class="team section" id="equipo">
-      <div class="container">
-        <div class="section__header">
-          <span class="section__tag">Equipo médico</span>
-          <h2 class="section__title">Un equipo profesional de la mejor calidad</h2>
-          <p class="section__desc">Especialistas con amplia trayectoria, formación continuada y vocación asistencial.</p>
-        </div>
-        <div class="team__grid">
-          {profesionales.map((profesional) => {
-            const especialidad = especialidades.find((item) => item.slug === profesional.especialidad);
-            const nombreEspecialidad = especialidad?.title || profesional.role;
-
-            return (
-              <a href={`${base}Equipoyservicios#${profesional.id}`} class="doctor-card doctor-card--link" aria-label={`Ir al perfil de ${profesional.nombre}`}>
-                <div class="doctor-card__header">
-                  <div class="doctor-card__avatar">
-                    <img src={profesional.image} alt={profesional.nombre} width="72" height="72" loading="lazy" decoding="async" />
-                  </div>
-                  <div>
-                    <h3>{profesional.nombre}</h3>
-                    <p class="doctor-card__role">{nombreEspecialidad}</p>
-                  </div>
-                </div>
-              </a>
-            );
-          })}
-        </div>
-      </div>
-    </section>
-
     <section class="tech section section--alt" id="tecnologia">
       <div class="container">
         <div class="section__header">
-          <span class="section__tag">La mejor tecnología</span>
-          <h2 class="section__title">Equipos de ayuda diagnóstica</h2>
-          <p class="section__desc">Tecnología de última generación para un diagnóstico preciso, ágil y de máxima calidad.</p>
+          <span class="section__tag">Diagnóstico en la propia clínica</span>
+          <h2 class="section__title">Equipos reales de ayuda diagnóstica</h2>
+          <p class="section__desc">Pruebas ágiles sin salir de Calafell para reducir esperas y tomar decisiones clínicas con precisión.</p>
         </div>
         <div class="tech__grid">
           <article class="tech-card">
             <div class="tech-card__label">Ecografía</div>
             <h3>CHISON QBit 7</h3>
-            <p>Ecógrafo Doppler color de última generación con alta definición y excelente precisión diagnóstica. Ideal para ginecología, obstetricia, ecografía abdominal, vascular, músculo-esquelética, urológica, pediátrica y cardiológica.</p>
+            <p>Ecógrafo Doppler color de alta definición para ginecología, obstetricia, ecografía abdominal, vascular, músculo-esquelética, urológica, tiroidea y pulmonar.</p>
             <ul class="tech-card__features">
               <li>Ecografía 4D y elastografía</li>
               <li>Alta calidad Doppler</li>
-              <li>Procedimientos guiados</li>
+              <li>Procedimientos y EPI ecoguiada</li>
             </ul>
           </article>
-          <article class="tech-card">
-            <div class="tech-card__label">Radiología</div>
+          <article class="tech-card tech-card--photo">
+            <img
+              src={`${base}images/clinica/sala-radiologia-rx.webp`}
+              alt="Sala real de radiología digital Universal Vertix en Centre Sanitari Villaquet"
+              width="1024"
+              height="768"
+              loading="lazy"
+              decoding="async"
+              class="tech-card__img"
+            />
+            <div class="tech-card__label">Radiología digital</div>
             <h3>Sistema Universal Vertix</h3>
-            <p>Sala de radiología convencional digitalizada con imágenes de alta calidad y máxima precisión diagnóstica. Generador trifásico de alta frecuencia y digitalización CR.</p>
+            <p>Sala propia de radiología convencional digitalizada para estudios generales y traumatológicos de tórax, columna, extremidades y articulaciones.</p>
             <ul class="tech-card__features">
               <li>Radiología general y traumatología</li>
-              <li>Tórax, extremidades y abdomen</li>
-              <li>Diagnóstico ágil y seguro</li>
+              <li>Resultados ágiles en clínica</li>
+              <li>Derivación coordinada a RMN y TAC</li>
             </ul>
           </article>
         </div>
@@ -226,14 +262,14 @@ const serviceContent: Record<string, { title: string; description: string }> = {
     <section class="mutuas section" id="mutuas">
       <div class="container mutuas__inner">
         <div class="section__header">
-          <span class="section__tag">Mutuas colaboradoras</span>
-          <h2 class="section__title">Cobertura de seguros</h2>
+          <span class="section__tag">Mutuas colaboradoras y privado</span>
+          <h2 class="section__title">Cobertura de seguros sin sorpresas</h2>
         </div>
         <div class="mutuas__content">
           <ul class="mutuas__grid" aria-label="Mutuas y seguros colaboradores">
             {mutuas.map((mutua) => <li class="mutua-card"><img src={`${base}images/mutuas/${mutua.file}`} alt={mutua.name} loading="lazy" /></li>)}
           </ul>
-          <p class="mutuas__note">La cobertura depende de tu póliza y del servicio solicitado. No trabajamos con el colectivo ISFAS en ninguna mutua; consulta tu cobertura antes de reservar.</p>
+          <p class="mutuas__note">La cobertura depende de tu póliza y del servicio solicitado. No trabajamos con el colectivo ISFAS en ninguna mutua; Tratamientos Estéticos, Nutrición y Fertilidad NatuVitro son servicios privados. Consulta tu cobertura antes de reservar.</p>
           <a href={coverageContactUrl(base)} class="btn btn--outline">{getCoverageText('es')[0]}</a>
         </div>
       </div>
@@ -291,7 +327,7 @@ const serviceContent: Record<string, { title: string; description: string }> = {
               <span class="club__plan-badge club__plan-badge--warm">Senior</span>
             </div>
             <h3>Club CSV Senior (+60)</h3>
-            <p class="club__plan-price"><strong>[[VQp0414]] / año</strong> · [[VQp0415]] / mes</p>
+            <p class="club__plan-price"><strong>[[VQp0418]] / año</strong> · [[VQp0419]] / mes</p>
             <p class="club__plan-audience">Diseñado para mayores de 60 años con atención preventiva y bienestar integral.</p>
             <ul class="club__plan-list">
               <li>Medicina General</li>
@@ -311,11 +347,13 @@ const serviceContent: Record<string, { title: string; description: string }> = {
       </div>
     </section>
 
+    <ClinicGalleryReviews locale="es" />
+
     <section class="contact section" id="contacto">
       <div class="container contact__grid">
         <div class="contact__info">
-          <span class="section__tag">Contacto</span>
-          <h2 class="section__title">Estamos aquí para ayudarte</h2>
+          <span class="section__tag">Contacto y ubicación</span>
+          <h2 class="section__title">Estamos aquí para ayudarte en Calafell</h2>
 
           <div class="contact__item">
             <div class="contact__icon">
@@ -332,7 +370,7 @@ const serviceContent: Record<string, { title: string; description: string }> = {
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92Z"/></svg>
             </div>
             <div>
-              <strong>Teléfono</strong>
+              <strong>Teléfono y WhatsApp</strong>
               <p><a href="tel:877643360">877 643 360</a></p>
             </div>
           </div>
@@ -353,7 +391,7 @@ const serviceContent: Record<string, { title: string; description: string }> = {
             </div>
             <div>
               <strong>Horario</strong>
-              <p>Lunes - Viernes: 8:00–13:00, 15:00–20:00</p>
+              <p>Lunes a viernes: <span class="nowrap">8:00–13:00</span> · <span class="nowrap">15:00–20:00</span></p>
             </div>
           </div>
 
@@ -363,8 +401,17 @@ const serviceContent: Record<string, { title: string; description: string }> = {
         </div>
 
         <div class="contact__cta">
-          <h3>Reserva tu cita online</h3>
-          <p>La solicitud se realiza en una página dedicada para que puedas completar tus datos sin distraerte del resto de la web.</p>
+          <img
+            src={`${base}images/clinica/fachada-calafell.webp`}
+            alt="Fachada de Centre Sanitari Villaquet en Carrer Molí del Blanquet 24, Calafell"
+            width="1400"
+            height="1050"
+            loading="lazy"
+            decoding="async"
+            class="contact__facade"
+          />
+          <h3>Reserva tu cita online o por WhatsApp</h3>
+          <p>Te atendemos de forma ágil para confirmar especialidad, especialista y cobertura de tu mutua antes de venir.</p>
           <div class="contact__cta-actions">
             <a href={`${base}reservar-cita`} class="btn btn--primary">Reservar cita</a>
             <a href="https://wa.me/34877643360" target="_blank" rel="noopener noreferrer" class="btn btn--outline">WhatsApp</a>
@@ -375,3 +422,293 @@ const serviceContent: Record<string, { title: string; description: string }> = {
     </section>
   </main>
 </Layout>
+
+<style>
+  .home-hero {
+    padding: 5.5rem 0 3.75rem;
+    background: linear-gradient(135deg, rgba(13, 89, 93, 0.98), rgba(7, 45, 47, 0.96));
+    color: #ffffff;
+  }
+
+  .home-hero__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+    gap: 2.5rem;
+    align-items: center;
+  }
+
+  .home-hero__trust-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    padding: 0.42rem 0.9rem;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    color: #ffffff;
+    font-size: 0.82rem;
+    font-weight: 600;
+    margin-bottom: 1.1rem;
+  }
+
+  .home-hero__trust-pill:hover {
+    background: rgba(255, 255, 255, 0.2);
+    color: #ffffff;
+  }
+
+  .home-hero__stars {
+    color: #fbbf24;
+    letter-spacing: 0.05em;
+  }
+
+  .home-hero__title {
+    font-family: var(--font-display);
+    font-size: clamp(2.1rem, 4.2vw, 3.25rem);
+    line-height: 1.12;
+    color: #ffffff;
+    margin: 0 0 1.05rem;
+  }
+
+  .home-hero__title em {
+    font-style: italic;
+    color: #a5f3fc;
+  }
+
+  .home-hero__subtitle {
+    color: rgba(255, 255, 255, 0.88);
+    font-size: 1.05rem;
+    line-height: 1.68;
+    margin: 0 0 1.6rem;
+    max-width: 58ch;
+  }
+
+  .home-hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-bottom: 1.85rem;
+  }
+
+  .home-hero__stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, auto)) minmax(max-content, 1fr);
+    gap: 0.9rem 1.35rem;
+    align-items: start;
+    padding-top: 1.25rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.16);
+  }
+
+  .home-hero__stat {
+    min-width: 0;
+  }
+
+  .home-hero__stat strong {
+    display: block;
+    font-size: 1.15rem;
+    color: #ffffff;
+    line-height: 1.25;
+    white-space: nowrap;
+  }
+
+  .home-hero__stat--hours strong {
+    font-size: 1rem;
+    letter-spacing: -0.01em;
+  }
+
+  .home-hero__stat span {
+    display: block;
+    font-size: 0.78rem;
+    color: rgba(255, 255, 255, 0.78);
+    margin-top: 0.15rem;
+  }
+
+  .home-hero__collage {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.85rem;
+  }
+
+  .home-hero__photo {
+    position: relative;
+    margin: 0;
+    border-radius: 20px;
+    overflow: clip;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    box-shadow: 0 18px 36px rgba(3, 24, 26, 0.32);
+    background: #0b3c3e;
+  }
+
+  .home-hero__photo--main {
+    grid-column: span 2;
+  }
+
+  .home-hero__photo img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    object-position: center 22%;
+    display: block;
+  }
+
+  .home-hero__photo--main img {
+    aspect-ratio: 16 / 10;
+    object-position: center;
+  }
+
+  .home-hero__photo figcaption {
+    position: absolute;
+    inset-inline: 0;
+    bottom: 0;
+    padding: 0.55rem 0.85rem;
+    background: linear-gradient(180deg, transparent, rgba(5, 32, 34, 0.85));
+    color: #ffffff;
+    font-size: 0.78rem;
+    font-weight: 600;
+  }
+
+  .journeys-header {
+    max-width: 720px;
+    margin-inline: auto;
+    text-align: center;
+    margin-bottom: 2.25rem;
+  }
+
+  .journeys-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.25rem;
+  }
+
+  .journey-card {
+    display: flex;
+    flex-direction: column;
+    background: #ffffff;
+    border: 1px solid var(--color-border, #e2eaec);
+    border-radius: 22px;
+    overflow: clip;
+    box-shadow: 0 8px 20px rgba(9, 77, 79, 0.06);
+  }
+
+  .journey-card__media {
+    position: relative;
+    aspect-ratio: 16 / 11;
+    overflow: clip;
+  }
+
+  .journey-card__media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 25%;
+    display: block;
+  }
+
+  .journey-card__tag {
+    position: absolute;
+    top: 0.7rem;
+    inset-inline-start: 0.7rem;
+    padding: 0.28rem 0.68rem;
+    border-radius: 999px;
+    background: rgba(9, 84, 86, 0.92);
+    color: #ffffff;
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  .journey-card__body {
+    padding: 1.15rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+    flex: 1 1 auto;
+  }
+
+  .journey-card__body h3 {
+    font-size: 1.03rem;
+    line-height: 1.3;
+    color: var(--color-text, #1a2332);
+    margin: 0;
+  }
+
+  .journey-card__body p {
+    font-size: 0.87rem;
+    line-height: 1.55;
+    color: var(--color-text-muted, #5a6578);
+    margin: 0;
+    flex: 1 1 auto;
+  }
+
+  .journey-card__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    padding-top: 0.55rem;
+  }
+
+  .journey-card__chip {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.28rem 0.65rem;
+    border-radius: 999px;
+    background: var(--color-accent, #e8f6f6);
+    color: var(--color-primary-dark, #095456);
+    font-size: 0.78rem;
+    font-weight: 700;
+  }
+
+  .journey-card__chip:hover {
+    background: var(--color-primary, #0d7377);
+    color: #ffffff;
+  }
+
+  .tech-card__img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    border-radius: 14px;
+    margin-bottom: 1rem;
+  }
+
+  .contact__facade {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    border-radius: 16px;
+    margin-bottom: 1.15rem;
+  }
+
+  @media (max-width: 1220px) and (min-width: 1025px) {
+    .home-hero__stats {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 1024px) {
+    .home-hero__grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .journeys-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 680px) {
+    .home-hero__stats {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .home-hero__stat--hours {
+      grid-column: 1 / -1;
+    }
+
+    .journeys-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

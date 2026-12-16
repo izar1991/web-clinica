@@ -62,7 +62,7 @@ export const contenidoEspecialidades = {
     title: 'Medicina General en Calafell',
     subtitle: 'Atención primaria, urgencias y seguimiento integral para toda la familia.',
     intro: 'La medicina general es la base de la atención preventiva y continua en nuestro centro. En Centre Sanitari Villaquet te ayudamos a cuidar tu salud en cada etapa, con revisiones periódicas, diagnóstico precoz, seguimiento de patologías y atención personalizada para adultos y familias.',
-    image: `${base}images/servicios/medicina-general/medicina-general.jpg`,
+    image: `${base}images/clinica/consulta-medica.webp`,
     highlights: [
       { title: 'Consulta integral', text: 'Valoración clínica completa, diagnóstico y seguimiento en un entorno cercano y profesional.' },
       { title: 'Prevención', text: 'Revisiones, cribados y consejos para mantener una salud estable a largo plazo.' },
@@ -177,7 +177,8 @@ export const contenidoEspecialidades = {
     title: 'Fisioterapia en Calafell',
     subtitle: 'Recuperación funcional, movilidad y bienestar físico.',
     intro: 'La fisioterapia en Calafell es una herramienta esencial para reducir el dolor, recuperar la movilidad y prevenir lesiones. Nuestro equipo trabaja en rehabilitación funcional, dolor musculoesquelético y bienestar físico para mejorar la calidad de vida de cada paciente, tanto en recuperación como en rendimiento.',
-    image: `${base}images/servicios/fisioterapia/fisioterapia.jpg`,
+    image: `${base}images/clinica/gimnasio-fisioterapia.webp`,
+    asideImage: `${base}images/reels/luciano-rehab-70.webp`,
     highlights: [
       { title: 'Dolor y movilidad', text: 'Tratamiento del dolor muscular, articular y postural con enfoque terapéutico integral.' },
       { title: 'Rehabilitación', text: 'Recuperación funcional tras intervenciones, traumatismos o procesos de inmovilización.' },
@@ -195,7 +196,8 @@ export const contenidoEspecialidades = {
     title: 'Podología en Calafell',
     subtitle: 'Cuidado experto del pie para una mejor movilidad y calidad de vida.',
     intro: 'La podología ayuda a prevenir y tratar dolencias del pie y la extremidad inferior, mejorando la movilidad, el confort y la salud de cada paciente. Desde tratamientos conservadores hasta revisiones preventivas, trabajamos para que cada paso sea más cómodo, seguro y saludable.',
-    image: `${base}images/servicios/podologia/podologia.jpg`,
+    image: `${base}images/clinica/consulta-podologia.webp`,
+    asideImage: `${base}images/reels/didac-podologia-consulta.webp`,
     highlights: [
       { title: 'Cuidado del pie', text: 'Diagnóstico de deformidades, dolor, callosidades y patologías funcionales del pie.' },
       { title: 'Prevención', text: 'Revisiones periódicas para prevenir complicaciones y mejorar la movilidad.' },
@@ -231,7 +233,7 @@ export const contenidoEspecialidades = {
     title: 'Tratamientos Estéticos y Dermoestética en Calafell',
     subtitle: 'Tratamientos de estética, técnicas médicas y enfermería dermoestética para cuidar tu piel y armonizar tus rasgos con seguridad clínica y resultados naturales.',
     intro: 'Nuestra Unidad de Tratamientos Estéticos y Enfermería Dermoestética combina técnicas médicas individualizadas, aparatología avanzada y cuidados dermoestéticos bajo supervisión médica, consentimiento informado y trazabilidad completa de cada producto. Ofrecemos neuromoduladores (toxina botulínica), tratamientos faciales (Hidrafacial, radiofrecuencia Zemits Eau Santé, Dermapen, peelings BioRePeel), inyectables y bioestimulación (ácido hialurónico, skin boosters, polinucleótidos, exosomas), PRP estético facial y capilar, maderoterapia corporal y depilación láser.',
-    image: `${base}images/servicios/estetica/hero-medicina-estetica.webp`,
+    image: `${base}images/servicios/estetica/enfermera-iliane-casanova-ramos.jpeg`,
     asideImage: `${base}images/servicios/estetica/enfermera-iliane-casanova-ramos.jpeg`,
     highlights: [
       { title: 'Técnicas médicas (neuromoduladores, inyectables y PRP)', text: 'Toxina botulínica (1 a 3 zonas, full face, cuello Nefertiti, bruxismo, sonrisa gingival, hiperhidrosis), ácido hialurónico labial y armonización facial, polinucleótidos, exosomas y PRP estético facial y capilar en sistema cerrado CE.' },
@@ -248,11 +250,32 @@ export const contenidoEspecialidades = {
     ],
     cta: 'Reservar valoración estética',
   },
+  nutricion: {
+    title: 'Nutrición y Obesidad en Calafell',
+    subtitle: 'Nutrición deportiva, pérdida de peso sostenible y salud metabólica con bioimpedancia Tanita y seguimiento médico.',
+    intro: 'Nuestra Unidad de Nutrición, Obesidad y Composición Corporal en Calafell combina dietética basada en evidencia científica con seguimiento médico multidisciplinar. Trabajamos nutrición deportiva y rendimiento, pérdida de peso y recomposición corporal sin dietas extremas, nutrición clínica (diabetes, colesterol, hipertensión, tiroides, hígado graso), bienestar digestivo y educación nutricional.',
+    image: `${base}images/reels/eric-nutricion-plat.webp`,
+    asideImage: `${base}images/servicios/nutricion/Eric_Raventos.webp`,
+    highlights: [
+      { title: 'Bioimpedancia médica Tanita', text: 'Estudio antropométrico y análisis detallado de masa muscular, grasa corporal y evolución real en cada revisión.' },
+      { title: 'Nutrición deportiva y rendimiento', text: 'Planificación personalizada para deportistas (pádel, gimnasio, fútbol, running) orientada a fuerza, recuperación y energía.' },
+      { title: 'Programa médico-nutricional', text: 'Seguimiento conjunto con Medicina de Familia (Dra. Carolina Labrador) y Dietista-Nutricionista (Eric Raventós). Primera visita informativa gratuita.' },
+    ],
+    bullets: [
+      'Primera visita informativa gratuita para conocer tus objetivos y elegir el plan adecuado',
+      'Análisis de composición corporal con bioimpedancia médica Tanita',
+      'Pérdida de peso y grasa con planes personalizados de recomposición corporal',
+      'Nutrición deportiva y rendimiento (ganancia muscular, fuerza, timing y competición)',
+      'Nutrición clínica y bienestar digestivo (intolerancias, SII, reflujo, colesterol, diabetes, menopausia)',
+      'Modalidad privada con seguimiento mensual coordinado con el equipo médico',
+    ],
+    cta: 'Reservar primera visita informativa',
+  },
   'diagnostico-por-imagen': {
     title: 'Diagnóstico por imagen en Calafell',
     subtitle: 'Tecnología avanzada para un diagnóstico preciso y seguro.',
     intro: 'El diagnóstico por imagen es esencial para detectar, confirmar y monitorizar patologías con rapidez y precisión. En Centre Sanitari Villaquet disponemos de ecografía Doppler color de alta resolución (CHISON QBit 7 con 4D y elastografía), sala de radiología digitalizada (Universal Vertix) y análisis clínicos en colaboración con Cerba Internacional, además de derivación a RMN y TAC en centros colaboradores.',
-    image: `${base}images/servicios/diagnostico-por-imagen/diagnostico-por-imagen.jpg`,
+    image: `${base}images/clinica/sala-radiologia-rx.webp`,
     highlights: [
       { title: 'Ecografía Doppler color', text: 'Ecografía abdominal, mamaria, tiroidea/cervical, urológica/prostática, partes blandas/muscular, renal, pulmonar, ginecológica y Eco-Doppler vascular.' },
       { title: 'Radiología digital', text: 'Radiografía de tórax (2 proyecciones), columna completa (escoliograma), ósea simple de extremidades/articulaciones y senos paranasales/cráneo.' },

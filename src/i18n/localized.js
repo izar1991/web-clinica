@@ -81,6 +81,14 @@ const services = {
     'zh-CN': ['美学护理与皮肤管理', '临床美学技术、HydraFacial、Zemits 射频、微针、肉毒素神经调节、玻尿酸与生物刺激、美学 PRP 及激光脱毛。'],
     ar: ['العلاجات التجميلية والتمريض التجميلي', 'تقنيات طبية وعلاجات تجميلية: البوتوكس، علاجات الوجه المتقدمة (هيدرافيشال، راديوفريكونسي Zemits، ديرمابن)، الحقن التجميلية، البلازما PRP والليزر.'],
   },
+  nutricion: {
+    es: ['Nutrición y obesidad', 'Nutrición deportiva, pérdida de peso con bioimpedancia Tanita y seguimiento médico-nutricional.'],
+    'en-GB': ['Nutrition & weight management', 'Sports nutrition, Tanita body-composition analysis, clinical nutrition and medical follow-up.'],
+    'de-DE': ['Ernährung & Adipositas', 'Sporternährung, Tanita-Körperanalyse, klinische Ernährung und ärztliche Begleitung.'],
+    'fr-FR': ['Nutrition et obésité', 'Nutrition sportive, analyse corporelle Tanita, nutrition clinique et suivi médico-nutritionnel.'],
+    'zh-CN': ['营养与体重管理', '运动营养、Tanita 体成分分析、临床营养及医疗随访。'],
+    ar: ['التغذية وعلاج السمنة', 'التغذية الرياضية وتحليل تكوين الجسم Tanita والمتابعة الطبية الغذائية.'],
+  },
   'diagnostico-por-imagen': {
     es: ['Diagnóstico por imagen', 'Tecnología avanzada para un diagnóstico preciso, ágil y seguro.'],
     'en-GB': ['Diagnostic imaging', 'Advanced technology for accurate, efficient and safe diagnosis.'],
@@ -157,7 +165,9 @@ const professionalDetails = {
     'meritxell-paredes': { role: 'Medicina general', bio: 'Doctora amb experiència en atenció primària i medicina general, amb una visió integral basada en la seguretat, la confiança i l’atenció personalitzada.' },
     'calipso-del-pino': { role: 'Infermeria', bio: 'Infermera amb experiència en extraccions, consultes, urgències, control de tractaments i suport en procediments diagnòstics.' },
     'iliane-casanova-ramos': { role: 'Infermeria dermoestètica', bio: 'Infermera especialitzada en dermoestètica amb màster en estètica. Realitza valoració facial amb làmpada de Wood, Hidrafacial, radiofreqüència Zemits, Dermapen i peelings amb enfocament segur i natural.' },
-    'carolina-labrador': { role: 'Medicina general · Diagnòstic per la imatge', bio: 'Metgessa cirurgiana amb formació integral en medicina familiar i diagnòstic ecogràfic. Disposa de Diplomat en Ecografia Integral i Ecofast, Curs d’Ecografia Pulmonar i Teràpia Neural.' },
+    'carolina-labrador': { role: 'Medicina general · Diagnòstic per la imatge · Nutrició i obesitat', bio: 'Metgessa cirurgiana amb formació integral en medicina familiar i diagnòstic ecogràfic. Disposa de Diplomat en Ecografia Integral i Ecofast, Curs d’Ecografia Pulmonar i Teràpia Neural.' },
+    'eric-raventos': { role: 'Nutrició i obesitat', bio: 'Dietista-Nutricionista graduat en Nutrició Humana i Dietètica (URV) i Tècnic Superior en Animació Socioesportiva (TSEAS). Especialitzat en nutrició esportiva, bioimpedància Tanita i educació nutricional.' },
+    'cristina-perez': { role: 'Ginecologia i fertilitat · NatuVitro', bio: 'Ginecòloga experta en fertilitat i Directora Mèdica de NatuVitro. Ofereix consulta i seguiment presencial de reproducció assistida a Calafell.' },
   },
   'en-GB': {
     'jaime-paredes': { role: 'Medical director · General medicine · Urgent care', bio: 'More than 25 years of experience in urgent care and general medicine, specialising in primary care, clinical diagnosis and complex treatment coordination.' },
@@ -173,7 +183,9 @@ const professionalDetails = {
     'meritxell-paredes': { role: 'General medicine', bio: 'Doctor with primary care and general medicine experience, offering a whole-person approach based on safety, trust, precision and personalised care.' },
     'calipso-del-pino': { role: 'Nursing', bio: 'Nurse experienced in sample collection, consultations, urgent care, treatment monitoring and support during diagnostic procedures.' },
     'iliane-casanova-ramos': { role: 'Aesthetic nursing', bio: 'Aesthetic nurse holding a master’s degree in aesthetics, specialising in Wood’s lamp skin analysis, HydraFacial, Zemits radiofrequency, Dermapen, chemical peels and personalised skincare.' },
-    'carolina-labrador': { role: 'General medicine · Diagnostic imaging', bio: 'Medical doctor trained in family medicine, diagnostic ultrasound (Comprehensive & E-FAST Ultrasound Diploma, Lung Ultrasound) and Neural Therapy. Provides primary care, ultrasound scans and preventive follow-up.' },
+    'carolina-labrador': { role: 'General medicine · Diagnostic imaging · Nutrition', bio: 'Medical doctor trained in family medicine, diagnostic ultrasound (Comprehensive & E-FAST Ultrasound Diploma, Lung Ultrasound) and Neural Therapy. Provides primary care, ultrasound scans and preventive follow-up.' },
+    'eric-raventos': { role: 'Nutrition & weight management', bio: 'Registered Dietitian-Nutritionist (URV) and sports specialist (TSEAS), focusing on sports nutrition, Tanita body-composition analysis, clinical nutrition and sustainable weight management.' },
+    'cristina-perez': { role: 'Gynaecology & fertility · NatuVitro', bio: 'Gynaecologist specialising in fertility and Medical Director of NatuVitro, providing in-person assisted reproduction consultations and follow-up in Calafell.' },
   },
   'de-DE': {
     'jaime-paredes': { role: 'Medizinischer Direktor · Allgemeinmedizin · Notfallversorgung', bio: 'Mehr als 25 Jahre Erfahrung in Notfallversorgung und Allgemeinmedizin, mit Schwerpunkt auf Primärversorgung, klinischer Diagnostik und der Koordination komplexer Behandlungen.' },
@@ -188,7 +200,9 @@ const professionalDetails = {
     'meritxell-paredes': { role: 'Allgemeinmedizin', bio: 'Ärztin mit Erfahrung in der Primärversorgung und Allgemeinmedizin mit einem ganzheitlichen Ansatz für Sicherheit, Vertrauen und individuelle Betreuung.' },
     'calipso-del-pino': { role: 'Krankenpflege', bio: 'Pflegefachkraft mit Erfahrung in Blutentnahmen, Sprechstunden, Notfallversorgung, Behandlungskontrollen und diagnostischer Assistenz.' },
     'iliane-casanova-ramos': { role: 'Ästhetische Pflege', bio: 'Pflegefachkraft für Dermoästhetik mit Masterabschluss in Ästhetik: Hautanalyse mit Wood-Lampe, HydraFacial, Zemits-Radiofrequenz, Dermapen und Peelings.' },
-    'carolina-labrador': { role: 'Allgemeinmedizin · Bildgebende Diagnostik', bio: 'Ärztin mit umfassender Ausbildung in Familienmedizin, Ultraschalldiagnostik (Diplom für umfassende Sonographie, Ecofast und Lungensonographie) und Neuraltherapie.' },
+    'carolina-labrador': { role: 'Allgemeinmedizin · Bildgebende Diagnostik · Ernährung', bio: 'Ärztin mit umfassender Ausbildung in Familienmedizin, Ultraschalldiagnostik (Diplom für umfassende Sonographie, Ecofast und Lungensonographie) und Neuraltherapie.' },
+    'eric-raventos': { role: 'Ernährung & Adipositas', bio: 'Ernährungswissenschaftler (URV) und Sportfachkraft (TSEAS) mit Fokus auf Sporternährung, Tanita-Körperanalyse und klinische Ernährungsberatung.' },
+    'cristina-perez': { role: 'Gynäkologie & Kinderwunsch · NatuVitro', bio: 'Gynäkologin mit Spezialisierung auf Kinderwunschmedizin und Ärztliche Leiterin von NatuVitro mit Sprechstunden vor Ort in Calafell.' },
   },
   'fr-FR': {
     'jaime-paredes': { role: 'Directeur médical · Médecine générale · Urgences', bio: 'Plus de 25 ans d’expérience en urgences et médecine générale, avec une expertise en soins primaires, diagnostic clinique et coordination des traitements complexes.' },
@@ -204,7 +218,9 @@ const professionalDetails = {
     'meritxell-paredes': { role: 'Médecine générale', bio: 'Médecin expérimentée en soins primaires et médecine générale, avec une approche globale fondée sur la sécurité, la confiance et la personnalisation.' },
     'calipso-del-pino': { role: 'Soins infirmiers', bio: 'Infirmière expérimentée en prélèvements, consultations, urgences, suivi des traitements et assistance aux procédures diagnostiques.' },
     'iliane-casanova-ramos': { role: 'Soins infirmiers dermo-esthétiques', bio: 'Infirmière spécialisée en dermo-esthétique (master en esthétique) : analyse cutanée à la lampe de Wood, HydraFacial, radiofréquence Zemits, Dermapen et peelings.' },
-    'carolina-labrador': { role: 'Médecine générale · Imagerie médicale', bio: 'Médecin formée en médecine familiale, échographie diagnostique (diplôme d’échographie intégrale, Ecofast et échographie pulmonaire) et thérapie neurale.' },
+    'carolina-labrador': { role: 'Médecine générale · Imagerie médicale · Nutrition', bio: 'Médecin formée en médecine familiale, échographie diagnostique (diplôme d’échographie intégrale, Ecofast et échographie pulmonaire) et thérapie neurale.' },
+    'eric-raventos': { role: 'Nutrition et obésité', bio: 'Diététicien-nutritionniste diplômé (URV) et spécialiste du sport (TSEAS) : nutrition sportive, analyse corporelle Tanita et suivi nutritionnel personnalisé.' },
+    'cristina-perez': { role: 'Gynécologie et fertilité · NatuVitro', bio: 'Gynécologue spécialisée en fertilité et directrice médicale de NatuVitro, proposant consultations et suivi de PMA à Calafell.' },
   },
   'zh-CN': {
     'jaime-paredes': { role: '医疗主任 · 全科医疗 · 急诊护理', bio: '拥有超过 25 年急诊和全科医疗经验，专长于初级医疗、临床诊断和复杂治疗协调。' },
@@ -219,7 +235,9 @@ const professionalDetails = {
     'meritxell-paredes': { role: '全科医学', bio: '具有初级医疗与全科医学经验的医生，以安全、信任、专业精准和个性化护理为基础，提供全方位健康服务。' },
     'calipso-del-pino': { role: '护理', bio: '护士，擅长采样、门诊、急诊护理、治疗监测和诊断操作支持。' },
     'iliane-casanova-ramos': { role: '皮肤美容护理', bio: '皮肤美容专科护士（美容硕士），擅长伍德灯皮肤评估、HydraFacial、Zemits 射频、微针及化学换肤。' },
-    'carolina-labrador': { role: '全科医学 · 影像诊断', bio: '全科医师，拥有综合超声及 Ecofast 文凭、肺部超声课程及神经疗法文凭，提供全科诊疗、超声检查及个性化预防护理。' },
+    'carolina-labrador': { role: '全科医学 · 影像诊断 · 营养管理', bio: '全科医师，拥有综合超声及 Ecofast 文凭、肺部超声课程及神经疗法文凭，提供全科诊疗、超声检查及个性化预防护理。' },
+    'eric-raventos': { role: '营养与体重管理', bio: '注册营养师（URV 营养学学士）兼运动指导专家（TSEAS），专长运动营养、Tanita 体成分评估与科学减重。' },
+    'cristina-perez': { role: '妇科与生殖医学 · NatuVitro', bio: '辅助生殖与不孕不育专科妇科医生、NatuVitro 医疗总监，在加拉费尔提供面对面生育咨询与随访。' },
   },
   ar: {
     'jaime-paredes': { role: 'المدير الطبي · الطب العام · الرعاية العاجلة', bio: 'أكثر من 25 عاماً من الخبرة في الرعاية العاجلة والطب العام، مع تخصص في الرعاية الأولية والتشخيص السريري وتنسيق العلاجات المعقدة.' },
@@ -234,7 +252,9 @@ const professionalDetails = {
     'meritxell-paredes': { role: 'الطب العام', bio: 'طبيبة تتمتع بخبرة في الرعاية الأولية والطب العام بنهج شامل قائم على السلامة والثقة والرعاية الشخصية.' },
     'calipso-del-pino': { role: 'التمريض', bio: 'ممرضة تتمتع بخبرة في سحب العينات والاستشارات والرعاية العاجلة ومتابعة العلاجات ودعم الإجراءات التشخيصية.' },
     'iliane-casanova-ramos': { role: 'التمريض التجميلي', bio: 'ممرضة متخصصة في التمريض التجميلي (ماجستير في التجميل): تحليل البشرة بمصباح وود، الهيدرافيشال، راديوفريكونسي Zemits، ديرمابن والتقشير.' },
-    'carolina-labrador': { role: 'الطب العام · التصوير التشخيصي', bio: 'طبيبة متخصصة في طب الأسرة والتصوير بالموجات فوق الصوتية (دبلوم الإيكو الشامل وإيكو الرئة) والعلاج العصبي.' },
+    'carolina-labrador': { role: 'الطب العام · التصوير التشخيصي · التغذية', bio: 'طبيبة متخصصة في طب الأسرة والتصوير بالموجات فوق الصوتية (دبلوم الإيكو الشامل وإيكو الرئة) والعلاج العصبي.' },
+    'eric-raventos': { role: 'التغذية وعلاج السمنة', bio: 'أخصائي تغذية سريرية ورياضية (جامعة URV) متخصص في تحليل تكوين الجسم Tanita وبرامج إنقاص الوزن الصحية.' },
+    'cristina-perez': { role: 'أمراض النساء والخصوبة · NatuVitro', bio: 'طبيبة نسائية متخصصة في الخصوبة والمديرة الطبية لمركز NatuVitro، تقدم الاستشارات والمتابعة حضورياً في كالافيل.' },
   },
 };
 

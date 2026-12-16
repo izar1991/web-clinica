@@ -1,0 +1,394 @@
+---
+import { especialidades, profesionales } from '../data/especialidades';
+import { especialitatsCa, professionalsCa } from '../data/catala';
+import { specialistMeta } from '../data/realMedia';
+
+interface Props {
+  locale?: string;
+  localeBase?: string;
+}
+
+const { locale = 'es', localeBase = '/' } = Astro.props;
+const isCa = locale === 'ca';
+const langKey = isCa ? 'ca' : 'es';
+
+const copy = isCa
+  ? {
+      tag: 'Equip mèdic i sanitari real',
+      title: 'Coneix els professionals que t’atenen a Calafell',
+      desc: 'Metges, fisioterapeutes, podòleg, psicòlogues, infermeria i nutricionista amb nom, cara i tracte directe al centre.',
+      filters: [
+        { key: 'all', label: 'Tot l’equip' },
+        { key: 'fisio-podo', label: 'Fisio, Podologia i Trauma' },
+        { key: 'estetica-nutricion', label: 'Estètica i Nutrició' },
+        { key: 'medicina', label: 'Medicina i Diagnòstic' },
+        { key: 'gine-psico', label: 'Ginecologia i Psicologia' },
+      ],
+      watchVideo: 'Veure a consulta ▶',
+      bookWith: 'Demanar cita',
+      viewProfile: 'Veure perfil',
+      viewAllTeam: 'Veure tots els perfils i formació completa',
+    }
+  : {
+      tag: 'Equipo médico y sanitario real',
+      title: 'Conoce a los profesionales que te atienden en Calafell',
+      desc: 'Médicos, fisioterapeuta, podólogo, psicólogas, enfermería y nutricionista con trato cercano y seguimiento directo en la clínica.',
+      filters: [
+        { key: 'all', label: 'Todo el equipo' },
+        { key: 'fisio-podo', label: 'Fisio, Podología y Trauma' },
+        { key: 'estetica-nutricion', label: 'Estética y Nutrición' },
+        { key: 'medicina', label: 'Medicina y Diagnóstico' },
+        { key: 'gine-psico', label: 'Ginecología y Psicología' },
+      ],
+      watchVideo: 'Ver en consulta ▶',
+      bookWith: 'Pedir cita',
+      viewProfile: 'Ver perfil',
+      viewAllTeam: 'Ver equipo completo y trayectoria',
+    };
+
+// Order specialists so key active social/clinical protagonists shine right at the top
+const priorityOrder = [
+  'luciano-herlein',
+  'didac-melero',
+  'iliane-casanova-ramos',
+  'eric-raventos',
+  'jaime-paredes',
+  'carolina-labrador',
+  'esteban-pedro-mussin',
+  'cristina-perez',
+  'jordi-asensio-porti',
+  'jose-andres-collantes-cosquillo',
+  'alvaro-gomez-tomas',
+  'meritxell-paredes',
+  'calipso-del-pino',
+  'maria-cecilia-cristaldi',
+  'klay-escobar',
+];
+
+const orderedTeam = [...profesionales].sort((a, b) => {
+  const ai = priorityOrder.indexOf(a.id);
+  const bi = priorityOrder.indexOf(b.id);
+  return (ai === -1 ? 99 : ai) - (bi === -1 ? 99 : bi);
+});
+---
+
+<section class="section team-showcase" id="equipo">
+  <div class="container">
+    <div class="section__header team-showcase__header">
+      <span class="section__tag">{copy.tag}</span>
+      <h2 class="section__title">{copy.title}</h2>
+      <p class="section__desc">{copy.desc}</p>
+    </div>
+
+    <div class="team-filters" role="group" aria-label={copy.tag}>
+      {copy.filters.map((filter, idx) => (
+        <button
+          type="button"
+          class="team-filters__btn"
+          data-team-filter={filter.key}
+          aria-pressed={idx === 0 ? 'true' : 'false'}
+        >
+          {filter.label}
+        </button>
+      ))}
+    </div>
+
+    <div class="team-pro-grid" data-team-grid>
+      {orderedTeam.map((profesional) => {
+        const meta = specialistMeta[profesional.id as keyof typeof specialistMeta];
+        const caInfo = professionalsCa[profesional.id];
+        const specTitle = isCa
+          ? especialitatsCa[profesional.especialidad] || profesional.role
+          : especialidades.find((e) => e.slug === profesional.especialidad)?.title || profesional.role;
+        const roleLabel = isCa && caInfo ? caInfo.role : profesional.role;
+        const tagline = meta?.tagline?.[langKey] || (isCa && caInfo ? caInfo.bio : profesional.bio);
+        const bookingHref = meta?.espId
+          ? `${localeBase}reservar-cita?esp_id=${meta.espId}`
+          : `https://wa.me/34877643360?text=${encodeURIComponent(`Hola, quiero pedir cita con ${profesional.nombre} (${specTitle})`)}`;
+        const isExternalBooking = bookingHref.startsWith('https://');
+
+        return (
+          <article class="pro-card" data-team-group={meta?.group || 'medicina'}>
+            <div class="pro-card__media">
+              <img
+                src={profesional.image}
+                alt={profesional.nombre}
+                width="360"
+                height="360"
+                loading="lazy"
+                decoding="async"
+              />
+              <span class="pro-card__spec-pill">{specTitle}</span>
+              {'languages' in (meta || {}) && (meta as { languages?: string }).languages && (
+                <span class="pro-card__lang-pill">{(meta as { languages?: string }).languages}</span>
+              )}
+            </div>
+
+            <div class="pro-card__body">
+              <h3>
+                <a href={`${localeBase}Equipoyservicios#${profesional.id}`}>{profesional.nombre}</a>
+              </h3>
+              <p class="pro-card__role">{roleLabel}</p>
+              <p class="pro-card__tagline">{tagline}</p>
+            </div>
+
+            <footer class="pro-card__footer">
+              <a
+                href={bookingHref}
+                target={isExternalBooking ? '_blank' : undefined}
+                rel={isExternalBooking ? 'noopener noreferrer' : undefined}
+                class="btn btn--primary pro-card__cta"
+              >
+                {copy.bookWith}
+              </a>
+
+              {meta?.reelId ? (
+                <button
+                  type="button"
+                  class="pro-card__video-btn"
+                  data-trigger-reel={meta.reelId}
+                >
+                  {copy.watchVideo}
+                </button>
+              ) : (
+                <a href={`${localeBase}servicios/${profesional.especialidad}`} class="pro-card__profile-link">
+                  {copy.viewProfile} →
+                </a>
+              )}
+            </footer>
+          </article>
+        );
+      })}
+    </div>
+
+    <div class="team-showcase__more">
+      <a href={`${localeBase}Equipoyservicios`} class="btn btn--outline">
+        {copy.viewAllTeam}
+      </a>
+    </div>
+  </div>
+</section>
+
+<script is:inline>
+  (function () {
+    if (window.__csvTeamFiltersInitialized) return;
+    window.__csvTeamFiltersInitialized = true;
+
+    document.addEventListener('click', function (e) {
+      const filterBtn = e.target.closest('[data-team-filter]');
+      if (filterBtn) {
+        const key = filterBtn.getAttribute('data-team-filter');
+        const section = filterBtn.closest('.team-showcase');
+        if (!section) return;
+
+        section.querySelectorAll('[data-team-filter]').forEach(function (btn) {
+          btn.setAttribute('aria-pressed', btn === filterBtn ? 'true' : 'false');
+        });
+
+        section.querySelectorAll('[data-team-group]').forEach(function (card) {
+          const match = key === 'all' || card.getAttribute('data-team-group') === key;
+          card.hidden = !match;
+        });
+        return;
+      }
+
+      const videoTrigger = e.target.closest('[data-trigger-reel]');
+      if (videoTrigger) {
+        const reelId = videoTrigger.getAttribute('data-trigger-reel');
+        if (reelId && typeof window.__openVillaquetReelById === 'function') {
+          window.__openVillaquetReelById(reelId);
+        }
+      }
+    });
+  })();
+</script>
+
+<style>
+  .team-showcase__header {
+    max-width: 740px;
+    margin-inline: auto;
+    text-align: center;
+    margin-bottom: 1.75rem;
+  }
+
+  .team-filters {
+    display: flex;
+    flex-wrap: wrap;
+    flex-wrap: balance;
+    justify-content: center;
+    gap: 0.55rem;
+    margin-bottom: 2.25rem;
+  }
+
+  .team-filters__btn {
+    padding: 0.5rem 1rem;
+    border-radius: 999px;
+    border: 1px solid var(--color-border, #e2eaec);
+    background: var(--color-bg-alt, #f4f8f8);
+    color: var(--color-primary-dark, #095456);
+    font: inherit;
+    font-size: 0.88rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+  }
+
+  .team-filters__btn[aria-pressed="true"],
+  .team-filters__btn:hover {
+    background: var(--color-primary-dark, #095456);
+    border-color: var(--color-primary-dark, #095456);
+    color: #ffffff;
+  }
+
+  .team-pro-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+    gap: 1.35rem;
+  }
+
+  .pro-card {
+    display: flex;
+    flex-direction: column;
+    background: #ffffff;
+    border: 1px solid var(--color-border, #e2eaec);
+    border-radius: 22px;
+    overflow: clip;
+    box-shadow: 0 8px 22px rgba(9, 77, 79, 0.06);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+  }
+
+  .pro-card[hidden] {
+    display: none !important;
+  }
+
+  .pro-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(13, 115, 119, 0.32);
+    box-shadow: 0 16px 32px rgba(9, 77, 79, 0.12);
+  }
+
+  .pro-card__media {
+    position: relative;
+    aspect-ratio: 4 / 3;
+    background: linear-gradient(180deg, #edf6f6, #dfefef);
+    overflow: clip;
+  }
+
+  .pro-card__media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 18%;
+    display: block;
+  }
+
+  .pro-card__spec-pill {
+    position: absolute;
+    bottom: 0.7rem;
+    inset-inline-start: 0.75rem;
+    padding: 0.28rem 0.68rem;
+    border-radius: 999px;
+    background: rgba(9, 84, 86, 0.92);
+    color: #ffffff;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+  }
+
+  .pro-card__lang-pill {
+    position: absolute;
+    top: 0.7rem;
+    inset-inline-end: 0.75rem;
+    padding: 0.24rem 0.58rem;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.92);
+    color: var(--color-primary-dark, #095456);
+    font-size: 0.7rem;
+    font-weight: 800;
+  }
+
+  .pro-card__body {
+    padding: 1.1rem 1.2rem 0.9rem;
+    flex: 1 1 auto;
+  }
+
+  .pro-card__body h3 {
+    font-size: 1.05rem;
+    line-height: 1.3;
+    margin: 0 0 0.25rem;
+  }
+
+  .pro-card__body h3 a {
+    color: var(--color-text, #1a2332);
+  }
+
+  .pro-card__role {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--color-primary, #0d7377);
+    margin: 0 0 0.5rem;
+  }
+
+  .pro-card__tagline {
+    font-size: 0.88rem;
+    line-height: 1.5;
+    color: var(--color-text-muted, #5a6578);
+    margin: 0;
+  }
+
+  .pro-card__footer {
+    padding: 0.85rem 1.2rem 1.15rem;
+    border-top: 1px solid var(--color-border, #e2eaec);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.6rem;
+  }
+
+  .pro-card__cta {
+    padding: 0.5rem 0.9rem;
+    font-size: 0.84rem;
+  }
+
+  .pro-card__video-btn {
+    border: 0;
+    background: var(--color-accent, #e8f6f6);
+    color: var(--color-primary-dark, #095456);
+    padding: 0.48rem 0.78rem;
+    border-radius: 999px;
+    font: inherit;
+    font-size: 0.79rem;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background 0.2s ease, color 0.2s ease;
+  }
+
+  .pro-card__video-btn:hover,
+  .pro-card__video-btn:focus-visible {
+    background: var(--color-primary, #0d7377);
+    color: #ffffff;
+  }
+
+  .pro-card__profile-link {
+    font-size: 0.83rem;
+    font-weight: 700;
+    color: var(--color-primary-dark, #095456);
+    white-space: nowrap;
+  }
+
+  .team-showcase__more {
+    margin-top: 2.25rem;
+    text-align: center;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .pro-card {
+      transition: none;
+    }
+
+    .pro-card:hover {
+      transform: none;
+    }
+  }
+</style>

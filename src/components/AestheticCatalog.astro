@@ -1,5 +1,6 @@
 ---
 import { getEsteticaCatalog } from '../data/estetica';
+import RealReelsSection from './RealReelsSection.astro';
 
 interface ProfessionalItem {
   id: string;
@@ -29,6 +30,7 @@ const {
 
 const catalog = getEsteticaCatalog(locale);
 const waBase = 'https://wa.me/34877643360?text=';
+const localeBase = servicesLink.replace(/servicios\/?$/, '');
 ---
 
 <div class="aesthetic-page" lang={catalog.lang} dir={catalog.dir}>
@@ -65,11 +67,14 @@ const waBase = 'https://wa.me/34877643360?text=';
         <img
           src={catalog.heroImage}
           alt={catalog.heroImageAlt}
-          width="1200"
-          height="900"
+          width="1086"
+          height="1448"
           fetchpriority="high"
           decoding="async"
         />
+        <figcaption class="aesthetic-hero__caption">
+          Iliane Casanova Ramos · {locale === 'ca' ? 'Infermeria Dermoestètica' : locale === 'es' ? 'Enfermería Dermoestética' : 'Aesthetic Nursing'}
+        </figcaption>
       </figure>
     </div>
   </section>
@@ -153,6 +158,8 @@ const waBase = 'https://wa.me/34877643360?text=';
       </div>
     </div>
   </section>
+
+  <RealReelsSection locale={locale} localeBase={localeBase} specialtySlug="estetica" compact={true} />
 
   {catalog.categories.map((category, idx) => (
     <section
@@ -385,19 +392,35 @@ const waBase = 'https://wa.me/34877643360?text=';
   }
 
   .aesthetic-hero__media {
+    position: relative;
     margin: 0;
+    width: 100%;
+    max-width: 390px;
+    justify-self: end;
     border-radius: 24px;
     overflow: clip;
-    border: 1px solid rgba(255, 255, 255, 0.18);
+    border: 1px solid rgba(255, 255, 255, 0.22);
     box-shadow: 0 24px 48px rgba(4, 29, 31, 0.34);
   }
 
   .aesthetic-hero__media img {
     width: 100%;
     height: auto;
-    aspect-ratio: 4 / 3;
+    aspect-ratio: 4 / 5;
     object-fit: cover;
+    object-position: center 15%;
     display: block;
+  }
+
+  .aesthetic-hero__caption {
+    position: absolute;
+    inset-inline: 0;
+    bottom: 0;
+    padding: 0.7rem 1rem;
+    background: linear-gradient(180deg, transparent, rgba(5, 32, 34, 0.86));
+    color: #ffffff;
+    font-size: 0.82rem;
+    font-weight: 600;
   }
 
   .aesthetic-nav {
@@ -562,6 +585,7 @@ const waBase = 'https://wa.me/34877643360?text=';
     height: auto;
     aspect-ratio: 4 / 3;
     object-fit: cover;
+    object-position: center 20%;
     border-radius: 16px;
     display: block;
   }
@@ -787,6 +811,10 @@ const waBase = 'https://wa.me/34877643360?text=';
   @media (max-width: 960px) {
     .aesthetic-hero__grid {
       grid-template-columns: minmax(0, 1fr);
+    }
+
+    .aesthetic-hero__media {
+      justify-self: center;
     }
 
     .aesthetic-pillars {
