@@ -80,7 +80,7 @@ export const contenidoEspecialidades = {
     title: 'Ginecología y Obstetricia en Calafell',
     subtitle: 'Salud femenina integral con diagnóstico preciso y atención personalizada.',
     intro: 'La ginecología y obstetricia en Calafell es una de las especialidades más demandadas por la atención preventiva, diagnóstica y terapéutica de la salud femenina. En nuestro centro te acompañamos en cada etapa, desde la revisión anual hasta el control durante el embarazo y la atención en la menopausia.',
-    image: `${base}images/servicios/ginecologia-obstetricia/ginecologia-obstetricia.jpg`,
+    image: `${base}images/clinica/consulta-medica.webp`,
     highlights: [
       { title: 'Salud preventiva', text: 'Controles regulares, revisiones y seguimiento para mantener un equilibrio integral de salud.' },
       { title: 'Acompañamiento', text: 'Atención cercana en embarazo, fertilidad, menopausia y salud reproductiva.' },

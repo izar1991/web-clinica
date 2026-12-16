@@ -1,7 +1,9 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import AestheticCatalog from '../../components/AestheticCatalog.astro';
+import GynecologyCatalog from '../../components/GynecologyCatalog.astro';
 import RealReelsSection from '../../components/RealReelsSection.astro';
+import { coverageContactUrl } from '../../i18n/coverage';
 import { contenidoEspecialidades, profesionales } from '../../data/especialidades';
 import { specialtyAccessMode } from '../../data/realMedia';
 
@@ -57,6 +59,16 @@ const serviceJsonLd = {
         professionals={profesionalesEspecialidad}
         professionalsTag="Profesionales"
         professionalsTitle={`Especialistas de ${data.title}`}
+      />
+    ) : slug === 'ginecologia-obstetricia' ? (
+      <GynecologyCatalog
+        locale="es"
+        reservationLink={reservationLink}
+        servicesLink={`${base}servicios`}
+        coverageUrl={coverageContactUrl(base)}
+        professionals={profesionalesEspecialidad}
+        professionalsTag="Profesionales"
+        professionalsTitle="Especialistas de Ginecología, Obstetricia y Fertilidad"
       />
     ) : (
       <>
