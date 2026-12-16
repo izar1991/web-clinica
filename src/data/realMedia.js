@@ -343,7 +343,7 @@ export const patientJourneys = {
       tag: 'Piel, estética y nutrición',
       title: 'Cuida tu piel y tu composición corporal',
       text: 'Enfermería dermoestética (Hidrafacial, Zemits, Dermapen), dermatología y unidad de nutrición con bioimpedancia Tanita.',
-      photo: `${base}images/reels/iliane-limpieza-facial.webp`,
+      photo: `${base}images/servicios/estetica/enfermera-iliane-casanova-ramos.jpeg`,
       links: [
         { label: 'Estética', href: `${base}servicios/estetica` },
         { label: 'Nutrición', href: `${base}servicios/nutricion` },
@@ -389,7 +389,7 @@ export const patientJourneys = {
       tag: 'Pell, estètica i nutrició',
       title: 'Cuida la pell i la composició corporal',
       text: 'Infermeria dermoestètica (Hidrafacial, Zemits, Dermapen), dermatologia i unitat de nutrició amb bioimpedància Tanita.',
-      photo: `${base}images/reels/iliane-limpieza-facial.webp`,
+      photo: `${base}images/servicios/estetica/enfermera-iliane-casanova-ramos.jpeg`,
       links: [
         { label: 'Estètica', href: `${base}ca/servicios/estetica` },
         { label: 'Nutrició', href: `${base}ca/servicios/nutricion` },

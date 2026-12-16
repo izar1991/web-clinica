@@ -7,8 +7,8 @@ export const esteticaCatalog = {
     heroTitle: 'Medicina Estética y Dermoestética en Calafell',
     heroSubtitle:
       'Protocolos médicos y de enfermería dermoestética orientados a resultados naturales, seguridad clínica y trazabilidad completa de producto.',
-    heroImage: `${base}images/reels/iliane-limpieza-facial.webp`,
-    heroImageAlt: 'Sala de consulta de Medicina Estética y Dermoestética en Centre Sanitari Villaquet',
+    heroImage: `${base}images/servicios/estetica/enfermera-iliane-casanova-ramos.jpeg`,
+    heroImageAlt: 'Iliane Casanova Ramos — Enfermera especializada en dermoestética en Centre Sanitari Villaquet',
     heroCtaPrimary: 'Reservar valoración estética',
     heroCtaWhatsapp: 'Consultar por WhatsApp',
     heroWhatsappText: 'Hola, quiero información sobre Medicina Estética y Dermoestética en Centre Sanitari Villaquet',
@@ -290,8 +290,8 @@ export const esteticaCatalog = {
     heroTitle: 'Medicina Estètica i Dermoestètica a Calafell',
     heroSubtitle:
       'Protocols mèdics i d’infermeria dermoestètica orientats a resultats naturals, seguretat clínica i traçabilitat completa de producte.',
-    heroImage: `${base}images/reels/iliane-limpieza-facial.webp`,
-    heroImageAlt: 'Sala de consulta de Medicina Estètica i Dermoestètica a Centre Sanitari Villaquet',
+    heroImage: `${base}images/servicios/estetica/enfermera-iliane-casanova-ramos.jpeg`,
+    heroImageAlt: 'Iliane Casanova Ramos — Infermera especialitzada en dermoestètica a Centre Sanitari Villaquet',
     heroCtaPrimary: 'Reservar valoració estètica',
     heroCtaWhatsapp: 'Consultar per WhatsApp',
     heroWhatsappText: 'Hola, vull informació sobre Medicina Estètica i Dermoestètica a Centre Sanitari Villaquet',
@@ -573,8 +573,8 @@ export const esteticaCatalog = {
     heroTitle: 'Aesthetic Medicine & Aesthetic Nursing in Calafell',
     heroSubtitle:
       'Medical aesthetic and aesthetic nursing protocols designed for natural results, clinical safety and full product traceability.',
-    heroImage: `${base}images/reels/iliane-limpieza-facial.webp`,
-    heroImageAlt: 'Aesthetic medicine consultation room at Centre Sanitari Villaquet',
+    heroImage: `${base}images/servicios/estetica/enfermera-iliane-casanova-ramos.jpeg`,
+    heroImageAlt: 'Iliane Casanova Ramos — Aesthetic Nurse at Centre Sanitari Villaquet',
     heroCtaPrimary: 'Book aesthetic assessment',
     heroCtaWhatsapp: 'Enquire on WhatsApp',
     heroWhatsappText: 'Hello, I would like information about Aesthetic Medicine & Aesthetic Nursing at Centre Sanitari Villaquet',
