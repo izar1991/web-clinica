@@ -164,19 +164,6 @@ export const socialReels = [
     title: { es: 'Consulta de fertilidad presencial en Calafell', ca: 'Consulta de fertilitat presencial a Calafell', en: 'In-person fertility consultations in Calafell' },
     summary: { es: 'La Dra. Cristina Pérez acerca la reproducción asistida sin desplazamientos innecesarios.', ca: 'La Dra. Cristina Pérez apropa la reproducció assistida sense desplaçaments innecessaris.', en: 'Dr. Cristina Pérez brings fertility care directly to Calafell.' },
   },
-  {
-    id: 'didac-congreso',
-    shortcode: 'DfUEXUtOUEl',
-    instagramUrl: 'https://www.instagram.com/csv_calafell/reel/DfUEXUtOUEl/',
-    embedUrl: 'https://www.instagram.com/reel/DfUEXUtOUEl/embed/',
-    poster: `${base}images/reels/didac-congreso-zaragoza.webp`,
-    specialtySlug: 'podologia',
-    professionalId: 'didac-melero',
-    professionalName: 'Dídac Melero',
-    badge: { es: 'Formación continua', ca: 'Formació contínua', en: 'Ongoing training' },
-    title: { es: 'Presencia en el 55.º Congreso Nacional de Podología', ca: 'Presència al 55è Congrés Nacional de Podologia', en: '55th National Podiatry Congress' },
-    summary: { es: 'Actualización constante en biomecánica, ecografía y cirugía podológica.', ca: 'Actualització constant en biomecànica, ecografia i cirurgia podològica.', en: 'Continuous clinical updates in biomechanics and foot surgery.' },
-  },
 ];
 
 export const googleReviews = {

@@ -41,7 +41,6 @@ const clubSportUrl = `${localeBase}ClubCSV#sport`;
   <section class="pod-hero">
     <div class="container pod-hero__grid">
       <div class="pod-hero__copy">
-        <span class="pod-hero__badge">{catalog.heroBadge}</span>
         <h1 class="section__title pod-hero__title">{catalog.heroTitle}</h1>
         <p class="pod-hero__desc">{catalog.heroSubtitle}</p>
 
@@ -82,10 +81,8 @@ const clubSportUrl = `${localeBase}ClubCSV#sport`;
           />
         </div>
         <div class="pod-hero__specialist-body">
-          <span class="pod-hero__specialist-badge">{catalog.heroSpecialist.badge}</span>
           <strong>{catalog.heroSpecialist.name}</strong>
           <span class="pod-hero__specialist-role">{catalog.heroSpecialist.role}</span>
-          <span class="pod-hero__specialist-cred">{catalog.heroSpecialist.credentials}</span>
         </div>
       </a>
     </div>
@@ -197,7 +194,6 @@ const clubSportUrl = `${localeBase}ClubCSV#sport`;
       <div class="pod-sports__grid">
         {catalog.sportsAdvantages.map((adv) => (
           <article class="pod-sports__card">
-            <span class="pod-sports__badge">{adv.badge}</span>
             <h3>{adv.title}</h3>
             <p>{adv.text}</p>
           </article>
@@ -218,8 +214,7 @@ const clubSportUrl = `${localeBase}ClubCSV#sport`;
   </section>
 
   {catalog.categories.map((category, idx) => {
-    const isPortraitReel =
-      category.id === 'podologia-clinica' || category.id === 'cirugia-podologica';
+    const isPortraitReel = category.id === 'podologia-clinica';
     return (
       <section
         id={category.id}
@@ -241,7 +236,6 @@ const clubSportUrl = `${localeBase}ClubCSV#sport`;
               <div class="pod-cat__intro">
                 <div class="pod-cat__meta">
                   <span class="pod-cat__index">{category.index}</span>
-                  <span class="pod-cat__badge">{category.badge}</span>
                 </div>
                 <h2 id={`${category.id}-title`} class="pod-cat__title">{category.name}</h2>
                 <p class="pod-cat__lead">{category.lead}</p>
@@ -262,11 +256,9 @@ const clubSportUrl = `${localeBase}ClubCSV#sport`;
               <article class="pod-card">
                 <header class="pod-card__head">
                   <h3>{item.name}</h3>
-                  <span class="pod-card__pill">{item.badge}</span>
                 </header>
 
                 <div class="pod-card__body">
-                  <p class="pod-card__format">{item.format}</p>
                   <p class="pod-card__details">{item.details}</p>
                 </div>
 

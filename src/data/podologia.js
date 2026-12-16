@@ -30,9 +30,7 @@ export const podologyCatalog = {
     heroSpecialist: {
       id: 'didac-melero',
       name: 'Dídac Melero',
-      role: 'Podología Clínica, Biomecánica, Imagen Diagnóstica y Cirugía de Antepié',
-      credentials: 'Graduado en Podología (UB) · Postgrado en Cirugía de Antepié (UManresa)',
-      badge: '55.º Congreso Nacional de Podología',
+      role: 'Podología, Biomecánica y Cirugía del Pie',
       image: `${base}images/servicios/podologia/Didac_Melero.png`,
     },
     navLabel: 'Áreas de podología y biomecánica',
@@ -125,8 +123,8 @@ export const podologyCatalog = {
     sportsAdvantages: [
       {
         badge: '01 · Criterio clínico + Imagen',
-        title: 'Podólogo con formación en imagen diagnóstica y ecografía en clínica',
-        text: 'Dídac Melero combina su graduado en Podología (UB) y postgrado en cirugía de antepié (UManresa) con especialización en imagen diagnóstica. Además, en el centro contamos con ecógrafo Doppler CHISON QBit 7 y radiología digital Universal Vertix para valorar fascias, tendones y estructuras óseas al instante.',
+        title: 'Diagnóstico biomecánico con apoyo de ecografía y radiología en la clínica',
+        text: 'Dídac Melero combina la valoración podológica clínica, la biomecánica y el diagnóstico por imagen. En el propio centro disponemos de ecógrafo Doppler CHISON QBit 7 y radiología digital Universal Vertix para valorar fascias, tendones y estructuras óseas al instante.',
       },
       {
         badge: '02 · Plantillas 100% personalizadas',
@@ -307,9 +305,9 @@ export const podologyCatalog = {
         id: 'cirugia-podologica',
         index: '04',
         shortLabel: 'Cirugía del Pie',
-        badge: 'Postgrado UManresa · Formación continua',
-        image: `${base}images/reels/didac-congreso-zaragoza.webp`,
-        imageAlt: 'Dídac Melero en el 55.º Congreso Nacional de Podología',
+        badge: '',
+        image: `${base}images/clinica/consulta-medica.webp`,
+        imageAlt: 'Consulta clínica en Centre Sanitari Villaquet en Calafell',
         name: 'Cirugía Ungueal y Cirugía Menor de Antepié',
         lead: 'Cuando el tratamiento conservador no basta, resolvemos de forma definitiva problemas crónicos de uñas o deformidades menores de los dedos bajo anestesia local.',
         items: [
@@ -412,9 +410,7 @@ export const podologyCatalog = {
     heroSpecialist: {
       id: 'didac-melero',
       name: 'Dídac Melero',
-      role: 'Podologia Clínica, Biomecànica, Imatge Diagnòstica i Cirurgia de l’Avantpeu',
-      credentials: 'Graduat en Podologia (UB) · Postgrau en Cirurgia de l’Avantpeu (UManresa)',
-      badge: '55è Congrés Nacional de Podologia',
+      role: 'Podologia, Biomecànica i Cirurgia del Peu',
       image: `${base}images/servicios/podologia/Didac_Melero.png`,
     },
     navLabel: 'Àrees de podologia i biomecànica',
@@ -507,8 +503,8 @@ export const podologyCatalog = {
     sportsAdvantages: [
       {
         badge: '01 · Criteri clínic + Imatge',
-        title: 'Podòleg amb formació en imatge diagnòstica i ecografia a clínica',
-        text: 'Dídac Melero combina el grau en Podologia (UB) i postgrau en cirurgia de l’avantpeu (UManresa) amb formació en imatge diagnòstica. Al centre disposem d’ecògraf Doppler CHISON QBit 7 i radiologia digital Universal Vertix per valorar fàscies i tendons al moment.',
+        title: 'Diagnòstic biomecànic amb suport d’ecografia i radiologia al centre',
+        text: 'Dídac Melero combina la valoració podològica clínica, la biomecànica i el diagnòstic per la imatge. Al centre disposem d’ecògraf Doppler CHISON QBit 7 i radiologia digital Universal Vertix per valorar fàscies i tendons al moment.',
       },
       {
         badge: '02 · Plantilles 100% personalitzades',
@@ -599,9 +595,9 @@ export const podologyCatalog = {
         id: 'cirugia-podologica',
         index: '04',
         shortLabel: 'Cirurgia del Peu',
-        badge: 'Postgrau UManresa · Formació contínua',
-        image: `${base}images/reels/didac-congreso-zaragoza.webp`,
-        imageAlt: 'Dídac Melero al 55è Congrés Nacional de Podologia',
+        badge: '',
+        image: `${base}images/clinica/consulta-medica.webp`,
+        imageAlt: 'Consulta clínica a Centre Sanitari Villaquet a Calafell',
         name: 'Cirurgia Unguial i Cirurgia Menor de l’Avantpeu',
         lead: 'Quan el tractament conservador no n’hi ha prou, resolem de manera definitiva problemes crònics d’ungles o deformitats menors dels dits sota anestèsia local.',
         items: [
@@ -662,9 +658,7 @@ export const podologyCatalog = {
     heroSpecialist: {
       id: 'didac-melero',
       name: 'Dídac Melero',
-      role: 'Clinical Podiatry, Biomechanics, Diagnostic Imaging & Forefoot Surgery',
-      credentials: 'Degree in Podiatry (UB) · Postgraduate in Forefoot Surgery (UManresa)',
-      badge: '55th National Podiatry Congress',
+      role: 'Podiatry, Biomechanics & Foot Surgery',
       image: `${base}images/servicios/podologia/Didac_Melero.png`,
     },
     navLabel: 'Podiatry and biomechanics areas',
@@ -757,8 +751,8 @@ export const podologyCatalog = {
     sportsAdvantages: [
       {
         badge: '01 · Clinical expertise + Imaging',
-        title: 'Podiatrist trained in diagnostic imaging with on-site ultrasound & X-ray',
-        text: 'Dídac Melero holds a Podiatry degree (UB), postgraduate training in forefoot surgery (UManresa) and diagnostic imaging expertise — backed by on-site CHISON QBit 7 ultrasound and Universal Vertix digital X-ray.',
+        title: 'Biomechanical diagnosis backed by on-site ultrasound & digital X-ray',
+        text: 'Dídac Melero combines clinical podiatry, biomechanics and diagnostic imaging — backed by on-site CHISON QBit 7 ultrasound and Universal Vertix digital X-ray.',
       },
       {
         badge: '02 · Truly bespoke orthotics',
@@ -849,9 +843,9 @@ export const podologyCatalog = {
         id: 'cirugia-podologica',
         index: '04',
         shortLabel: 'Foot Surgery',
-        badge: 'UManresa Postgraduate · Ongoing training',
-        image: `${base}images/reels/didac-congreso-zaragoza.webp`,
-        imageAlt: 'Dídac Melero at the 55th National Podiatry Congress',
+        badge: '',
+        image: `${base}images/clinica/consulta-medica.webp`,
+        imageAlt: 'Clinical room at Centre Sanitari Villaquet in Calafell',
         name: 'Nail Surgery & Minor Forefoot Surgery',
         lead: 'Definitive outpatient solutions under local anaesthetic for chronic ingrown toenails and painful toe deformities.',
         items: [
