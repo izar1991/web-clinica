@@ -83,7 +83,7 @@ ESPECIALIDADES Y SERVICIOS
 - Traumatología: Valoración y atención de fracturas y lesiones del aparato locomotor (rodilla, hombro, mano, muñeca y cadera), infiltraciones articulares e inmovilizaciones con apoyo diagnóstico.
 - Aparato digestivo: Gastroenterología, hepatología, endoscopia digestiva avanzada, ecografía digestiva, elastografía hepática (Fibroscan) y estudio de intolerancias.
 - Psicología: Terapia individual para adultos, adolescentes e infantil, terapia de pareja y familiar, acompañamiento emocional y bonos de sesiones.
-- Fisioterapia: Fisioterapia individual, traumatológica y deportiva, fisioterapia invasiva ecoguiada (EPI/MEP), punción seca, ondas de choque, fisioterapia respiratoria infantil y rehabilitación funcional.
+- Fisioterapia: Fisioterapia individual, traumatológica y deportiva, fisioterapia neurológica (neurorrehabilitación), visitas a domicilio, fisioterapia invasiva ecoguiada (EPI/MEP), punción seca, ondas de choque, fisioterapia respiratoria infantil y rehabilitación funcional.
 - Podología: Quiropodia básica, estudio biomecánico de la marcha, plantillas a medida, tratamiento de papilomas, pie diabético y cirugía ungueal y de antepié.
 - Enfermería: Extracciones y analíticas (Laboratorio Cerba Internacional), curas, inyectables, lavado de oídos, control clínico, pendientes de bebé y apoyo asistencial.
 - Medicina estética y dermoestética: Medicina estética y enfermería dermoestética: toxina botulínica (neuromoduladores), tratamientos faciales y aparatología (Hidrafacial, radiofrecuencia Zemits Eau Santé, Dermapen, peelings), inyectables y bioestimulación (ácido hialurónico, skin boosters, polinucleótidos, exosomas), PRP estético facial y capilar, maderoterapia corporal y depilación láser.
@@ -101,6 +101,7 @@ PROFESIONALES
 - María Cecilia Cristaldi (Psicología): Psicóloga con experiencia en terapia individual, acompañamiento emocional y abordaje del trauma para adolescentes y adultos.
 - Klay del Carmen Escobar (Psicología): Especializada en psicología infantil, terapia breve y acompañamiento en procesos emocionales y familiares.
 - Lic. Luciano Ezequiel Herlein (Fisioterapia): Fisioterapeuta especializado en traumatología, rehabilitación funcional y deporte, con técnicas avanzadas para recuperar y prevenir lesiones.
+- Laura (Fisioterapia): Fisioterapeuta especializada en fisioterapia neurológica (neurorrehabilitación) y visitas de fisioterapia a domicilio. Acompaña la recuperación funcional, el equilibrio, la movilidad y la autonomía tanto en consulta como en el hogar del paciente.
 - Dídac Melero (Podología): Especialista en podología, imagen diagnóstica, medicina nuclear y cirugía de antepié, con atención integral y personalizada del pie.
 - Dra. Meritxell Paredes (Medicina general): Doctora con formación sanitaria y experiencia en Atención Primaria y medicina general, con un enfoque integral basado en la seguridad, la confianza y la personalización de cada paciente.
 - Calipso del Pino (Enfermería): Enfermera con experiencia en extracciones, consultas, urgencias, control de tratamientos y apoyo en procedimientos diagnósticos.
