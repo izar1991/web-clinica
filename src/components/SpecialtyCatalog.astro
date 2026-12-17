@@ -1,0 +1,1390 @@
+---
+import { getSpecialtyCatalog } from '../data/specialties';
+import RealReelsSection from './RealReelsSection.astro';
+
+interface ProfessionalItem {
+  id: string;
+  nombre: string;
+  role: string;
+  bio: string;
+  image: string;
+}
+
+interface Props {
+  slug: string;
+  locale?: string;
+  reservationLink: string;
+  servicesLink: string;
+  coverageUrl: string;
+  professionals?: ProfessionalItem[];
+  professionalsTag?: string;
+  professionalsTitle?: string;
+}
+
+const {
+  slug,
+  locale = 'es',
+  reservationLink,
+  servicesLink,
+  coverageUrl,
+  professionals = [],
+  professionalsTag = 'Profesionales',
+  professionalsTitle = 'Nuestro equipo especialista',
+} = Astro.props;
+
+const base = (import.meta.env.BASE_URL || '/').replace(/\/?$/, '/');
+const catalog = getSpecialtyCatalog(slug, locale);
+const waBase = 'https://wa.me/34877643360?text=';
+const localeBase = servicesLink.replace(/servicios\/?$/, '');
+const clubUrl = `${localeBase}${catalog.clubHash ? `ClubCSV#${catalog.clubHash}` : 'ClubCSV'}`;
+const patientAccessUrl = `${base}acceso/`;
+const heroDocs = catalog.heroSpecialists || [];
+const heroLayout = heroDocs.length >= 3 ? 'trio' : heroDocs.length === 2 ? 'dual' : 'single';
+---
+
+<div class="spec-page" lang={catalog.lang} dir={catalog.dir}>
+  <section class="spec-hero">
+    <div class="container spec-hero__grid" data-hero-layout={heroLayout}>
+      <div class="spec-hero__copy">
+        {catalog.heroAccessLabel && (
+          <p class="spec-hero__access" data-access-type={catalog.accessType || 'mixed'}>
+            {catalog.heroAccessLabel}
+          </p>
+        )}
+        <h1 class="section__title spec-hero__title">{catalog.heroTitle}</h1>
+        <p class="spec-hero__desc">{catalog.heroSubtitle}</p>
+
+        <div class="spec-hero__actions">
+          <a href={reservationLink} class="btn btn--light">{catalog.heroCtaPrimary}</a>
+          <a
+            href={`${waBase}${encodeURIComponent(catalog.heroWhatsappText)}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn--outline-light"
+          >
+            {catalog.heroCtaWhatsapp}
+          </a>
+          {catalog.heroAnchorLabel && catalog.heroAnchorHref && (
+            <a href={catalog.heroAnchorHref} class="spec-hero__anchor">
+              {catalog.heroAnchorLabel} ↓
+            </a>
+          )}
+        </div>
+
+        <ul class="spec-hero__trust">
+          {catalog.heroTrust.map((item) => (
+            <li>
+              <span class="spec-hero__check" aria-hidden="true">✓</span>
+              <span>{item}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      {heroDocs.length > 0 && (
+        <div class={`spec-hero__specialists spec-hero__specialists--${heroLayout}`} aria-label={professionalsTitle}>
+          {heroDocs.map((doc) => {
+            const mode = doc.photoMode || (doc.image.endsWith('.svg') ? 'svg' : doc.image.endsWith('.png') ? 'cutout' : 'cover');
+            return (
+              <a href={`#${doc.id}`} class="spec-hero__doc-card">
+                <div class={`spec-hero__doc-photo spec-hero__doc-photo--${mode}`}>
+                  <img
+                    src={doc.image}
+                    alt={doc.name}
+                    width={doc.width || 600}
+                    height={doc.height || 750}
+                    fetchpriority="high"
+                    decoding="async"
+                  />
+                </div>
+                <div class="spec-hero__doc-body">
+                  <strong>{doc.name}</strong>
+                  <span class="spec-hero__doc-role">{doc.role}</span>
+                </div>
+              </a>
+            );
+          })}
+        </div>
+      )}
+    </div>
+  </section>
+
+  <nav class="spec-nav" aria-label={catalog.navLabel}>
+    <div class="container">
+      <ul class="spec-nav__list">
+        {catalog.spotlight && (
+          <li>
+            <a href={`#${catalog.spotlight.id}`} class="spec-nav__pill spec-nav__pill--highlight">
+              {catalog.spotlight.navLabel}
+            </a>
+          </li>
+        )}
+        {catalog.categories.map((category) => (
+          <li>
+            <a href={`#${category.id}`} class="spec-nav__pill">
+              <span class="spec-nav__num" aria-hidden="true">{category.index}</span>
+              <span>{category.shortLabel}</span>
+            </a>
+          </li>
+        ))}
+        <li>
+          <a href={`#cobertura-${slug}`} class="spec-nav__pill spec-nav__pill--soft">
+            {catalog.navInsurers}
+          </a>
+        </li>
+        {professionals.length > 0 && (
+          <li>
+            <a href={`#equipo-${slug}`} class="spec-nav__pill spec-nav__pill--soft">
+              {catalog.navTeam}
+            </a>
+          </li>
+        )}
+        <li>
+          <a href={`#faq-${slug}`} class="spec-nav__pill spec-nav__pill--soft">
+            {catalog.navFaq}
+          </a>
+        </li>
+      </ul>
+    </div>
+  </nav>
+
+  <section class="section">
+    <div class="container">
+      <div class="section__header spec-centered__header">
+        <span class="section__tag">{catalog.pillarsTag}</span>
+        <h2 class="section__title">{catalog.pillarsTitle}</h2>
+        <p class="section__desc">{catalog.pillarsIntro}</p>
+      </div>
+
+      <div class="spec-pillars">
+        {catalog.pillars.map((pillar) => (
+          <article class={`club-page__plan spec-pillar ${pillar.featured ? 'club-page__plan--featured' : ''}`}>
+            <div class="club-page__head">
+              <div class="club-page__icon" aria-hidden="true">{pillar.icon}</div>
+              <span
+                class={`club-page__badge ${
+                  pillar.badgeVariant === 'soft'
+                    ? 'club-page__badge--soft'
+                    : pillar.badgeVariant === 'warm'
+                      ? 'club-page__badge--warm'
+                      : ''
+                }`}
+              >
+                {pillar.badge}
+              </span>
+            </div>
+
+            <h3>{pillar.title}</h3>
+
+            <div class="spec-pillar__highlight-box">
+              <strong>{pillar.subLabel}</strong>
+              <span>{pillar.subNote}</span>
+            </div>
+
+            <p class="club-page__audience">{pillar.audience}</p>
+
+            <ul class="club-page__list">
+              {pillar.highlights.map((item) => <li>{item}</li>)}
+            </ul>
+
+            <footer class="spec-pillar__footer">
+              <a
+                href={`${waBase}${encodeURIComponent(pillar.waText)}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn--light btn--full"
+              >
+                {pillar.cta}
+              </a>
+              <a href={pillar.anchor} class="spec-pillar__jump">
+                {catalog.pillarJumpLabel} →
+              </a>
+            </footer>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  {catalog.spotlight && (
+    <section id={catalog.spotlight.id} class="section spec-spotlight">
+      <div class="container">
+        <div class="section__header spec-centered__header">
+          <span class="section__tag section__tag--light">{catalog.spotlight.tag}</span>
+          <h2 class="section__title section__title--light">{catalog.spotlight.title}</h2>
+          <p class="spec-spotlight__intro">{catalog.spotlight.intro}</p>
+        </div>
+
+        <div class="spec-spotlight__grid">
+          {catalog.spotlight.cards.map((card) => (
+            <article class="spec-spotlight__card">
+              <h3>{card.title}</h3>
+              <p>{card.text}</p>
+            </article>
+          ))}
+        </div>
+
+        {catalog.spotlight.chips && catalog.spotlight.chips.length > 0 && (
+          <div class="spec-spotlight__panel">
+            <h3>{catalog.spotlight.chipsTitle}</h3>
+            <ul class="spec-spotlight__chips">
+              {catalog.spotlight.chips.map((chip) => <li>{chip}</li>)}
+            </ul>
+            <div class="spec-spotlight__actions">
+              <a href={reservationLink} class="btn btn--light">{catalog.spotlight.ctaPrimary}</a>
+              {catalog.spotlight.ctaSecondaryType === 'club' ? (
+                <a href={clubUrl} class="btn btn--outline-light">{catalog.spotlight.ctaSecondary}</a>
+              ) : (
+                <a
+                  href={`${waBase}${encodeURIComponent(catalog.spotlight.ctaSecondaryWa || catalog.heroWhatsappText)}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn--outline-light"
+                >
+                  {catalog.spotlight.ctaSecondary}
+                </a>
+              )}
+            </div>
+          </div>
+        )}
+      </div>
+    </section>
+  )}
+
+  {catalog.categories.map((category, idx) => (
+    <section
+      id={category.id}
+      class={`section spec-cat ${idx % 2 === 0 ? 'section--alt' : ''}`}
+      aria-labelledby={`${category.id}-title`}
+    >
+      <div class="container">
+        <div class="spec-cat__banner-wrap">
+          <div class="spec-cat__banner">
+            <img
+              class={`spec-cat__photo ${
+                category.imageFit === 'portrait'
+                  ? 'spec-cat__photo--portrait'
+                  : category.imageFit === 'contain'
+                    ? 'spec-cat__photo--contain'
+                    : ''
+              }`}
+              src={category.image}
+              alt={category.imageAlt}
+              width="960"
+              height="720"
+              loading="lazy"
+              decoding="async"
+            />
+            <div class="spec-cat__intro">
+              <div class="spec-cat__meta">
+                <span class="spec-cat__index">{category.index}</span>
+              </div>
+              <h2 id={`${category.id}-title`} class="spec-cat__title">{category.name}</h2>
+              <p class="spec-cat__lead">{category.lead}</p>
+              <a
+                href={`${waBase}${encodeURIComponent(`${catalog.waCategoryPrefix}${category.name}`)}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn--outline spec-cat__wa"
+              >
+                {catalog.categoryAction}
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="spec-cards">
+          {category.items.map((item) => (
+            <article class="spec-card">
+              <header class="spec-card__head">
+                <h3>{item.name}</h3>
+              </header>
+
+              <p class="spec-card__details">{item.details}</p>
+
+              <footer class="spec-card__footer">
+                <a
+                  href={`${waBase}${encodeURIComponent(`${catalog.waItemPrefix}${item.name} (${category.name})`)}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="spec-card__cta"
+                >
+                  {catalog.cardAction}<span class="sr-only"> {item.name}</span>
+                  <span aria-hidden="true">→</span>
+                </a>
+              </footer>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  ))}
+
+  <RealReelsSection
+    locale={locale}
+    localeBase={localeBase}
+    specialtySlug={slug}
+    compact={true}
+  />
+
+  <section id={`cobertura-${slug}`} class="section section--alt">
+    <div class="container">
+      <div class="section__header spec-centered__header">
+        <span class="section__tag">{catalog.insurersTag}</span>
+        <h2 class="section__title">{catalog.insurersTitle}</h2>
+        <p class="section__desc">{catalog.insurersDesc}</p>
+      </div>
+
+      <div class="spec-insurers__panel">
+        {catalog.insurers && catalog.insurers.length > 0 ? (
+          <ul class="mutuas__grid spec-insurers__grid" aria-label={catalog.insurersTitle}>
+            {catalog.insurers.map((mutua) => (
+              <li class="mutua-card">
+                <img
+                  src={`${base}images/mutuas/${mutua.file}`}
+                  alt={mutua.name}
+                  loading="lazy"
+                  decoding="async"
+                />
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <div class="spec-private-banner">
+            <strong>{catalog.privatePanelTitle}</strong>
+            <p>{catalog.privatePanelDesc}</p>
+          </div>
+        )}
+
+        <p class="spec-insurers__note">{catalog.insurersNote}</p>
+
+        <div class="spec-insurers__actions">
+          {catalog.insurers && catalog.insurers.length > 0 ? (
+            <>
+              <a href={coverageUrl} class="btn btn--outline">{catalog.insurersCta}</a>
+              {catalog.showClubCta ? (
+                <a href={clubUrl} class="btn btn--primary">{catalog.insurersClubCta}</a>
+              ) : (
+                <a href={reservationLink} class="btn btn--primary">{catalog.heroCtaPrimary}</a>
+              )}
+            </>
+          ) : (
+            <>
+              <a href={reservationLink} class="btn btn--primary">{catalog.heroCtaPrimary}</a>
+              <a href={patientAccessUrl} class="btn btn--outline">{catalog.privatePanelAccessCta}</a>
+            </>
+          )}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {professionals.length > 0 && (
+    <section id={`equipo-${slug}`} class="section">
+      <div class="container">
+        <div class="section__header spec-centered__header">
+          <span class="section__tag">{professionalsTag}</span>
+          <h2 class="section__title">{professionalsTitle}</h2>
+        </div>
+
+        <div class={`spec-team__grid ${professionals.length === 1 ? 'spec-team__grid--single' : professionals.length === 2 ? 'spec-team__grid--dual' : ''}`}>
+          {professionals.map((professional) => {
+            const heroMatch = heroDocs.find((d) => d.id === professional.id);
+            const avatarMode = heroMatch?.photoMode || (professional.image.endsWith('.svg') ? 'svg' : professional.image.endsWith('.png') ? 'cutout' : 'cover');
+            return (
+              <article id={professional.id} class="doctor-card spec-team__card">
+                <div class="doctor-card__header">
+                  <div class={`doctor-card__avatar spec-team__avatar spec-team__avatar--${avatarMode}`}>
+                    <img
+                      src={professional.image}
+                      alt={professional.nombre}
+                      width="112"
+                      height="112"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </div>
+                  <div>
+                    <h3>{professional.nombre}</h3>
+                    <p class="doctor-card__role">{professional.role}</p>
+                  </div>
+                </div>
+                <p class="doctor-card__bio">{professional.bio}</p>
+                <div class="spec-team__actions">
+                  <a href={reservationLink} class="btn btn--primary">{catalog.heroCtaPrimary}</a>
+                  <a
+                    href={`${waBase}${encodeURIComponent(catalog.heroWhatsappText)}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="btn btn--outline"
+                  >
+                    {catalog.heroCtaWhatsapp}
+                  </a>
+                </div>
+              </article>
+            );
+          })}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <section class="section section--alt">
+    <div class="container">
+      <div class="section__header spec-centered__header">
+        <span class="section__tag">{catalog.processTag}</span>
+        <h2 class="section__title">{catalog.processTitle}</h2>
+      </div>
+
+      <div class="club-page__features">
+        {catalog.processSteps.map((step) => (
+          <article class="club-page__feature">
+            <h3>{step.title}</h3>
+            <p>{step.text}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section id={`faq-${slug}`} class="section" aria-labelledby={`faq-${slug}-title`}>
+    <div class="container">
+      <div class="section__header spec-centered__header">
+        <span class="section__tag">{catalog.faqTag}</span>
+        <h2 id={`faq-${slug}-title`} class="section__title">{catalog.faqTitle}</h2>
+      </div>
+
+      <div class="spec-faq__list">
+        {catalog.faqs.map((faq, index) => (
+          <details class="spec-faq__item" open={index === 0}>
+            <summary class="spec-faq__summary">
+              <span class="spec-faq__icon" aria-hidden="true">+</span>
+              <span>{faq.q}</span>
+            </summary>
+            <div class="spec-faq__answer">
+              <p>{faq.a}</p>
+            </div>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--alt">
+    <div class="container">
+      <div class="club-page__cta spec-closing">
+        <div>
+          <span class="section__tag">{catalog.closingTag}</span>
+          <h2 class="section__title">{catalog.closingTitle}</h2>
+        </div>
+        <p>{catalog.closingText}</p>
+        <div class="club-page__cta-actions">
+          <a href={reservationLink} class="btn btn--primary">{catalog.closingCtaBook}</a>
+          <a
+            href={`${waBase}${encodeURIComponent(catalog.heroWhatsappText)}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn--outline"
+          >
+            {catalog.heroCtaWhatsapp}
+          </a>
+          <a href="tel:877643360" class="btn btn--outline">{catalog.closingCtaCall}</a>
+          <a href={servicesLink} class="btn btn--outline">{catalog.navAllSpecialties}</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<style>
+  .spec-hero {
+    padding-block: 5.5rem 3.75rem;
+    background: linear-gradient(135deg, rgba(15, 91, 95, 0.98), rgba(8, 50, 52, 0.94));
+    color: #ffffff;
+  }
+
+  .spec-hero__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    gap: 2.5rem;
+    align-items: center;
+  }
+
+  .spec-hero__grid[data-hero-layout='trio'] {
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  }
+
+  .spec-hero__access {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.38rem 0.9rem;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    color: #eefafa;
+    font-size: 0.8rem;
+    font-weight: 700;
+    margin-block-end: 1rem;
+  }
+
+  .spec-hero__access[data-access-type='private'] {
+    background: rgba(251, 191, 36, 0.18);
+    border-color: rgba(251, 191, 36, 0.4);
+    color: #fef3c7;
+  }
+
+  .spec-hero__title {
+    color: #ffffff;
+    margin-block-end: 1rem;
+  }
+
+  .spec-hero__desc {
+    color: rgba(255, 255, 255, 0.88);
+    font-size: 1.05rem;
+    line-height: 1.7;
+    margin-block-end: 1.65rem;
+    max-inline-size: 60ch;
+  }
+
+  .spec-hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.85rem;
+    margin-block-end: 1.75rem;
+  }
+
+  .spec-hero__anchor {
+    display: inline-flex;
+    align-items: center;
+    color: rgba(255, 255, 255, 0.92);
+    font-size: 0.92rem;
+    font-weight: 700;
+    padding: 0.35rem 0.2rem;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  .spec-hero__anchor:hover {
+    color: #ffffff;
+  }
+
+  .spec-hero__trust {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem 1.35rem;
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 0.9rem;
+  }
+
+  .spec-hero__trust li {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+  }
+
+  .spec-hero__check {
+    inline-size: 20px;
+    block-size: 20px;
+    border-radius: 999px;
+    display: inline-grid;
+    place-items: center;
+    background: rgba(20, 163, 168, 0.34);
+    color: #ffffff;
+    font-size: 0.75rem;
+    font-weight: 700;
+    flex: none;
+  }
+
+  .spec-hero__specialists {
+    display: grid;
+    gap: 1rem;
+    align-items: stretch;
+  }
+
+  .spec-hero__specialists--single {
+    grid-template-columns: minmax(0, 380px);
+    justify-content: end;
+  }
+
+  .spec-hero__specialists--dual {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .spec-hero__specialists--trio {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.85rem;
+  }
+
+  .spec-hero__doc-card {
+    display: flex;
+    flex-direction: column;
+    inline-size: 100%;
+    background: rgba(255, 255, 255, 0.09);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: 22px;
+    overflow: clip;
+    color: #ffffff;
+    box-shadow: 0 20px 42px rgba(4, 29, 31, 0.3);
+    transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+  }
+
+  .spec-hero__doc-card:hover,
+  .spec-hero__doc-card:focus-visible {
+    transform: translateY(-3px);
+    border-color: rgba(255, 255, 255, 0.44);
+    background: rgba(255, 255, 255, 0.14);
+  }
+
+  .spec-hero__doc-photo {
+    aspect-ratio: 4 / 4.4;
+    inline-size: 100%;
+    background: linear-gradient(180deg, #e7f4f4 0%, #d2eaea 100%);
+    overflow: clip;
+  }
+
+  .spec-hero__specialists--trio .spec-hero__doc-photo {
+    aspect-ratio: 4 / 4.6;
+  }
+
+  .spec-hero__doc-photo img {
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+    object-position: center 15%;
+    display: block;
+  }
+
+  .spec-hero__doc-photo--cutout {
+    padding: 0.55rem 0.55rem 0;
+  }
+
+  .spec-hero__doc-photo--cutout img {
+    object-fit: contain;
+    object-position: bottom center;
+  }
+
+  .spec-hero__doc-photo--cover-right {
+    background: #f9f7ef;
+  }
+
+  .spec-hero__doc-photo--cover-right img {
+    object-fit: cover;
+    object-position: 98% 20%;
+    transform: scale(1.62);
+    transform-origin: 98% 92%;
+  }
+
+  .spec-hero__doc-photo--svg {
+    padding: 0.75rem;
+  }
+
+  .spec-hero__doc-photo--svg img {
+    object-fit: contain;
+    object-position: center;
+  }
+
+  .spec-hero__doc-body {
+    padding: 0.95rem 1.05rem 1.1rem;
+    display: grid;
+    gap: 0.3rem;
+    align-content: start;
+  }
+
+  .spec-hero__specialists--trio .spec-hero__doc-body {
+    padding: 0.8rem 0.85rem 0.95rem;
+  }
+
+  .spec-hero__doc-body strong {
+    font-size: 1.02rem;
+    line-height: 1.25;
+    color: #ffffff;
+  }
+
+  .spec-hero__specialists--trio .spec-hero__doc-body strong {
+    font-size: 0.9rem;
+  }
+
+  .spec-hero__doc-role {
+    font-size: 0.82rem;
+    line-height: 1.4;
+    color: rgba(255, 255, 255, 0.86);
+  }
+
+  .spec-hero__specialists--trio .spec-hero__doc-role {
+    font-size: 0.76rem;
+  }
+
+  /* Quick-nav bar */
+  .spec-nav {
+    background: #ffffff;
+    border-block-end: 1px solid var(--color-border, #e2eaec);
+    padding-block: 0.9rem;
+  }
+
+  .spec-nav__list {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    overflow-x: auto;
+    scroll-padding-inline: 1rem;
+    padding-block: 0.15rem;
+    scrollbar-width: thin;
+  }
+
+  @media (min-width: 960px) {
+    .spec-nav__list {
+      flex-wrap: wrap;
+      flex-wrap: balance;
+      justify-content: center;
+      overflow-x: visible;
+    }
+  }
+
+  .spec-nav__list li {
+    flex: none;
+  }
+
+  .spec-nav__pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.42rem;
+    padding: 0.45rem 0.85rem;
+    border-radius: 999px;
+    background: var(--color-bg-alt, #f4f8f8);
+    border: 1px solid var(--color-border, #e2eaec);
+    color: var(--color-primary-dark, #095456);
+    font-size: 0.85rem;
+    font-weight: 600;
+    white-space: nowrap;
+    transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+  }
+
+  .spec-nav__pill:hover,
+  .spec-nav__pill:focus-visible {
+    background: var(--color-primary, #0d7377);
+    border-color: var(--color-primary, #0d7377);
+    color: #ffffff;
+  }
+
+  .spec-nav__pill:hover .spec-nav__num,
+  .spec-nav__pill:focus-visible .spec-nav__num {
+    background: rgba(255, 255, 255, 0.2);
+    color: #ffffff;
+  }
+
+  .spec-nav__pill--highlight {
+    background: var(--color-primary-dark, #095456);
+    border-color: var(--color-primary-dark, #095456);
+    color: #ffffff;
+  }
+
+  .spec-nav__pill--soft {
+    background: rgba(13, 115, 119, 0.1);
+    border-color: rgba(13, 115, 119, 0.24);
+  }
+
+  .spec-nav__num {
+    display: inline-grid;
+    place-items: center;
+    min-inline-size: 22px;
+    block-size: 22px;
+    padding-inline: 0.3rem;
+    border-radius: 999px;
+    background: rgba(13, 115, 119, 0.12);
+    color: var(--color-primary-dark, #095456);
+    font-size: 0.72rem;
+    font-weight: 700;
+  }
+
+  .spec-centered__header {
+    max-inline-size: 780px;
+    margin-inline: auto;
+    text-align: center;
+    margin-block-end: 2.5rem;
+  }
+
+  /* 3 Pillars */
+  .spec-pillars {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.5rem;
+    align-items: stretch;
+  }
+
+  .spec-pillar {
+    display: flex;
+    flex-direction: column;
+    min-inline-size: 0;
+  }
+
+  .spec-pillar h3 {
+    font-family: var(--font-display);
+    font-size: 1.42rem;
+    color: #ffffff;
+    margin: 0 0 0.75rem;
+    line-height: 1.25;
+  }
+
+  .spec-pillar__highlight-box {
+    display: grid;
+    gap: 0.2rem;
+    padding: 0.8rem 0.95rem;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    margin-block-end: 1rem;
+  }
+
+  .spec-pillar__highlight-box strong {
+    color: #ffffff;
+    font-size: 0.94rem;
+    line-height: 1.35;
+  }
+
+  .spec-pillar__highlight-box span {
+    color: rgba(255, 255, 255, 0.84);
+    font-size: 0.82rem;
+    line-height: 1.4;
+  }
+
+  .spec-pillar .club-page__audience {
+    min-block-size: 0;
+    margin-block-end: 1.15rem;
+  }
+
+  .spec-pillar .club-page__list {
+    margin-block-end: 1.5rem;
+    flex: 1 1 auto;
+  }
+
+  .spec-pillar__footer {
+    display: grid;
+    gap: 0.65rem;
+    margin-block-start: auto;
+  }
+
+  .spec-pillar__jump {
+    text-align: center;
+    color: rgba(255, 255, 255, 0.86);
+    font-size: 0.88rem;
+    font-weight: 600;
+    padding: 0.25rem;
+  }
+
+  .spec-pillar__jump:hover {
+    color: #ffffff;
+    text-decoration: underline;
+  }
+
+  /* Flagship Dark-Teal Spotlight */
+  .spec-spotlight {
+    background: linear-gradient(155deg, #0b4a4d 0%, #073235 100%);
+    color: #ffffff;
+  }
+
+  .spec-spotlight__intro {
+    color: rgba(255, 255, 255, 0.86);
+    font-size: 1.02rem;
+    line-height: 1.7;
+    margin-block-start: 0.85rem;
+  }
+
+  .spec-spotlight__grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem;
+    margin-block-end: 2rem;
+  }
+
+  .spec-spotlight__card {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 22px;
+    padding: 1.6rem;
+    display: grid;
+    gap: 0.65rem;
+    align-content: start;
+  }
+
+  .spec-spotlight__card h3 {
+    color: #ffffff;
+    font-size: 1.18rem;
+    line-height: 1.3;
+    margin: 0;
+  }
+
+  .spec-spotlight__card p {
+    color: rgba(255, 255, 255, 0.86);
+    font-size: 0.94rem;
+    line-height: 1.65;
+    margin: 0;
+  }
+
+  .spec-spotlight__panel {
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 24px;
+    padding: 1.85rem;
+    text-align: center;
+  }
+
+  .spec-spotlight__panel h3 {
+    color: #ffffff;
+    font-size: 1.2rem;
+    margin: 0 0 1.1rem;
+  }
+
+  .spec-spotlight__chips {
+    display: flex;
+    flex-wrap: wrap;
+    flex-wrap: balance;
+    justify-content: center;
+    gap: 0.55rem;
+    margin-block-end: 1.65rem;
+  }
+
+  .spec-spotlight__chips li {
+    padding: 0.44rem 0.9rem;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    color: #ffffff;
+    font-size: 0.86rem;
+    font-weight: 600;
+  }
+
+  .spec-spotlight__actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.85rem;
+  }
+
+  /* Category Banners & Subgrid Cards */
+  .spec-cat__banner-wrap {
+    container-type: inline-size;
+    margin-block-end: 2rem;
+  }
+
+  .spec-cat__banner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.5rem;
+    align-items: center;
+    background: #ffffff;
+    border: 1px solid var(--color-border, #e2eaec);
+    border-radius: 24px;
+    padding: 1.25rem;
+    box-shadow: 0 12px 28px rgba(9, 77, 79, 0.06);
+  }
+
+  @container (inline-size >= 680px) {
+    .spec-cat__banner {
+      grid-template-columns: minmax(260px, 0.92fr) minmax(0, 1.35fr);
+      gap: 2rem;
+      padding: 1.5rem;
+    }
+  }
+
+  .spec-cat__photo {
+    inline-size: 100%;
+    block-size: auto;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    object-position: center 25%;
+    border-radius: 16px;
+    display: block;
+    background: #eef6f6;
+  }
+
+  .spec-cat__photo--portrait {
+    object-position: center 14%;
+  }
+
+  .spec-cat__photo--contain {
+    object-fit: contain;
+    object-position: center;
+    padding: 0.5rem;
+    background: linear-gradient(180deg, #eef7f7 0%, #dceeee 100%);
+  }
+
+  .spec-cat__intro {
+    min-inline-size: 0;
+    display: grid;
+    gap: 0.75rem;
+    justify-items: start;
+  }
+
+  .spec-cat__meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.55rem;
+  }
+
+  .spec-cat__index {
+    display: inline-grid;
+    place-items: center;
+    min-inline-size: 32px;
+    block-size: 32px;
+    padding-inline: 0.45rem;
+    border-radius: 999px;
+    background: var(--color-primary, #0d7377);
+    color: #ffffff;
+    font-size: 0.8rem;
+    font-weight: 800;
+  }
+
+  .spec-cat__title {
+    font-family: var(--font-display);
+    font-size: clamp(1.5rem, 2.6vw, 2rem);
+    color: var(--color-text, #163033);
+    margin: 0;
+    line-height: 1.2;
+  }
+
+  .spec-cat__lead {
+    color: var(--color-text-muted, #4d6467);
+    font-size: 0.98rem;
+    line-height: 1.65;
+    margin: 0;
+    max-inline-size: 62ch;
+  }
+
+  .spec-cat__wa {
+    margin-block-start: 0.25rem;
+  }
+
+  .spec-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(290px, 100%), 1fr));
+    gap: 1.25rem;
+  }
+
+  .spec-card {
+    background: #ffffff;
+    border: 1px solid var(--color-border, #e2eaec);
+    border-radius: 20px;
+    padding: 1.4rem;
+    display: grid;
+    grid-row: span 3;
+    grid-template-rows: auto 1fr auto;
+    grid-template-rows: subgrid;
+    gap: 0.8rem;
+    box-shadow: 0 8px 22px rgba(9, 77, 79, 0.05);
+    transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .spec-card:hover {
+    transform: translateY(-2px);
+    border-color: rgba(13, 115, 119, 0.34);
+    box-shadow: 0 14px 30px rgba(9, 77, 79, 0.09);
+  }
+
+  .spec-card__head h3 {
+    font-size: 1.08rem;
+    line-height: 1.35;
+    color: var(--color-text, #163033);
+    margin: 0;
+  }
+
+  .spec-card__details {
+    color: var(--color-text-muted, #4d6467);
+    font-size: 0.92rem;
+    line-height: 1.6;
+    margin: 0;
+  }
+
+  .spec-card__footer {
+    padding-block-start: 0.7rem;
+    border-block-start: 1px solid rgba(13, 115, 119, 0.12);
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+  }
+
+  .spec-card__cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    color: var(--color-primary-dark, #095456);
+    font-size: 0.88rem;
+    font-weight: 700;
+  }
+
+  .spec-card__cta:hover {
+    color: var(--color-primary, #0d7377);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  /* Insurers / Private panel */
+  .spec-insurers__panel {
+    background: #ffffff;
+    border: 1px solid var(--color-border, #e2eaec);
+    border-radius: 26px;
+    padding: 2rem;
+    box-shadow: 0 12px 30px rgba(9, 77, 79, 0.06);
+  }
+
+  .spec-insurers__grid {
+    margin-block-end: 1.5rem;
+  }
+
+  .spec-private-banner {
+    background: linear-gradient(135deg, rgba(13, 115, 119, 0.08), rgba(20, 163, 168, 0.14));
+    border: 1px solid rgba(13, 115, 119, 0.22);
+    border-radius: 18px;
+    padding: 1.4rem 1.6rem;
+    margin-block-end: 1.35rem;
+    display: grid;
+    gap: 0.45rem;
+    text-align: center;
+  }
+
+  .spec-private-banner strong {
+    color: var(--color-primary-dark, #095456);
+    font-size: 1.12rem;
+  }
+
+  .spec-private-banner p {
+    color: var(--color-text-muted, #4d6467);
+    margin: 0 auto;
+    max-inline-size: 64ch;
+    line-height: 1.6;
+  }
+
+  .spec-insurers__note {
+    text-align: center;
+    color: var(--color-text-muted, #4d6467);
+    font-size: 0.92rem;
+    line-height: 1.65;
+    max-inline-size: 74ch;
+    margin: 0 auto 1.5rem;
+  }
+
+  .spec-insurers__actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.85rem;
+  }
+
+  /* Team section */
+  .spec-team__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+    gap: 1.5rem;
+    align-items: stretch;
+  }
+
+  .spec-team__grid--single {
+    max-inline-size: 720px;
+    margin-inline: auto;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .spec-team__grid--dual {
+    max-inline-size: 1020px;
+    margin-inline: auto;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .spec-team__card {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .spec-team__avatar {
+    inline-size: 104px;
+    block-size: 104px;
+    flex: none;
+    overflow: clip;
+    background: linear-gradient(180deg, #e7f4f4 0%, #d2eaea 100%);
+  }
+
+  .spec-team__avatar img {
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+    object-position: center 15%;
+    display: block;
+  }
+
+  .spec-team__avatar--cutout img {
+    object-fit: contain;
+    object-position: bottom center;
+  }
+
+  .spec-team__avatar--cover-right {
+    background: #f9f7ef;
+  }
+
+  .spec-team__avatar--cover-right img {
+    object-fit: cover;
+    object-position: 95% 18%;
+    transform: scale(1.65);
+    transform-origin: 96% 85%;
+  }
+
+  .spec-team__avatar--svg {
+    padding: 0.35rem;
+  }
+
+  .spec-team__avatar--svg img {
+    object-fit: contain;
+    object-position: center;
+  }
+
+  .spec-team__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-block-start: auto;
+    padding-block-start: 0.35rem;
+  }
+
+  /* Accessible FAQ Accordion (Modern Web Guidance) */
+  .spec-faq__list {
+    max-inline-size: 860px;
+    margin-inline: auto;
+    display: grid;
+    gap: 0.85rem;
+  }
+
+  .spec-faq__item {
+    background: #ffffff;
+    border: 1px solid var(--color-border, #e2eaec);
+    border-radius: 18px;
+    overflow: clip;
+    box-shadow: 0 6px 16px rgba(9, 77, 79, 0.04);
+  }
+
+  .spec-faq__summary {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    padding: 1.15rem 1.35rem;
+    cursor: pointer;
+    font-weight: 700;
+    color: var(--color-text, #163033);
+    font-size: 1rem;
+    line-height: 1.4;
+  }
+
+  .spec-faq__summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .spec-faq__summary:hover {
+    background: rgba(13, 115, 119, 0.04);
+  }
+
+  .spec-faq__icon {
+    inline-size: 26px;
+    block-size: 26px;
+    border-radius: 999px;
+    display: inline-grid;
+    place-items: center;
+    flex: none;
+    background: rgba(13, 115, 119, 0.12);
+    color: var(--color-primary-dark, #095456);
+    font-weight: 800;
+    line-height: 1;
+  }
+
+  .spec-faq__item[open] .spec-faq__icon {
+    rotate: 45deg;
+    background: var(--color-primary, #0d7377);
+    color: #ffffff;
+  }
+
+  .spec-faq__item::details-content {
+    interpolate-size: allow-keywords;
+    overflow: clip;
+    contain: layout;
+  }
+
+  .spec-faq__item:not([open])::details-content {
+    block-size: 0;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .spec-faq__icon {
+      transition: rotate 0.2s ease, background 0.2s ease, color 0.2s ease;
+    }
+
+    .spec-faq__item::details-content {
+      transition: block-size 0.28s ease-in-out, content-visibility 0.28s ease-in-out;
+      transition-behavior: allow-discrete;
+    }
+  }
+
+  .spec-faq__answer {
+    padding: 0 1.35rem 1.25rem 3.55rem;
+    color: var(--color-text-muted, #4d6467);
+    font-size: 0.95rem;
+    line-height: 1.7;
+  }
+
+  .spec-faq__answer p {
+    margin: 0;
+  }
+
+  .spec-closing {
+    text-align: center;
+  }
+
+  @media (max-width: 1024px) {
+    .spec-hero__grid,
+    .spec-hero__grid[data-hero-layout='trio'] {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .spec-hero__specialists--single {
+      grid-template-columns: minmax(0, 340px);
+      justify-content: start;
+    }
+
+    .spec-pillars {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .spec-spotlight__grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  @media (max-width: 720px) {
+    .spec-hero {
+      padding-block: 4.5rem 3rem;
+    }
+
+    .spec-hero__specialists--dual,
+    .spec-hero__specialists--trio {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .spec-pillars,
+    .spec-team__grid--dual {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .spec-insurers__panel {
+      padding: 1.35rem;
+    }
+
+    .spec-faq__answer {
+      padding-inline: 1.25rem;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .spec-hero__specialists--trio {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

@@ -56,6 +56,7 @@ const { contenidoEspecialidades, profesionales } = await import(pathToFileURL(re
 const { esteticaCatalog } = await import(pathToFileURL(resolve(root, 'src/data/estetica.js')).href);
 const { gynecologyCatalog, gynecologyInsurers } = await import(pathToFileURL(resolve(root, 'src/data/ginecologia.js')).href);
 const { podologyCatalog, podologyInsurers } = await import(pathToFileURL(resolve(root, 'src/data/podologia.js')).href);
+const { specialtyCatalogs } = await import(pathToFileURL(resolve(root, 'src/data/specialties/index.js')).href);
 const { socialReels, clinicPhotos, specialtyAccessMode } = await import(pathToFileURL(resolve(root, 'src/data/realMedia.js')).href);
 const { professionalsCa } = await import(pathToFileURL(resolve(root, 'src/data/catala.js')).href);
 const { getLocaleContent } = await import(pathToFileURL(resolve(root, 'src/i18n/localized.js')).href);
@@ -101,7 +102,12 @@ const KB_MAPPING = {
   },
 };
 
-const CUSTOM_LANDINGS = new Set(['estetica', 'ginecologia-obstetricia', 'podologia']);
+const CUSTOM_LANDINGS = new Set([
+  'estetica',
+  'ginecologia-obstetricia',
+  'podologia',
+  ...Object.keys(specialtyCatalogs),
+]);
 
 // Scan src/ for protected price tokens, forbidden compliance terms, and public euro leaks
 const FORBIDDEN_RE =
@@ -235,6 +241,24 @@ for (const spec of clinic.specialties) {
       mode: 'mixed',
       insurers: podologyInsurers.map((m) => m.name),
       exclusions: ['ISFAS', 'Plantillas a medida y cirugía habitualmente privadas salvo póliza'],
+    };
+  } else if (specialtyCatalogs[spec.slug]) {
+    const customSpec = specialtyCatalogs[spec.slug];
+    for (const cat of customSpec.es.categories) {
+      if (cat.image) await checkPublicAsset(cat.image);
+    }
+    for (const doc of customSpec.es.heroSpecialists || []) {
+      if (doc.image) await checkPublicAsset(doc.image);
+    }
+    structuredAreas = customSpec.es.categories.map((cat) => ({
+      id: cat.id,
+      name: cat.name,
+      items: cat.items.map((item) => item.name),
+    }));
+    specialtyInsurers = {
+      mode: customSpec.accessType === 'private' ? 'private_only' : 'mixed',
+      insurers: (customSpec.insurers || []).map((m) => m.name),
+      exclusions: customSpec.exclusions || [],
     };
   }
 

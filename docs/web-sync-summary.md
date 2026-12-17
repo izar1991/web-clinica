@@ -22,18 +22,18 @@
 
 | Especialidad | Acceso | Profesionales en web | Landing propia | Archivos KB de referencia |
 | --- | --- | --- | --- | --- |
-| Medicina general (`medicina-general`) | Mutuas colaboradoras (sin ISFAS) y privado | Dr. Jaime Paredes, Dra. Meritxell Paredes, Dra. Carolina Labrador Dominguez | Plantilla estándar | `03_catalogo_servicios/especialidades/medicina_general_y_enfermeria.md` |
+| Medicina general (`medicina-general`) | Mutuas colaboradoras (sin ISFAS) y privado | Dr. Jaime Paredes, Dra. Meritxell Paredes, Dra. Carolina Labrador Dominguez | Sí | `03_catalogo_servicios/especialidades/medicina_general_y_enfermeria.md` |
 | Ginecología y obstetricia (`ginecologia-obstetricia`) | Ginecología: mutuas y privado · Fertilidad NatuVitro: privado | Dr. Esteban Pedro Mussin, Dra. Cristina Pérez | Sí | `03_catalogo_servicios/especialidades/ginecologia_y_obstetricia.md`<br>`03_catalogo_servicios/especialidades/fertilidad_natuvitro.md` |
-| Dermatología (`dermatologia`) | Mutuas (consultar disponibilidad y prevaloración) y privado | Dr. Álvaro Gómez Tomás | Plantilla estándar | `03_catalogo_servicios/especialidades/dermatologia.md` |
-| Traumatología (`traumatologia`) | Mutuas colaboradoras (sin ISFAS) y privado | Dr. José Andrés Collantes Cosquillo | Plantilla estándar | `03_catalogo_servicios/especialidades/traumatologia.md` |
-| Aparato digestivo (`aparato-digestivo`) | Mutuas colaboradoras (sin ISFAS) y privado | Dr. Jordi Asensio Porti | Plantilla estándar | `03_catalogo_servicios/especialidades/aparato_digestivo.md` |
-| Psicología (`psicologia`) | Mutuas según póliza y sesiones privadas / bonos | María Cecilia Cristaldi, Klay del Carmen Escobar | Plantilla estándar | `03_catalogo_servicios/especialidades/psicologia.md` |
-| Fisioterapia (`fisioterapia`) | Mutuas colaboradoras, privado, visitas a domicilio y Club CSV | Lic. Luciano Ezequiel Herlein, Laura | Plantilla estándar | `03_catalogo_servicios/especialidades/fisioterapia_y_rehabilitacion.md` |
+| Dermatología (`dermatologia`) | Mutuas (consultar disponibilidad y prevaloración) y privado | Dr. Álvaro Gómez Tomás | Sí | `03_catalogo_servicios/especialidades/dermatologia.md` |
+| Traumatología (`traumatologia`) | Mutuas colaboradoras (sin ISFAS) y privado | Dr. José Andrés Collantes Cosquillo | Sí | `03_catalogo_servicios/especialidades/traumatologia.md` |
+| Aparato digestivo (`aparato-digestivo`) | Mutuas colaboradoras (sin ISFAS) y privado | Dr. Jordi Asensio Porti | Sí | `03_catalogo_servicios/especialidades/aparato_digestivo.md` |
+| Psicología (`psicologia`) | Mutuas según póliza y sesiones privadas / bonos | María Cecilia Cristaldi, Klay del Carmen Escobar | Sí | `03_catalogo_servicios/especialidades/psicologia.md` |
+| Fisioterapia (`fisioterapia`) | Mutuas colaboradoras, privado, visitas a domicilio y Club CSV | Lic. Luciano Ezequiel Herlein, Laura | Sí | `03_catalogo_servicios/especialidades/fisioterapia_y_rehabilitacion.md` |
 | Podología (`podologia`) | Mutuas según póliza, privado y ventajas Club CSV | Dídac Melero | Sí | `03_catalogo_servicios/especialidades/podologia.md` |
-| Enfermería (`enfermeria`) | Mutuas colaboradoras (sin ISFAS), Cerba y privado | Calipso del Pino | Plantilla estándar | `03_catalogo_servicios/especialidades/medicina_general_y_enfermeria.md`<br>`03_catalogo_servicios/especialidades/diagnostico_por_imagen_y_laboratorio.md` |
+| Enfermería (`enfermeria`) | Mutuas colaboradoras (sin ISFAS), Cerba y privado | Calipso del Pino | Sí | `03_catalogo_servicios/especialidades/medicina_general_y_enfermeria.md`<br>`03_catalogo_servicios/especialidades/diagnostico_por_imagen_y_laboratorio.md` |
 | Tratamientos estéticos y dermoestética (`estetica`) | Modalidad exclusivamente privada (no cubierta por mutuas) | Iliane Casanova Ramos | Sí | `03_catalogo_servicios/especialidades/estetica_y_dermoestetica.md` |
-| Nutrición y obesidad (`nutricion`) | Modalidad privada · Primera visita informativa gratuita | Dra. Carolina Labrador Dominguez, Eric Raventós Piñol | Plantilla estándar | `03_catalogo_servicios/especialidades/nutricion_y_obesidad.md` |
-| Diagnóstico por imagen (`diagnostico-por-imagen`) | Mutuas según póliza (sin ISFAS) y privado con cita ágil | Dra. Carolina Labrador Dominguez | Plantilla estándar | `03_catalogo_servicios/especialidades/diagnostico_por_imagen_y_laboratorio.md` |
+| Nutrición y obesidad (`nutricion`) | Modalidad privada · Primera visita informativa gratuita | Dra. Carolina Labrador Dominguez, Eric Raventós Piñol | Sí | `03_catalogo_servicios/especialidades/nutricion_y_obesidad.md` |
+| Diagnóstico por imagen (`diagnostico-por-imagen`) | Mutuas según póliza (sin ISFAS) y privado con cita ágil | Dra. Carolina Labrador Dominguez | Sí | `03_catalogo_servicios/especialidades/diagnostico_por_imagen_y_laboratorio.md` |
 
 ## 4. Equipo publicado (16)
 
