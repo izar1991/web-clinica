@@ -364,12 +364,12 @@
       "customLanding": true,
       "accessMode": "mixed",
       "accessLabelEs": "Mutuas colaboradoras (sin ISFAS) y privado",
-      "description": "Valoración y atención de fracturas y lesiones del aparato locomotor (rodilla, hombro, mano, muñeca y cadera), infiltraciones articulares e inmovilizaciones con apoyo diagnóstico.",
+      "description": "Valoración y atención de fracturas y lesiones del aparato locomotor (rodilla, hombro, mano, muñeca y cadera), infiltraciones articulares, cirugía menor en Calafell y cirugía mayor y prótesis en quirófanos externos (Clínica Corachan y otros).",
       "bullets": [
-        "Valoración de lesiones y problemas del aparato locomotor",
-        "Atención de fracturas y lesiones articulares",
-        "Patología de rodilla, hombro, mano, muñeca y cadera",
-        "Seguimiento personalizado y orientación sobre el proceso asistencial"
+        "Valoración de lesiones y problemas del aparato locomotor (rodilla, hombro, mano, muñeca y cadera)",
+        "Cirugía mayor ortopédica, prótesis (rodilla, cadera, hombro) y artroscopia en quirófanos externos (Clínica Corachan y otros)",
+        "Cirugía menor traumatológica ambulatoria directamente en nuestro centro de Calafell",
+        "Atención de fracturas, radiología digital en clínica, infiltraciones articulares y control postquirúrgico"
       ],
       "professionals": [
         {
@@ -382,6 +382,16 @@
         "03_catalogo_servicios/especialidades/traumatologia.md"
       ],
       "structuredAreas": [
+        {
+          "id": "cirugia-mayor-menor",
+          "name": "Cirugía Mayor y Prótesis (Corachan y otros) · Cirugía Menor en Calafell",
+          "items": [
+            "Cirugía mayor y prótesis en quirófano externo",
+            "Artroscopia y cirugía reconstructiva",
+            "Cirugía menor en nuestro centro de Calafell",
+            "Preoperatorio y postoperatorio en Calafell"
+          ]
+        },
         {
           "id": "articulaciones-extremidades",
           "name": "Patología de Rodilla, Hombro, Cadera, Mano y Muñeca",
@@ -398,16 +408,16 @@
           "items": [
             "Fracturas, fisuras y esguinces",
             "Inmovilizaciones y férulas",
-            "Control postquirúrgico"
+            "Control postquirúrgico cercano"
           ]
         },
         {
           "id": "infiltraciones-conservador",
-          "name": "Infiltraciones Articulares y Manejo del Dolor",
+          "name": "Infiltraciones Articulares y Tratamiento Conservador",
           "items": [
             "Infiltración con corticoides",
             "Infiltración con ácido hialurónico",
-            "Plan multidisciplinar de recuperación"
+            "Plan multidisciplinar con Fisioterapia y Podología"
           ]
         }
       ],
