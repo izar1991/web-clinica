@@ -122,7 +122,7 @@
       "slug": "medicina-general",
       "name": "Medicina general",
       "url": "https://villaquet.com/servicios/medicina-general/",
-      "customLanding": false,
+      "customLanding": true,
       "accessMode": "mixed",
       "accessLabelEs": "Mutuas colaboradoras (sin ISFAS) y privado",
       "description": "Atención primaria, urgencias diurnas, revisiones, certificados médicos, chequeo salud básico, espirometría, test rápidos, electrocardiograma y seguimiento.",
@@ -149,7 +149,51 @@
       "reelsCount": 0,
       "kbFiles": [
         "03_catalogo_servicios/especialidades/medicina_general_y_enfermeria.md"
-      ]
+      ],
+      "structuredAreas": [
+        {
+          "id": "consulta-primaria",
+          "name": "Consulta de Medicina Familiar y Control Crónico",
+          "items": [
+            "Visita de Medicina General y seguimiento",
+            "Control de patologías crónicas",
+            "Lectura de analíticas y coordinación"
+          ]
+        },
+        {
+          "id": "urgencias-procedimientos",
+          "name": "Urgencias Diurnas, Test Rápidos y Procedimientos",
+          "items": [
+            "Test rápidos en consulta",
+            "Suturas, drenajes y curas",
+            "Férulas, vendajes e infiltraciones"
+          ]
+        },
+        {
+          "id": "chequeos-prevencion",
+          "name": "Chequeos de Salud, Cardiología Básica y Certificados",
+          "items": [
+            "Pack Chequeo Salud Básico",
+            "Electrocardiograma y espirometría",
+            "Certificados médicos y terapia neural"
+          ]
+        }
+      ],
+      "specialtyInsurers": {
+        "mode": "mixed",
+        "insurers": [
+          "Adeslas",
+          "DKV",
+          "ASISA",
+          "FIATC",
+          "Mutua de Granollers",
+          "Mutuacat",
+          "Occident"
+        ],
+        "exclusions": [
+          "ISFAS"
+        ]
+      }
     },
     {
       "slug": "ginecologia-obstetricia",
@@ -248,7 +292,7 @@
       "slug": "dermatologia",
       "name": "Dermatología",
       "url": "https://villaquet.com/servicios/dermatologia/",
-      "customLanding": false,
+      "customLanding": true,
       "accessMode": "mixed",
       "accessLabelEs": "Mutuas (consultar disponibilidad y prevaloración) y privado",
       "description": "Valoración dermatológica inicial con dermatoscopia digital y teledermatología, diagnóstico y tratamiento de piel, cabello y uñas, crioterapia y biopsia cutánea.",
@@ -267,13 +311,57 @@
       "reelsCount": 0,
       "kbFiles": [
         "03_catalogo_servicios/especialidades/dermatologia.md"
-      ]
+      ],
+      "structuredAreas": [
+        {
+          "id": "dermatologia-clinica",
+          "name": "Dermatología Clínica para Adultos y Pediatría",
+          "items": [
+            "Dermatitis atópica, eccemas y psoriasis",
+            "Acné juvenil, acné adulto y rosácea",
+            "Cabello, uñas e infecciones cutáneas"
+          ]
+        },
+        {
+          "id": "prevencion-lunares",
+          "name": "Dermatoscopia Digital y Prevención del Cáncer de Piel",
+          "items": [
+            "Revisión de lunares (nevus)",
+            "Daño solar y queratosis actínicas",
+            "Seguimiento de pacientes de riesgo"
+          ]
+        },
+        {
+          "id": "procedimientos-derma",
+          "name": "Crioterapia, Biopsia Cutánea y Cirugía Menor",
+          "items": [
+            "Crioterapia con nitrógeno líquido",
+            "Biopsia cutánea sencilla",
+            "Exéresis y cirugía menor dermatológica"
+          ]
+        }
+      ],
+      "specialtyInsurers": {
+        "mode": "mixed",
+        "insurers": [
+          "Adeslas",
+          "DKV",
+          "FIATC",
+          "Mutua de Granollers",
+          "Mutuacat",
+          "Occident"
+        ],
+        "exclusions": [
+          "ISFAS",
+          "ASISA"
+        ]
+      }
     },
     {
       "slug": "traumatologia",
       "name": "Traumatología",
       "url": "https://villaquet.com/servicios/traumatologia/",
-      "customLanding": false,
+      "customLanding": true,
       "accessMode": "mixed",
       "accessLabelEs": "Mutuas colaboradoras (sin ISFAS) y privado",
       "description": "Valoración y atención de fracturas y lesiones del aparato locomotor (rodilla, hombro, mano, muñeca y cadera), infiltraciones articulares e inmovilizaciones con apoyo diagnóstico.",
@@ -292,13 +380,58 @@
       "reelsCount": 0,
       "kbFiles": [
         "03_catalogo_servicios/especialidades/traumatologia.md"
-      ]
+      ],
+      "structuredAreas": [
+        {
+          "id": "articulaciones-extremidades",
+          "name": "Patología de Rodilla, Hombro, Cadera, Mano y Muñeca",
+          "items": [
+            "Rodilla y lesiones deportivas",
+            "Hombro y manguito rotador",
+            "Mano, muñeca y codo",
+            "Cadera y columna"
+          ]
+        },
+        {
+          "id": "fracturas-diagnostico",
+          "name": "Fracturas, Radiología Digital y Control Postquirúrgico",
+          "items": [
+            "Fracturas, fisuras y esguinces",
+            "Inmovilizaciones y férulas",
+            "Control postquirúrgico"
+          ]
+        },
+        {
+          "id": "infiltraciones-conservador",
+          "name": "Infiltraciones Articulares y Manejo del Dolor",
+          "items": [
+            "Infiltración con corticoides",
+            "Infiltración con ácido hialurónico",
+            "Plan multidisciplinar de recuperación"
+          ]
+        }
+      ],
+      "specialtyInsurers": {
+        "mode": "mixed",
+        "insurers": [
+          "Adeslas",
+          "DKV",
+          "ASISA",
+          "FIATC",
+          "Mutua de Granollers",
+          "Mutuacat",
+          "Occident"
+        ],
+        "exclusions": [
+          "ISFAS"
+        ]
+      }
     },
     {
       "slug": "aparato-digestivo",
       "name": "Aparato digestivo",
       "url": "https://villaquet.com/servicios/aparato-digestivo/",
-      "customLanding": false,
+      "customLanding": true,
       "accessMode": "mixed",
       "accessLabelEs": "Mutuas colaboradoras (sin ISFAS) y privado",
       "description": "Gastroenterología, hepatología, endoscopia digestiva avanzada, ecografía digestiva, elastografía hepática (Fibroscan) y estudio de intolerancias.",
@@ -318,13 +451,75 @@
       "reelsCount": 0,
       "kbFiles": [
         "03_catalogo_servicios/especialidades/aparato_digestivo.md"
-      ]
+      ],
+      "structuredAreas": [
+        {
+          "id": "gastroenterologia-clinica",
+          "name": "Gastroenterología Clínica y Patología Digestiva",
+          "items": [
+            "Reflujo gastroesofágico y gastritis",
+            "Síndrome del intestino irritable (SII)",
+            "Prevención y cribado de cáncer de colon"
+          ]
+        },
+        {
+          "id": "endoscopia-digestiva",
+          "name": "Endoscopia Digestiva Avanzada",
+          "items": [
+            "Valoración e indicación endoscópica",
+            "Detección precoz de patología compleja",
+            "Seguimiento post-endoscopia"
+          ]
+        },
+        {
+          "id": "hepatologia-fibroscan",
+          "name": "Hepatología y Elastografía Hepática (Fibroscan)",
+          "items": [
+            "Hígado graso metabólico (MASLD)",
+            "Elastografía hepática (Fibroscan)",
+            "Hepatopatías crónicas y transaminasas elevadas"
+          ]
+        },
+        {
+          "id": "ecografia-digestiva",
+          "name": "Ecografía Digestiva y Abdominal Avanzada",
+          "items": [
+            "Ecografía abdominal completa",
+            "Ecografía intestinal avanzada",
+            "Control evolutivo rápido"
+          ]
+        },
+        {
+          "id": "eii-intolerancias",
+          "name": "Enfermedad Inflamatoria Intestinal e Intolerancias",
+          "items": [
+            "Enfermedad de Crohn y Colitis Ulcerosa",
+            "Test de SIBO, lactosa y fructosa",
+            "Celiaquía, DAO y microbioma"
+          ]
+        }
+      ],
+      "specialtyInsurers": {
+        "mode": "mixed",
+        "insurers": [
+          "Adeslas",
+          "DKV",
+          "FIATC"
+        ],
+        "exclusions": [
+          "ISFAS",
+          "ASISA",
+          "MGC Mútua",
+          "MutuaCat",
+          "Occident"
+        ]
+      }
     },
     {
       "slug": "psicologia",
       "name": "Psicología",
       "url": "https://villaquet.com/servicios/psicologia/",
-      "customLanding": false,
+      "customLanding": true,
       "accessMode": "mixed",
       "accessLabelEs": "Mutuas según póliza y sesiones privadas / bonos",
       "description": "Terapia individual para adultos, adolescentes e infantil, terapia de pareja y familiar, acompañamiento emocional y bonos de sesiones.",
@@ -347,13 +542,57 @@
       "reelsCount": 0,
       "kbFiles": [
         "03_catalogo_servicios/especialidades/psicologia.md"
-      ]
+      ],
+      "structuredAreas": [
+        {
+          "id": "psicologia-adultos",
+          "name": "Psicología Clínica de Adultos, Adolescentes y Trauma",
+          "items": [
+            "Ansiedad, estrés y sobrecarga",
+            "Estado de ánimo, duelo y autoestima",
+            "Abordaje del trauma y adolescencia"
+          ]
+        },
+        {
+          "id": "psicologia-infantil",
+          "name": "Psicología Infantil y Terapia Breve",
+          "items": [
+            "Psicología infantil",
+            "Terapia breve enfocada a objetivos",
+            "Pautas para madres y padres"
+          ]
+        },
+        {
+          "id": "pareja-familia",
+          "name": "Terapia de Pareja y Acompañamiento Familiar",
+          "items": [
+            "Terapia de pareja",
+            "Terapia familiar",
+            "Bonos de seguimiento"
+          ]
+        }
+      ],
+      "specialtyInsurers": {
+        "mode": "mixed",
+        "insurers": [
+          "Adeslas",
+          "DKV",
+          "ASISA",
+          "FIATC",
+          "Mutuacat"
+        ],
+        "exclusions": [
+          "ISFAS",
+          "MGC Mútua",
+          "Occident"
+        ]
+      }
     },
     {
       "slug": "fisioterapia",
       "name": "Fisioterapia",
       "url": "https://villaquet.com/servicios/fisioterapia/",
-      "customLanding": false,
+      "customLanding": true,
       "accessMode": "mixed",
       "accessLabelEs": "Mutuas colaboradoras, privado, visitas a domicilio y Club CSV",
       "description": "Fisioterapia individual, traumatológica y deportiva, fisioterapia neurológica (neurorrehabilitación), visitas a domicilio, fisioterapia invasiva ecoguiada (EPI/MEP), punción seca, ondas de choque, fisioterapia respiratoria infantil y rehabilitación funcional.",
@@ -377,7 +616,62 @@
       "reelsCount": 3,
       "kbFiles": [
         "03_catalogo_servicios/especialidades/fisioterapia_y_rehabilitacion.md"
-      ]
+      ],
+      "structuredAreas": [
+        {
+          "id": "fisio-traumatologica",
+          "name": "Fisioterapia Traumatológica, Deportiva y Gimnasio Clínico",
+          "items": [
+            "Sesión individual de fisioterapia (45 min)",
+            "Rehabilitación postquirúrgica (LCA, rodilla, hombro)",
+            "Dolor cervical, lumbar y articular",
+            "Osteopatía y acupuntura"
+          ]
+        },
+        {
+          "id": "fisio-invasiva",
+          "name": "Fisioterapia Invasiva Ecoguiada, Punción Seca y Ondas de Choque",
+          "items": [
+            "EPI / MEP ecoguiada",
+            "Punción seca de puntos gatillo",
+            "Ondas de choque",
+            "Fisioterapia respiratoria infantil (20 min)"
+          ]
+        },
+        {
+          "id": "fisio-neurologica",
+          "name": "Fisioterapia Neurológica (Neurorrehabilitación)",
+          "items": [
+            "Rehabilitación post-ictus (ACV)",
+            "Parkinson y enfermedades neurodegenerativas",
+            "Lesiones neurológicas y neuropatías"
+          ]
+        },
+        {
+          "id": "fisio-domicilio",
+          "name": "Visitas de Fisioterapia a Domicilio en Calafell",
+          "items": [
+            "Sesión a domicilio de 1 hora",
+            "Bono de 5 sesiones a domicilio",
+            "Postoperatorios y movilidad reducida"
+          ]
+        }
+      ],
+      "specialtyInsurers": {
+        "mode": "mixed",
+        "insurers": [
+          "Adeslas",
+          "FIATC",
+          "Mutua de Granollers",
+          "Mutuacat",
+          "Occident"
+        ],
+        "exclusions": [
+          "ISFAS",
+          "DKV (y sub-mutuas)",
+          "ASISA"
+        ]
+      }
     },
     {
       "slug": "podologia",
@@ -471,7 +765,7 @@
       "slug": "enfermeria",
       "name": "Enfermería",
       "url": "https://villaquet.com/servicios/enfermeria/",
-      "customLanding": false,
+      "customLanding": true,
       "accessMode": "mixed",
       "accessLabelEs": "Mutuas colaboradoras (sin ISFAS), Cerba y privado",
       "description": "Extracciones y analíticas (Laboratorio Cerba Internacional), curas, inyectables, lavado de oídos, control clínico, pendientes de bebé y apoyo asistencial.",
@@ -491,7 +785,51 @@
       "kbFiles": [
         "03_catalogo_servicios/especialidades/medicina_general_y_enfermeria.md",
         "03_catalogo_servicios/especialidades/diagnostico_por_imagen_y_laboratorio.md"
-      ]
+      ],
+      "structuredAreas": [
+        {
+          "id": "extracciones-cerba",
+          "name": "Extracciones y Análisis Clínicos (Cerba Internacional)",
+          "items": [
+            "Analíticas de rutina y preoperatorios",
+            "Embarazo, fertilidad y hormonas",
+            "Intolerancias, VPH y estudios ETS"
+          ]
+        },
+        {
+          "id": "curas-procedimientos",
+          "name": "Curas, Inyectables, Lavado de Oídos y Controles",
+          "items": [
+            "Curas simples y postquirúrgicas",
+            "Administración de inyectables",
+            "Lavado de oídos y control de constantes"
+          ]
+        },
+        {
+          "id": "seguimiento-bebe",
+          "name": "Pendientes de Bebé y Apoyo en Pruebas Diagnósticas",
+          "items": [
+            "Pendientes de bebé en entorno sanitario",
+            "Apoyo en ECG y espirometrías",
+            "Seguimiento terapéutico"
+          ]
+        }
+      ],
+      "specialtyInsurers": {
+        "mode": "mixed",
+        "insurers": [
+          "Adeslas",
+          "DKV",
+          "ASISA",
+          "Mutua de Granollers",
+          "Occident"
+        ],
+        "exclusions": [
+          "ISFAS",
+          "FIATC",
+          "MutuaCat"
+        ]
+      }
     },
     {
       "slug": "estetica",
@@ -588,7 +926,7 @@
       "slug": "nutricion",
       "name": "Nutrición y obesidad",
       "url": "https://villaquet.com/servicios/nutricion/",
-      "customLanding": false,
+      "customLanding": true,
       "accessMode": "private",
       "accessLabelEs": "Modalidad privada · Primera visita informativa gratuita",
       "description": "Unidad de Nutrición, Obesidad y Composición Corporal con bioimpedancia Tanita: nutrición deportiva y rendimiento, pérdida de peso y recomposición corporal, nutrición clínica, bienestar digestivo y programa médico-nutricional conjunto.",
@@ -613,13 +951,49 @@
       "reelsCount": 1,
       "kbFiles": [
         "03_catalogo_servicios/especialidades/nutricion_y_obesidad.md"
-      ]
+      ],
+      "structuredAreas": [
+        {
+          "id": "perdida-peso-obesidad",
+          "name": "Pérdida de Peso, Obesidad y Bioimpedancia Tanita",
+          "items": [
+            "Primera visita informativa gratuita",
+            "Estudio de composición corporal Tanita",
+            "Seguimiento médico-nutricional mensual"
+          ]
+        },
+        {
+          "id": "nutricion-deportiva",
+          "name": "Nutrición Deportiva y Rendimiento",
+          "items": [
+            "Ganancia muscular y recomposición",
+            "Deportes de resistencia y raqueta",
+            "Suplementación con evidencia"
+          ]
+        },
+        {
+          "id": "nutricion-clinica",
+          "name": "Nutrición Clínica, Metabólica y Digestiva",
+          "items": [
+            "Salud cardiovascular y metabólica",
+            "Bienestar digestivo e intolerancias",
+            "Etapas vitales y educación nutricional"
+          ]
+        }
+      ],
+      "specialtyInsurers": {
+        "mode": "private_only",
+        "insurers": [],
+        "exclusions": [
+          "Modalidad exclusivamente privada (no cubierta por mutuas)"
+        ]
+      }
     },
     {
       "slug": "diagnostico-por-imagen",
       "name": "Diagnóstico por imagen",
       "url": "https://villaquet.com/servicios/diagnostico-por-imagen/",
-      "customLanding": false,
+      "customLanding": true,
       "accessMode": "mixed",
       "accessLabelEs": "Mutuas según póliza (sin ISFAS) y privado con cita ágil",
       "description": "Ecografía Doppler color (abdominal, mamaria, tiroidea, urológica, musculoesquelética, vascular y ginecológica) y radiología digital en clínica, además de analíticas Cerba y derivación a RMN/TAC.",
@@ -638,7 +1012,51 @@
       "reelsCount": 0,
       "kbFiles": [
         "03_catalogo_servicios/especialidades/diagnostico_por_imagen_y_laboratorio.md"
-      ]
+      ],
+      "structuredAreas": [
+        {
+          "id": "ecografia-doppler",
+          "name": "Ecografía Doppler Color (CHISON QBit 7)",
+          "items": [
+            "Ecografía abdominal, renal y urológica",
+            "Ecografía tiroidea, mamaria y pulmonar",
+            "Partes blandas, muscular y Doppler vascular"
+          ]
+        },
+        {
+          "id": "radiologia-digital",
+          "name": "Radiología Digital (Universal Vertix)",
+          "items": [
+            "Radiografía de tórax (2 proyecciones)",
+            "Ósea simple de extremidades y articulaciones",
+            "Columna completa (escoliograma) y cráneo"
+          ]
+        },
+        {
+          "id": "laboratorio-derivaciones",
+          "name": "Laboratorio Cerba, Pruebas Funcionales y Derivación RMN / TAC",
+          "items": [
+            "Análisis clínicos Cerba Internacional",
+            "ECG y espirometría",
+            "Derivación externa a RMN y TAC"
+          ]
+        }
+      ],
+      "specialtyInsurers": {
+        "mode": "mixed",
+        "insurers": [
+          "Adeslas",
+          "DKV",
+          "FIATC",
+          "Mutua de Granollers",
+          "Mutuacat",
+          "Occident"
+        ],
+        "exclusions": [
+          "ISFAS",
+          "ASISA"
+        ]
+      }
     }
   ],
   "professionals": [

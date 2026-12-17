@@ -1,0 +1,543 @@
+import { base, pickInsurers } from './shared.js';
+
+export const insurers = pickInsurers('adeslas', 'dkv', 'fiatc', 'mgc', 'mutuacat', 'occident');
+export const exclusions = ['ISFAS', 'ASISA'];
+
+const heroSpecialistsEs = [
+  {
+    id: 'alvaro-gomez-tomas',
+    name: 'Dr. Álvaro Gómez Tomás',
+    role: 'Dermatología Médico-Quirúrgica · Adultos y Pediátrica',
+    image: `${base}images/servicios/dermatologia/Dr.Alvaro_Gomez_Tomas.png`,
+    width: 226,
+    height: 360,
+  },
+];
+
+const heroSpecialistsCa = [
+  { ...heroSpecialistsEs[0], role: 'Dermatologia Mèdico-Quirúrgica · Adults i Pediàtrica' },
+];
+
+const heroSpecialistsEn = [
+  { ...heroSpecialistsEs[0], role: 'Medical & Surgical Dermatology · Adults & Children' },
+];
+
+export const catalog = {
+  accessType: 'mixed',
+  insurers,
+  exclusions,
+  showClubCta: false,
+  es: {
+    heroAccessLabel: '6 Mutuas (sin ASISA ni ISFAS) y privado · Circuito de Teledermatología',
+    heroTitle: 'Dermatología y Teledermatología en Calafell',
+    heroSubtitle:
+      'Diagnóstico ágil y riguroso de la piel, cabello y uñas para adultos, adolescentes y niños. Trabajamos con un circuito combinado de dermatoscopia digital inicial (Dr. Jaime Paredes) e informe / seguimiento por el dermatólogo Dr. Álvaro Gómez Tomás.',
+    heroCtaPrimary: 'Reservar dermatología',
+    heroCtaWhatsapp: 'Consultar por WhatsApp',
+    heroAnchorLabel: 'Cómo funciona el circuito',
+    heroAnchorHref: '#circuito-teledermatologia',
+    heroWhatsappText:
+      'Hola, quiero información o pedir cita de valoración dermatológica / Dermatología en Centre Sanitari Villaquet',
+    heroTrust: [
+      'Dermatoscopia digital inicial + informe especializado del dermatólogo',
+      'Crioterapia, biopsia cutánea sencilla y cirugía menor',
+      'Atención dermatológica integral para adultos y niños',
+    ],
+    heroSpecialists: heroSpecialistsEs,
+    navLabel: 'Áreas de dermatología',
+    pillarsTag: 'Cuidado médico de la piel',
+    pillarsTitle: 'Detección rápida, criterio dermatológico y tratamiento eficaz',
+    pillarsIntro:
+      'Nuestro circuito de valoración previa con dermatoscopia digital reduce esperas, prioriza lesiones que requieren atención preferente y garantiza el criterio directo del dermatólogo.',
+    pillars: [
+      {
+        icon: '🔎',
+        badge: 'Paso 1 · Ágil',
+        badgeVariant: 'soft',
+        featured: true,
+        title: 'Valoración Inicial y Teledermatología',
+        subLabel: 'Dermatoscopia digital + Informe del Dr. Álvaro Gómez Tomás',
+        subNote: '6 mutuas colaboradoras (sin ASISA ni ISFAS) y privado',
+        audience:
+          'Todas las primeras visitas comienzan con una valoración y captación dermatoscópica en consulta con el Dr. Jaime Paredes, evaluada por nuestro dermatólogo.',
+        highlights: [
+          'Historia clínica y fotografías de alta definición con dermatoscopio',
+          'Informe dermatológico especializado y pauta terapéutica del Dr. Gómez Tomás',
+          'Citamos visita presencial con el dermatólogo siempre que el caso lo requiere',
+          'Evita meses de espera ante lesiones sospechosas o brotes agudos',
+        ],
+        cta: 'Pedir primera valoración',
+        waText: 'Hola, quiero pedir primera cita de valoración dermatológica / teledermatología',
+        anchor: '#dermatologia-clinica',
+      },
+      {
+        icon: '🛡️',
+        badge: 'Prevención cutánea',
+        badgeVariant: '',
+        featured: false,
+        title: 'Lunares y Detección Precoz',
+        subLabel: 'Dermatoscopia digital y seguimiento de lesiones pigmentadas',
+        subNote: 'Prevención del cáncer de piel y queratosis solares',
+        audience:
+          'Control riguroso de nevus, manchas nuevas o cambiantes y daño solar acumulado en la costa.',
+        highlights: [
+          'Evaluación dermatoscópica de lunares y lesiones sospechosas',
+          'Detección temprana de carcinomas cutáneos y lesiones precancerosas',
+          'Seguimiento fotográfico evolutivo de lesiones vigiladas',
+          'Asesoramiento médico de fotoprotección personalizada',
+        ],
+        cta: 'Consultar revisión de lunares',
+        waText: 'Hola, quiero revisar unos lunares o manchas en Dermatología',
+        anchor: '#prevencion-lunares',
+      },
+      {
+        icon: '🩹',
+        badge: 'Procedimientos',
+        badgeVariant: 'warm',
+        featured: false,
+        title: 'Crioterapia, Biopsia y Cirugía Menor',
+        subLabel: 'Tratamientos ambulatorios precisos en consulta',
+        subNote: 'Verrugas, queratosis, fibromas y estudio anatomopatológico',
+        audience:
+          'Soluciones eficaces y seguras para eliminar lesiones benignas o analizar cualquier lesión dudosa con biopsia.',
+        highlights: [
+          'Crioterapia de verrugas, queratosis actínicas y seborreicas',
+          'Biopsia cutánea sencilla con envío a anatomía patológica',
+          'Exéresis quirúrgica menor de lesiones cutáneas seleccionadas',
+          'Control post-procedimiento y lectura de resultados en clínica',
+        ],
+        cta: 'Consultar crioterapia o cirugía',
+        waText: 'Hola, quiero información sobre crioterapia, biopsia o exéresis en Dermatología',
+        anchor: '#procedimientos-derma',
+      },
+    ],
+    spotlight: {
+      id: 'circuito-teledermatologia',
+      navLabel: 'Circuito Teledermatología',
+      tag: 'Así funciona nuestra primera visita',
+      title: '¿Por qué empezamos con valoración dermatoscópica y teledermatología?',
+      intro:
+        'Este circuito médico protocolizado garantiza que ningún paciente espere semanas sin respuesta y que las lesiones prioritarias o quirúrgicas accedan rápidamente al dermatólogo presencial.',
+      cards: [
+        { title: '1. Valoración presencial con dermatoscopio', text: 'El Dr. Jaime Paredes recoge tu historial y captura imágenes clínicas y dermatoscópicas de alta precisión en consulta.' },
+        { title: '2. Informe del dermatólogo Dr. Álvaro Gómez Tomás', text: 'El dermatólogo analiza las imágenes, emite su diagnóstico y prescribe el tratamiento o indica procedimiento.' },
+        { title: '3. Visita presencial con el dermatólogo si aplica', text: 'Cuando el especialista considera necesaria exploración presencial, crioterapia, biopsia o cirugía menor, te citamos con él.' },
+        { title: '4. Adultos, adolescentes y pediatría', text: 'Atendemos acné, dermatitis atópica, psoriasis, caída capilar, hongos, urticarias y lesiones infantiles.' },
+      ],
+      chipsTitle: 'Patologías que tratamos',
+      chips: ['Lunares y manchas', 'Acné y rosácea', 'Dermatitis y eccemas', 'Psoriasis', 'Verrugas y moluscos', 'Alopecia y cuero cabelludo', 'Hongos en piel y uñas', 'Queratosis solares'],
+      ctaPrimary: 'Pedir valoración dermatológica',
+      ctaSecondary: 'Resolver dudas por WhatsApp',
+      ctaSecondaryType: 'whatsapp',
+    },
+    categories: [
+      {
+        id: 'dermatologia-clinica',
+        index: '01',
+        shortLabel: 'Dermatología Clínica',
+        image: `${base}images/servicios/dermatologia/dermatologia.jpg`,
+        imageAlt: 'Consulta y diagnóstico dermatológico en Centre Sanitari Villaquet',
+        name: 'Dermatología Clínica para Adultos y Pediatría',
+        lead: 'Diagnóstico preciso y tratamientos médicos actualizados para afecciones inflamatorias, infecciosas y capilares.',
+        items: [
+          { name: 'Dermatitis atópica, eccemas y psoriasis', details: 'Control de brotes, cuidado de barrera cutánea y seguimiento médico continuado.' },
+          { name: 'Acné juvenil, acné adulto y rosácea', details: 'Protocolos médicos individualizados para controlar inflamación y evitar marcas.' },
+          { name: 'Cabello, uñas e infecciones cutáneas', details: 'Estudio de alopecias, micosis ungueales, infecciones bacterianas y patología infantil.' },
+        ],
+      },
+      {
+        id: 'prevencion-lunares',
+        index: '02',
+        shortLabel: 'Lunares y Cáncer Piel',
+        image: `${base}images/clinica/consulta-medica.webp`,
+        imageAlt: 'Valoración dermatoscópica y control de lunares en Calafell',
+        name: 'Dermatoscopia Digital y Prevención del Cáncer de Piel',
+        lead: 'Control preventivo de lunares y daño solar mediante fotografía dermatoscópica de alta definición.',
+        items: [
+          { name: 'Revisión de lunares (nevus)', details: 'Valoración dermatoscópica de lesiones pigmentadas nuevas, asimétricas o cambiantes.' },
+          { name: 'Daño solar y queratosis actínicas', details: 'Detección temprana y tratamiento de lesiones precancerosas en zonas fotoexpuestas.' },
+          { name: 'Seguimiento de pacientes de riesgo', details: 'Controles periódicos en personas con piel clara, antecedentes familiares o muchos lunares.' },
+        ],
+      },
+      {
+        id: 'procedimientos-derma',
+        index: '03',
+        shortLabel: 'Crioterapia y Cirugía',
+        image: `${base}images/clinica/sala-espera-csv.webp`,
+        imageAlt: 'Centre Sanitari Villaquet para procedimientos dermatológicos ambulatorios',
+        name: 'Crioterapia, Biopsia Cutánea y Cirugía Menor',
+        lead: 'Intervenciones ambulatorias seguras bajo criterio del dermatólogo y con estudio anatomopatológico cuando corresponde.',
+        items: [
+          { name: 'Crioterapia con nitrógeno líquido', details: 'Tratamiento rápido y localizado para verrugas virales, queratosis y lesiones benignas.' },
+          { name: 'Biopsia cutánea sencilla', details: 'Toma precisa de muestra para confirmar el diagnóstico en laboratorio de anatomía patológica.' },
+          { name: 'Exéresis y cirugía menor dermatológica', details: 'Extirpación ambulatoria de lesiones cutáneas indicadas por el especialista.' },
+        ],
+      },
+    ],
+    insurersTitle: 'Mutuas colaboradoras en Dermatología',
+    insurersDesc:
+      'Trabajamos con 6 mutuas colaboradoras para Dermatología, además de consulta privada.',
+    insurersNote:
+      'Dermatología está cubierta por SegurCaixa Adeslas, DKV (y sub-mutuas, incl. Famedic Plus), FIATC, MGC Mútua, MutuaCat y Occident. IMPORTANTE: No entra por ASISA ni por ISFAS (disponible en modalidad privada). Todas las primeras visitas siguen el circuito de valoración previa con dermatoscopia digital.',
+    processTitle: 'Tu circuito de Dermatología en 3 pasos',
+    processSteps: [
+      { title: '1. Cita de valoración inicial', text: 'El Dr. Jaime Paredes evalúa tu lesión y toma fotografías dermatoscópicas de alta resolución.' },
+      { title: '2. Informe del dermatólogo', text: 'El Dr. Álvaro Gómez Tomás revisa el caso y emite el informe diagnóstico y plan de tratamiento.' },
+      { title: '3. Visita presencial o procedimiento', text: 'Si tu caso requiere visita presencial, crioterapia, biopsia o exéresis, coordinamos tu cita con el dermatólogo.' },
+    ],
+    faqTitle: 'Preguntas frecuentes sobre Dermatología',
+    faqs: [
+      { q: '¿Por qué la primera visita pasa por valoración dermatoscópica previa?', a: 'Porque permite captar imágenes con dermatoscopio de inmediato y obtener un informe rápido del dermatólogo Dr. Álvaro Gómez Tomás, priorizando cita presencial para los casos que realmente la necesitan.' },
+      { q: '¿Entra Dermatología por ASISA?', a: 'No, Dermatología cubre Adeslas, DKV/sub-mutuas, FIATC, MGC Mútua, MutuaCat y Occident. ASISA e ISFAS se atienden únicamente en modalidad privada.' },
+      { q: '¿Atendéis dermatología infantil / pediátrica?', a: 'Sí, el circuito atiende adultos, adolescentes y niños (dermatitis atópica, moluscos, verrugas, lunares, etc.).' },
+      { q: '¿Realizáis crioterapia de verrugas y biopsias?', a: 'Sí, una vez valorada e indicada la técnica dentro del circuito dermatológico.' },
+    ],
+    closingTag: 'Dermatología en Calafell',
+    closingTitle: 'Cuida y revisa tu piel con criterio dermatológico sin largas esperas',
+    closingText:
+      'Reserva tu valoración dermatológica inicial o consúltanos por WhatsApp sobre el circuito y tu mutua.',
+    closingCtaBook: 'Reservar dermatología',
+  },
+  ca: {
+    heroAccessLabel: '6 Mútues (sense ASISA ni ISFAS) i privat · Circuit de Teledermatologia',
+    heroTitle: 'Dermatologia i Teledermatologia a Calafell',
+    heroSubtitle:
+      'Diagnòstic àgil i rigorós de la pell, cabell i ungles per a adults, adolescents i infants. Treballem amb un circuit combinat de dermatoscòpia digital inicial (Dr. Jaime Paredes) i informe / seguiment pel dermatòleg Dr. Álvaro Gómez Tomás.',
+    heroCtaPrimary: 'Reservar dermatologia',
+    heroCtaWhatsapp: 'Consultar per WhatsApp',
+    heroAnchorLabel: 'Com funciona el circuit',
+    heroAnchorHref: '#circuito-teledermatologia',
+    heroWhatsappText:
+      'Hola, vull informació o demanar cita de valoració dermatològica / Dermatologia a Centre Sanitari Villaquet',
+    heroTrust: [
+      'Dermatoscòpia digital inicial + informe especialitzat del dermatòleg',
+      'Crioteràpia, biòpsia cutània senzilla i cirurgia menor',
+      'Atenció dermatològica integral per a adults i infants',
+    ],
+    heroSpecialists: heroSpecialistsCa,
+    navLabel: 'Àrees de dermatologia',
+    pillarsTag: 'Cura mèdica de la pell',
+    pillarsTitle: 'Detecció ràpida, criteri dermatològic i tractament eficaç',
+    pillarsIntro:
+      'El nostre circuit de valoració prèvia amb dermatoscòpia digital redueix esperes, prioritza lesions preferents i garanteix el criteri directe del dermatòleg.',
+    pillars: [
+      {
+        icon: '🔎',
+        badge: 'Pas 1 · Àgil',
+        badgeVariant: 'soft',
+        featured: true,
+        title: 'Valoració Inicial i Teledermatologia',
+        subLabel: 'Dermatoscòpia digital + Informe del Dr. Álvaro Gómez Tomás',
+        subNote: '6 mútues col·laboradores (sense ASISA ni ISFAS) i privat',
+        audience:
+          'Totes les primeres visites comencen amb una valoració i captació dermatoscòpica a consulta amb el Dr. Jaime Paredes, avaluada pel nostre dermatòleg.',
+        highlights: [
+          'Història clínica i fotografies d’alta definició amb dermatoscopi',
+          'Informe dermatològic especialitzat i pauta del Dr. Gómez Tomás',
+          'Citem visita presencial amb el dermatòleg sempre que el cas ho requereix',
+          'Evita mesos d’espera davant lesions sospitoses o brots aguts',
+        ],
+        cta: 'Demanar primera valoració',
+        waText: 'Hola, vull demanar primera cita de valoració dermatològica / teledermatologia',
+        anchor: '#dermatologia-clinica',
+      },
+      {
+        icon: '🛡️',
+        badge: 'Prevenció cutània',
+        badgeVariant: '',
+        featured: false,
+        title: 'Pigues i Detecció Precoç',
+        subLabel: 'Dermatoscòpia digital i seguiment de lesions pigmentades',
+        subNote: 'Prevenció del càncer de pell i queratosis solars',
+        audience:
+          'Control rigorós de nevus, taques noves o canviants i dany solar acumulat.',
+        highlights: [
+          'Avaluació dermatoscòpica de pigues i lesions sospitoses',
+          'Detecció primerenca de carcinomes cutanis i lesions precanceroses',
+          'Seguiment fotogràfic evolutiu de lesions vigilades',
+          'Assessorament mèdic de fotoprotecció personalitzada',
+        ],
+        cta: 'Consultar revisió de pigues',
+        waText: 'Hola, vull revisar unes pigues o taques en Dermatologia',
+        anchor: '#prevencion-lunares',
+      },
+      {
+        icon: '🩹',
+        badge: 'Procediments',
+        badgeVariant: 'warm',
+        featured: false,
+        title: 'Crioteràpia, Biòpsia i Cirurgia Menor',
+        subLabel: 'Tractaments ambulatoris precisos a consulta',
+        subNote: 'Berrugues, queratosis, fibromes i estudi anatomopatològic',
+        audience:
+          'Solucions eficaces i segures per eliminar lesions benignes o analitzar lesions dubtoses amb biòpsia.',
+        highlights: [
+          'Crioteràpia de berrugues, queratosis actíniques i seborreiques',
+          'Biòpsia cutània senzilla amb enviament a anatomia patològica',
+          'Exèresi quirúrgica menor de lesions cutànies seleccionades',
+          'Control post-procediment i lectura de resultats a clínica',
+        ],
+        cta: 'Consultar crioteràpia o cirurgia',
+        waText: 'Hola, vull informació sobre crioteràpia, biòpsia o exèresi en Dermatologia',
+        anchor: '#procedimientos-derma',
+      },
+    ],
+    spotlight: {
+      id: 'circuito-teledermatologia',
+      navLabel: 'Circuit Teledermatologia',
+      tag: 'Així funciona la nostra primera visita',
+      title: 'Per què comencem amb valoració dermatoscòpica i teledermatologia?',
+      intro:
+        'Aquest circuit mèdic protocol·litzat garanteix una resposta ràpida del dermatòleg i prioritza les visites presencials i procediments.',
+      cards: [
+        { title: '1. Valoració presencial amb dermatoscopi', text: 'El Dr. Jaime Paredes recull el teu historial i captura imatges clíniques i dermatoscòpiques d’alta precisió.' },
+        { title: '2. Informe del dermatòleg Dr. Álvaro Gómez Tomás', text: 'El dermatòleg analitza les imatges, emet el diagnòstic i prescriu el tractament o procediment.' },
+        { title: '3. Visita presencial amb el dermatòleg si escau', text: 'Quan l’especialista considera necessària visita presencial, crioteràpia, biòpsia o cirurgia menor, et citem amb ell.' },
+        { title: '4. Adults, adolescents i pediatria', text: 'Atenem acne, dermatitis atòpica, psoriasi, caiguda capil·lar, fongs, urticàries i lesions infantils.' },
+      ],
+      chipsTitle: 'Patologies que tractem',
+      chips: ['Pigues i taques', 'Acne i rosàcia', 'Dermatitis i èczemes', 'Psoriasi', 'Berrugues i mol·luscs', 'Alopècia i cuir cabellut', 'Fongs a pell i ungles', 'Queratosis solars'],
+      ctaPrimary: 'Demanar valoració dermatològica',
+      ctaSecondary: 'Resoldre dubtes per WhatsApp',
+      ctaSecondaryType: 'whatsapp',
+    },
+    categories: [
+      {
+        id: 'dermatologia-clinica',
+        index: '01',
+        shortLabel: 'Dermatologia Clínica',
+        image: `${base}images/servicios/dermatologia/dermatologia.jpg`,
+        imageAlt: 'Consulta i diagnòstic dermatològic a Centre Sanitari Villaquet',
+        name: 'Dermatologia Clínica per a Adults i Pediatria',
+        lead: 'Diagnòstic precís i tractaments mèdics actualitzats per a afeccions inflamatòries, infeccioses i capil·lars.',
+        items: [
+          { name: 'Dermatitis atòpica, èczemes i psoriasi', details: 'Control de brots, cura de la barrera cutània i seguiment mèdic.' },
+          { name: 'Acne juvenil, acne adult i rosàcia', details: 'Protocols mèdics individualitzats per controlar la inflamació i evitar marques.' },
+          { name: 'Cabell, ungles i infeccions cutànies', details: 'Estudi d’alopècies, micosis unguials, infeccions i patologia infantil.' },
+        ],
+      },
+      {
+        id: 'prevencion-lunares',
+        index: '02',
+        shortLabel: 'Pigues i Càncer Pell',
+        image: `${base}images/clinica/consulta-medica.webp`,
+        imageAlt: 'Valoració dermatoscòpica i control de pigues a Calafell',
+        name: 'Dermatoscòpia Digital i Prevenció del Càncer de Pell',
+        lead: 'Control preventiu de pigues i dany solar mitjançant fotografia dermatoscòpica d’alta definició.',
+        items: [
+          { name: 'Revisió de pigues (nevus)', details: 'Valoració dermatoscòpica de lesions pigmentades noves, asimètriques o canviants.' },
+          { name: 'Dany solar i queratosis actíniques', details: 'Detecció precoç i tractament de lesions precanceroses.' },
+          { name: 'Seguiment de pacients de risc', details: 'Controls periòdics en pell clara, antecedents familiars o múltiples pigues.' },
+        ],
+      },
+      {
+        id: 'procedimientos-derma',
+        index: '03',
+        shortLabel: 'Crioteràpia i Cirurgia',
+        image: `${base}images/clinica/sala-espera-csv.webp`,
+        imageAlt: 'Centre Sanitari Villaquet per a procediments dermatològics ambulatoris',
+        name: 'Crioteràpia, Biòpsia Cutània i Cirurgia Menor',
+        lead: 'Intervencions ambulatòries segures sota criteri del dermatòleg.',
+        items: [
+          { name: 'Crioteràpia amb nitrogen líquid', details: 'Tractament ràpid per a berrugues virals, queratosis i lesions benignes.' },
+          { name: 'Biòpsia cutània senzilla', details: 'Mostra precisa per confirmar el diagnòstic a anatomia patològica.' },
+          { name: 'Exèresi i cirurgia menor dermatològica', details: 'Extirpació ambulatòria de lesions cutànies indicades per l’especialista.' },
+        ],
+      },
+    ],
+    insurersTitle: 'Mútues col·laboradores en Dermatologia',
+    insurersDesc:
+      'Treballem amb 6 mútues col·laboradores per a Dermatologia, a més de consulta privada.',
+    insurersNote:
+      'Dermatologia està coberta per SegurCaixa Adeslas, DKV (i sub-mútues, incl. Famedic Plus), FIATC, MGC Mútua, MutuaCat i Occident. IMPORTANT: No entra per ASISA ni per ISFAS (disponible en modalitat privada). Totes les primeres visites segueixen el circuit de valoració prèvia amb dermatoscòpia digital.',
+    processTitle: 'El teu circuit de Dermatologia en 3 passos',
+    processSteps: [
+      { title: '1. Cita de valoració inicial', text: 'El Dr. Jaime Paredes avalua la lesió i pren fotografies dermatoscòpiques d’alta resolució.' },
+      { title: '2. Informe del dermatòleg', text: 'El Dr. Álvaro Gómez Tomás revisa el cas i emet el diagnòstic i pla de tractament.' },
+      { title: '3. Visita presencial o procediment', text: 'Si cal visita presencial, crioteràpia, biòpsia o exèresi, coordinem la cita amb el dermatòleg.' },
+    ],
+    faqTitle: 'Preguntes freqüents sobre Dermatologia',
+    faqs: [
+      { q: 'Per què la primera visita passa per valoració dermatoscòpica prèvia?', a: 'Per obtenir imatges amb dermatoscopi de seguida i un informe ràpid del Dr. Álvaro Gómez Tomás, prioritzant cita presencial als casos que la requereixen.' },
+      { q: 'Entra Dermatologia per ASISA?', a: 'No, Dermatologia cobreix Adeslas, DKV/sub-mútues, FIATC, MGC Mútua, MutuaCat i Occident. ASISA i ISFAS s’atenen només en modalitat privada.' },
+      { q: 'Ateneu dermatologia infantil / pediàtrica?', a: 'Sí, atenem adults, adolescents i infants (dermatitis atòpica, mol·luscs, berrugues, pigues, etc.).' },
+      { q: 'Feu crioteràpia de berrugues i biòpsies?', a: 'Sí, un cop valorada i indicada la tècnica dins el circuit dermatològic.' },
+    ],
+    closingTag: 'Dermatologia a Calafell',
+    closingTitle: 'Cuida i revisa la teva pell amb criteri dermatològic sense esperes',
+    closingText:
+      'Reserva la valoració dermatològica inicial o consulta’ns per WhatsApp sobre el circuit i la teva mútua.',
+    closingCtaBook: 'Reservar dermatologia',
+  },
+  'en-GB': {
+    heroAccessLabel: '6 Partner insurers (excl. ASISA & ISFAS) & private · Teledermatology pathway',
+    heroTitle: 'Dermatology & Teledermatology in Calafell',
+    heroSubtitle:
+      'Prompt medical assessment of skin, hair and nails for adults, teens and children. First visits start with digital dermoscopy by Dr. Jaime Paredes and specialist reporting / follow-up by dermatologist Dr. Álvaro Gómez Tomás.',
+    heroCtaPrimary: 'Book dermatology',
+    heroCtaWhatsapp: 'Enquire on WhatsApp',
+    heroAnchorLabel: 'How our pathway works',
+    heroAnchorHref: '#circuito-teledermatologia',
+    heroWhatsappText:
+      'Hello, I would like information or an appointment for Dermatology / initial skin assessment at Centre Sanitari Villaquet',
+    heroTrust: [
+      'Digital dermoscopy intake + specialist dermatologist report',
+      'Cryotherapy, skin biopsy & minor dermatological surgery',
+      'Adult, adolescent and paediatric dermatology care',
+    ],
+    heroSpecialists: heroSpecialistsEn,
+    navLabel: 'Dermatology areas',
+    pillarsTag: 'Medical skin care',
+    pillarsTitle: 'Rapid detection, specialist oversight and targeted treatment',
+    pillarsIntro:
+      'Our digital dermoscopy intake pathway shortens waiting times, prioritises urgent lesions and ensures direct oversight by our dermatologist.',
+    pillars: [
+      {
+        icon: '🔎',
+        badge: 'Step 1 · Fast-track',
+        badgeVariant: 'soft',
+        featured: true,
+        title: 'Initial Dermoscopy & Teledermatology',
+        subLabel: 'Digital dermoscopy + Dr. Álvaro Gómez Tomás report',
+        subNote: '6 partner insurers (excl. ASISA & ISFAS) & private',
+        audience:
+          'Every new Dermatology case starts with an in-clinic dermoscopy assessment with Dr. Jaime Paredes reviewed by our dermatologist.',
+        highlights: [
+          'Clinical history and high-definition dermoscopic imaging',
+          'Specialist diagnosis and treatment plan from Dr. Gómez Tomás',
+          'In-person dermatologist appointment scheduled whenever indicated',
+          'Avoids long waits for changing moles or acute flares',
+        ],
+        cta: 'Book initial skin assessment',
+        waText: 'Hello, I would like to book an initial Dermatology / teledermatology assessment',
+        anchor: '#dermatologia-clinica',
+      },
+      {
+        icon: '🛡️',
+        badge: 'Skin prevention',
+        badgeVariant: '',
+        featured: false,
+        title: 'Mole Checks & Early Detection',
+        subLabel: 'Digital dermoscopy & pigmented lesion monitoring',
+        subNote: 'Skin cancer prevention & sun damage care',
+        audience:
+          'Thorough checking of moles, new or changing spots and sun-exposed skin.',
+        highlights: [
+          'Dermoscopic evaluation of moles and atypical lesions',
+          'Early detection of skin cancers and precancerous actinic keratoses',
+          'Photographic tracking of monitored spots',
+          'Medical sun-protection guidance',
+        ],
+        cta: 'Book a mole check',
+        waText: 'Hello, I would like a mole or skin spot check in Dermatology',
+        anchor: '#prevencion-lunares',
+      },
+      {
+        icon: '🩹',
+        badge: 'Procedures',
+        badgeVariant: 'warm',
+        featured: false,
+        title: 'Cryotherapy, Biopsy & Minor Surgery',
+        subLabel: 'Safe outpatient procedures in clinic',
+        subNote: 'Warts, keratoses, benign growths & histology',
+        audience:
+          'Effective outpatient removal of benign lesions or diagnostic biopsy whenever required.',
+        highlights: [
+          'Liquid-nitrogen cryotherapy for warts and keratoses',
+          'Simple skin biopsy with histopathology lab analysis',
+          'Minor surgical excision of selected skin lesions',
+          'Post-procedure review and clear pathology results',
+        ],
+        cta: 'Enquire about procedures',
+        waText: 'Hello, I would like information about cryotherapy, biopsy or minor surgery in Dermatology',
+        anchor: '#procedimientos-derma',
+      },
+    ],
+    spotlight: {
+      id: 'circuito-teledermatologia',
+      navLabel: 'Teledermatology Pathway',
+      tag: 'How your first visit works',
+      title: 'Why we start with digital dermoscopy and teledermatology',
+      intro:
+        'Our structured clinical pathway ensures fast specialist feedback and prioritises face-to-face dermatology slots for cases that require in-person procedures or follow-up.',
+      cards: [
+        { title: '1. In-clinic dermoscopy capture', text: 'Dr. Jaime Paredes takes your clinical history and high-resolution dermoscopic images.' },
+        { title: '2. Specialist report by Dr. Álvaro Gómez Tomás', text: 'Our dermatologist reviews the images, confirms diagnosis and issues a treatment plan.' },
+        { title: '3. In-person dermatologist follow-up if needed', text: 'If face-to-face review, cryotherapy, biopsy or excision is indicated, we schedule you directly.' },
+        { title: '4. Adults, teens & children', text: 'Care for acne, eczema, psoriasis, hair loss, fungal infections, hives and paediatric skin issues.' },
+      ],
+      chipsTitle: 'Conditions we treat',
+      chips: ['Moles & spots', 'Acne & rosacea', 'Eczema & dermatitis', 'Psoriasis', 'Warts & molluscum', 'Hair loss', 'Skin & nail fungi', 'Sun keratoses'],
+      ctaPrimary: 'Book dermatology assessment',
+      ctaSecondary: 'Ask on WhatsApp',
+      ctaSecondaryType: 'whatsapp',
+    },
+    categories: [
+      {
+        id: 'dermatologia-clinica',
+        index: '01',
+        shortLabel: 'Clinical Dermatology',
+        image: `${base}images/servicios/dermatologia/dermatologia.jpg`,
+        imageAlt: 'Dermatology consultation and skin diagnosis at Centre Sanitari Villaquet',
+        name: 'Clinical Dermatology for Adults & Children',
+        lead: 'Accurate medical diagnosis and modern treatment for inflammatory, infectious and scalp conditions.',
+        items: [
+          { name: 'Eczema, atopic dermatitis & psoriasis', details: 'Flare control, skin-barrier therapy and long-term management.' },
+          { name: 'Teen & adult acne and rosacea', details: 'Tailored medical regimens to clear breakouts and prevent scarring.' },
+          { name: 'Hair, nails & skin infections', details: 'Evaluation of alopecia, nail fungus, bacterial infections and childhood rashes.' },
+        ],
+      },
+      {
+        id: 'prevencion-lunares',
+        index: '02',
+        shortLabel: 'Mole Checks',
+        image: `${base}images/clinica/consulta-medica.webp`,
+        imageAlt: 'Digital dermoscopy and mole check in Calafell',
+        name: 'Digital Dermoscopy & Skin Cancer Prevention',
+        lead: 'Preventive monitoring of moles and sun-damaged skin with high-definition dermoscopy.',
+        items: [
+          { name: 'Mole (naevus) screening', details: 'Detailed assessment of new, asymmetric or changing pigmented lesions.' },
+          { name: 'Sun damage & actinic keratoses', details: 'Early detection and treatment of precancerous sun spots.' },
+          { name: 'High-risk skin surveillance', details: 'Regular checks for fair skin, family history or numerous moles.' },
+        ],
+      },
+      {
+        id: 'procedimientos-derma',
+        index: '03',
+        shortLabel: 'Cryotherapy & Surgery',
+        image: `${base}images/clinica/sala-espera-csv.webp`,
+        imageAlt: 'Centre Sanitari Villaquet outpatient dermatology procedures',
+        name: 'Cryotherapy, Biopsy & Minor Skin Surgery',
+        lead: 'Outpatient procedures guided by specialist criteria with pathology confirmation when required.',
+        items: [
+          { name: 'Liquid-nitrogen cryotherapy', details: 'Targeted freezing of viral warts, keratoses and benign lesions.' },
+          { name: 'Simple skin biopsy', details: 'Precise tissue sampling for definitive laboratory histology.' },
+          { name: 'Minor dermatological excision', details: 'Outpatient removal of selected lesions recommended by the dermatologist.' },
+        ],
+      },
+    ],
+    insurersTitle: 'Partner insurers for Dermatology',
+    insurersDesc:
+      'We partner with 6 health insurers for Dermatology alongside private consultations.',
+    insurersNote:
+      'Dermatology is covered by SegurCaixa Adeslas, DKV (and sub-insurers incl. Famedic Plus), FIATC, MGC Mútua, MutuaCat and Occident. IMPORTANT: ASISA and ISFAS are not covered (private care available). All first visits follow our initial digital dermoscopy intake pathway.',
+    processTitle: 'Your Dermatology pathway in 3 steps',
+    processSteps: [
+      { title: '1. Initial dermoscopy visit', text: 'Dr. Jaime Paredes assesses your skin and captures high-resolution dermoscopic photos.' },
+      { title: '2. Dermatologist report', text: 'Dr. Álvaro Gómez Tomás reviews the images and provides diagnosis and treatment.' },
+      { title: '3. In-person visit or procedure', text: 'If face-to-face review, cryotherapy, biopsy or excision is needed, we book you in.' },
+    ],
+    faqTitle: 'Dermatology FAQ',
+    faqs: [
+      { q: 'Why does the first visit start with digital dermoscopy?', a: 'It captures dermoscopic images right away so Dr. Álvaro Gómez Tomás can deliver a fast specialist report and prioritise in-person slots where needed.' },
+      { q: 'Does ASISA cover Dermatology?', a: 'No — Dermatology accepts Adeslas, DKV/sub-insurers, FIATC, MGC, MutuaCat and Occident. ASISA and ISFAS are private-only.' },
+      { q: 'Do you treat children’s skin conditions?', a: 'Yes, we treat adults, teenagers and children.' },
+      { q: 'Do you perform wart cryotherapy and skin biopsies?', a: 'Yes, once assessed and recommended through our dermatology pathway.' },
+    ],
+    closingTag: 'Dermatology in Calafell',
+    closingTitle: 'Protect and care for your skin without long waits',
+    closingText:
+      'Book your initial dermatology assessment or message us on WhatsApp to confirm coverage.',
+    closingCtaBook: 'Book dermatology',
+  },
+};

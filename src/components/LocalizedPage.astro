@@ -3,10 +3,12 @@ import Layout from '../layouts/Layout.astro';
 import AestheticCatalog from './AestheticCatalog.astro';
 import GynecologyCatalog from './GynecologyCatalog.astro';
 import PodologyCatalog from './PodologyCatalog.astro';
+import SpecialtyCatalog from './SpecialtyCatalog.astro';
 import RealReelsSection from './RealReelsSection.astro';
 import CoverageContact from './CoverageContact.astro';
 import { coverageContactUrl, getCoverageText } from '../i18n/coverage';
 import { contenidoEspecialidades } from '../data/especialidades';
+import { hasSpecialtyCatalog } from '../data/specialties';
 import { getLocaleContent, getLocaleSeo, getServiceContent } from '../i18n/localized';
 import { mutuas } from '../data/mutuas';
 
@@ -368,6 +370,17 @@ const isUniqueValueInRow = (row: ClubDifferenceRow, value: string) => {
         <PodologyCatalog
           locale={locale}
           reservationLink={`${localeBase}reservar-cita?esp_id=${serviceReservationIds['podologia']}`}
+          servicesLink={`${localeBase}servicios`}
+          coverageUrl={coverageContactUrl(localeBase)}
+          professionals={serviceProfessionals}
+          professionalsTag={content.team}
+          professionalsTitle={`${content.professionalsOf} ${service.title}`}
+        />
+      ) : hasSpecialtyCatalog(slug) ? (
+        <SpecialtyCatalog
+          slug={slug || ''}
+          locale={locale}
+          reservationLink={service && serviceReservationIds[slug || ''] ? `${localeBase}reservar-cita?esp_id=${serviceReservationIds[slug || '']}` : `${localeBase}reservar-cita`}
           servicesLink={`${localeBase}servicios`}
           coverageUrl={coverageContactUrl(localeBase)}
           professionals={serviceProfessionals}
