@@ -36,6 +36,12 @@ jobs:
       - name: Validate generated AI prompt
         run: npm run ai:prompt:check
 
+      - name: Generate web↔KB sync manifest
+        run: npm run web:manifest
+
+      - name: Validate web↔KB sync manifest
+        run: npm run web:manifest:check
+
       - name: Build Astro site
         env:
           PUBLIC_PATIENT_API: ${{ vars.PUBLIC_PATIENT_API }}
@@ -58,7 +64,7 @@ jobs:
         uses: actions/deploy-pages@v4
 
   sync-ai-prompt:
-    name: Sync AI prompt to external server
+    name: Sync AI prompt and web↔KB manifest to external server
     needs: build
     runs-on: ubuntu-latest
     steps:
@@ -74,10 +80,12 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Generate AI prompt
-        run: npm run ai:prompt
+      - name: Generate AI prompt and web↔KB sync manifest
+        run: |
+          npm run ai:prompt
+          npm run web:manifest
 
-      - name: Upload AI prompt over SSH
+      - name: Upload AI prompt and sync manifest over SSH
         env:
           SERVER_HOST: ${{ secrets.AI_SERVER_HOST }}
           SERVER_USER: ${{ secrets.AI_SERVER_USER }}
@@ -96,4 +104,6 @@ jobs:
           ssh-keyscan -p "${SERVER_PORT:-22}" -H "$SERVER_HOST" >> "$HOME/.ssh/known_hosts"
           scp -P "${SERVER_PORT:-22}" -i "$RUNNER_TEMP/ai-server-key" \
             docs/instrucciones_ia.txt \
-            "$SERVER_USER@$SERVER_HOST:$SERVER_PATH/instrucciones_ia.txt"
+            docs/web-sync-manifest.json \
+            docs/web-sync-summary.md \
+            "$SERVER_USER@$SERVER_HOST:$SERVER_PATH/"

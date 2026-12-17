@@ -1,0 +1,941 @@
+{
+  "schemaVersion": "1.0.0",
+  "purpose": "Manifiesto determinista del contenido publicado en villaquet.com para auditoría automática frente a villaquet-kb (fuente única de verdad). Compara horarios, mutuas, profesionales, especialidades, servicios y reglas de cumplimiento. NO contiene importes en euros (las tarifas se protegen tras /acceso/) ni baremos internos Nivel 2.",
+  "auditRulesForAI": [
+    "Compara cada sección contra los archivos listados en kbSourceOfTruth y specialties[].kbFiles dentro de villaquet-kb.",
+    "Reporta como desfase: profesionales añadidos/dados de baja en la KB que difieran de professionals[], cambios en horarios/teléfono/dirección, cambios en mutuas colaboradoras o exclusiones (como ISFAS), o servicios nuevos/retirados.",
+    "NO reportes como error la ausencia de importes en euros en este manifiesto: los precios privados están protegidos intencionadamente detrás del acceso de pacientes (/acceso/) mediante marcadores [[VQpXXXX]].",
+    "NO publiques ni sugieras publicar baremos internos de mutuas (04_mutuas_y_tarifas/baremos_staff/, Nivel 2 confidencial) ni datos personales de contacto de profesionales.",
+    "Vigila cumplimiento terminológico: nunca usar el término prohibido de estética médica (forbiddenTermsHits debe ser 0)."
+  ],
+  "kbSourceOfTruth": {
+    "clinicIdentity": [
+      "01_identidad_y_legal/datos_centro_y_contacto.md",
+      "01_identidad_y_legal/horarios_centro.md"
+    ],
+    "insurersIndex": [
+      "04_mutuas_y_tarifas/mutuas/00_indice_mutuas.md",
+      "04_mutuas_y_tarifas/mutuas/adeslas.md",
+      "04_mutuas_y_tarifas/mutuas/asisa.md",
+      "04_mutuas_y_tarifas/mutuas/dkv.md",
+      "04_mutuas_y_tarifas/mutuas/fiatc.md",
+      "04_mutuas_y_tarifas/mutuas/mgc.md",
+      "04_mutuas_y_tarifas/mutuas/mutuacat.md",
+      "04_mutuas_y_tarifas/mutuas/occident.md"
+    ],
+    "clubCsv": [
+      "04_mutuas_y_tarifas/club_csv.md"
+    ],
+    "specialtiesIndex": [
+      "03_catalogo_servicios/especialidades/00_indice_especialidades.md"
+    ],
+    "specialties": {
+      "medicina-general": [
+        "03_catalogo_servicios/especialidades/medicina_general_y_enfermeria.md"
+      ],
+      "ginecologia-obstetricia": [
+        "03_catalogo_servicios/especialidades/ginecologia_y_obstetricia.md",
+        "03_catalogo_servicios/especialidades/fertilidad_natuvitro.md"
+      ],
+      "dermatologia": [
+        "03_catalogo_servicios/especialidades/dermatologia.md"
+      ],
+      "traumatologia": [
+        "03_catalogo_servicios/especialidades/traumatologia.md"
+      ],
+      "aparato-digestivo": [
+        "03_catalogo_servicios/especialidades/aparato_digestivo.md"
+      ],
+      "psicologia": [
+        "03_catalogo_servicios/especialidades/psicologia.md"
+      ],
+      "fisioterapia": [
+        "03_catalogo_servicios/especialidades/fisioterapia_y_rehabilitacion.md"
+      ],
+      "podologia": [
+        "03_catalogo_servicios/especialidades/podologia.md"
+      ],
+      "enfermeria": [
+        "03_catalogo_servicios/especialidades/medicina_general_y_enfermeria.md",
+        "03_catalogo_servicios/especialidades/diagnostico_por_imagen_y_laboratorio.md"
+      ],
+      "estetica": [
+        "03_catalogo_servicios/especialidades/estetica_y_dermoestetica.md"
+      ],
+      "nutricion": [
+        "03_catalogo_servicios/especialidades/nutricion_y_obesidad.md"
+      ],
+      "diagnostico-por-imagen": [
+        "03_catalogo_servicios/especialidades/diagnostico_por_imagen_y_laboratorio.md"
+      ]
+    }
+  },
+  "clinic": {
+    "name": "Centre Sanitari Villaquet",
+    "website": "https://villaquet.com",
+    "bookingUrl": "https://villaquet.com/reservar-cita",
+    "patientAccessUrl": "https://villaquet.com/acceso/",
+    "address": "Carrer Molí del Blanquet, 24, baixos, El Vilarenc, 43820 Calafell, Tarragona",
+    "phone": "877 643 360",
+    "email": "info@villaquet.com",
+    "hours": "Lunes a viernes, de 8:00 a 13:00 y de 15:00 a 20:00.",
+    "instagram": "https://www.instagram.com/csv_calafell/",
+    "reviewUrl": "https://g.page/r/Ce8ilW0XWDw9EAE/review",
+    "locales": [
+      "es",
+      "ca",
+      "en-GB",
+      "de-DE",
+      "fr-FR",
+      "zh-CN",
+      "ar"
+    ]
+  },
+  "insurers": {
+    "globalCount": 13,
+    "globalList": [
+      "Adeslas",
+      "DKV",
+      "ASISA",
+      "FIATC",
+      "Occident",
+      "IMQ",
+      "Mutua de Granollers",
+      "Mutuacat",
+      "Vivaz",
+      "Línea Directa",
+      "Alan",
+      "Globality",
+      "Afemefa"
+    ],
+    "universalExclusions": [
+      "ISFAS"
+    ],
+    "privateOnlySpecialties": [
+      "estetica",
+      "nutricion",
+      "fertilidad-natuvitro"
+    ]
+  },
+  "specialties": [
+    {
+      "slug": "medicina-general",
+      "name": "Medicina general",
+      "url": "https://villaquet.com/servicios/medicina-general/",
+      "customLanding": false,
+      "accessMode": "mixed",
+      "accessLabelEs": "Mutuas colaboradoras (sin ISFAS) y privado",
+      "description": "Atención primaria, urgencias diurnas, revisiones, certificados médicos, chequeo salud básico, espirometría, test rápidos, electrocardiograma y seguimiento.",
+      "bullets": [
+        "Consulta de medicina general, seguimiento y lectura de analíticas",
+        "Pack Chequeo Salud Básico (visita + analítica + ECG), espirometría y test rápidos (gripe, COVID, estreptococo, orina)",
+        "Urgencias diurnas, infiltraciones articulares, drenaje de abscesos, suturas, férulas y certificados médicos",
+        "Terapia neural, chequeo deportivo (ECG + espirometría) y derivación coordinada a especialistas"
+      ],
+      "professionals": [
+        {
+          "id": "jaime-paredes",
+          "name": "Dr. Jaime Paredes"
+        },
+        {
+          "id": "meritxell-paredes",
+          "name": "Dra. Meritxell Paredes"
+        },
+        {
+          "id": "carolina-labrador",
+          "name": "Dra. Carolina Labrador Dominguez"
+        }
+      ],
+      "reelsCount": 0,
+      "kbFiles": [
+        "03_catalogo_servicios/especialidades/medicina_general_y_enfermeria.md"
+      ]
+    },
+    {
+      "slug": "ginecologia-obstetricia",
+      "name": "Ginecología y obstetricia",
+      "url": "https://villaquet.com/servicios/ginecologia-obstetricia/",
+      "customLanding": true,
+      "accessMode": "mixed",
+      "accessLabelEs": "Ginecología: mutuas y privado · Fertilidad NatuVitro: privado",
+      "description": "Revisiones ginecológicas anuales, ecografías ginecológicas y obstétricas, control de embarazo, DIU, implante subdérmico, menopausia y consulta de fertilidad (colaboración con NatuVitro).",
+      "bullets": [
+        "Pack Revisión Anual (visita + ecografía transvaginal + citología) y prevención ginecológica",
+        "Control y seguimiento de embarazo, ecografías obstétricas (1r, 2º y 3r trimestre con Doppler)",
+        "Colocación y retirada de DIU (cobre u hormonal) e implante subdérmico",
+        "Atención en menopausia y consulta de fertilidad y reproducción asistida en colaboración con NatuVitro"
+      ],
+      "professionals": [
+        {
+          "id": "esteban-pedro-mussin",
+          "name": "Dr. Esteban Pedro Mussin"
+        },
+        {
+          "id": "cristina-perez",
+          "name": "Dra. Cristina Pérez"
+        }
+      ],
+      "reelsCount": 1,
+      "kbFiles": [
+        "03_catalogo_servicios/especialidades/ginecologia_y_obstetricia.md",
+        "03_catalogo_servicios/especialidades/fertilidad_natuvitro.md"
+      ],
+      "structuredAreas": [
+        {
+          "id": "revision-ginecologica",
+          "name": "Revisión Anual, Prevención y Ginecología General",
+          "items": [
+            "Pack Revisión Ginecológica Anual",
+            "Prevención VPH y Citología",
+            "Ecografía Ginecológica Doppler",
+            "Patología Ginecológica y Cirugía",
+            "Salud Sexual, ETS y Perfiles Hormonales",
+            "Valoración Mamaria y Preventiva"
+          ]
+        },
+        {
+          "id": "embarazo-obstetricia",
+          "name": "Embarazo y Ecografía Obstétrica",
+          "items": [
+            "Confirmación y Control de Embarazo",
+            "Ecografía 1.º Trimestre",
+            "Ecografía Morfológica (2.º Trimestre)",
+            "Ecografía 3.º Trimestre con Doppler y 4D",
+            "Analíticas de Embarazo en Clínica"
+          ]
+        },
+        {
+          "id": "anticoncepcion-menopausia",
+          "name": "Anticoncepción, DIU y Menopausia",
+          "items": [
+            "Colocación y Retirada de DIU",
+            "Implante Subdérmico Anticonceptivo",
+            "Unidad de Menopausia y Climaterio",
+            "Consejo Anticonceptivo Personalizado"
+          ]
+        },
+        {
+          "id": "fertilidad-natuvitro-area",
+          "name": "Fertilidad y Reproducción Asistida (NatuVitro)",
+          "items": [
+            "Estudio de Fertilidad y Reserva Ovárica",
+            "Fecundación In Vitro (FIV / ICSI)",
+            "FIV + Test Genético (PGT / PGT-A)",
+            "Ovodonación y Donación de Gametos",
+            "Método ROPA e Inseminación Artificial",
+            "Preservación FertiFreeze y PRP Ovárico"
+          ]
+        }
+      ],
+      "specialtyInsurers": {
+        "mode": "mixed",
+        "insurers": [
+          "Adeslas",
+          "DKV",
+          "ASISA",
+          "FIATC",
+          "Mutua de Granollers",
+          "Mutuacat",
+          "Occident"
+        ],
+        "exclusions": [
+          "ISFAS",
+          "Fertilidad (NatuVitro) modalidad privada"
+        ]
+      }
+    },
+    {
+      "slug": "dermatologia",
+      "name": "Dermatología",
+      "url": "https://villaquet.com/servicios/dermatologia/",
+      "customLanding": false,
+      "accessMode": "mixed",
+      "accessLabelEs": "Mutuas (consultar disponibilidad y prevaloración) y privado",
+      "description": "Valoración dermatológica inicial con dermatoscopia digital y teledermatología, diagnóstico y tratamiento de piel, cabello y uñas, crioterapia y biopsia cutánea.",
+      "bullets": [
+        "Valoración dermatológica inicial con dermatoscopia digital y circuito de teledermatología especializada",
+        "Mapeo de lunares, prevención del cáncer de piel y seguimiento dermatológico",
+        "Crioterapia de verrugas y lesiones cutáneas, biopsia cutánea sencilla y cirugía menor",
+        "Atención dermatológica integral para adultos, adolescentes y pacientes pediátricos"
+      ],
+      "professionals": [
+        {
+          "id": "alvaro-gomez-tomas",
+          "name": "Dr. Álvaro Gómez Tomás"
+        }
+      ],
+      "reelsCount": 0,
+      "kbFiles": [
+        "03_catalogo_servicios/especialidades/dermatologia.md"
+      ]
+    },
+    {
+      "slug": "traumatologia",
+      "name": "Traumatología",
+      "url": "https://villaquet.com/servicios/traumatologia/",
+      "customLanding": false,
+      "accessMode": "mixed",
+      "accessLabelEs": "Mutuas colaboradoras (sin ISFAS) y privado",
+      "description": "Valoración y atención de fracturas y lesiones del aparato locomotor (rodilla, hombro, mano, muñeca y cadera), infiltraciones articulares e inmovilizaciones con apoyo diagnóstico.",
+      "bullets": [
+        "Valoración de lesiones y problemas del aparato locomotor",
+        "Atención de fracturas y lesiones articulares",
+        "Patología de rodilla, hombro, mano, muñeca y cadera",
+        "Seguimiento personalizado y orientación sobre el proceso asistencial"
+      ],
+      "professionals": [
+        {
+          "id": "jose-andres-collantes-cosquillo",
+          "name": "Dr. José Andrés Collantes Cosquillo"
+        }
+      ],
+      "reelsCount": 0,
+      "kbFiles": [
+        "03_catalogo_servicios/especialidades/traumatologia.md"
+      ]
+    },
+    {
+      "slug": "aparato-digestivo",
+      "name": "Aparato digestivo",
+      "url": "https://villaquet.com/servicios/aparato-digestivo/",
+      "customLanding": false,
+      "accessMode": "mixed",
+      "accessLabelEs": "Mutuas colaboradoras (sin ISFAS) y privado",
+      "description": "Gastroenterología, hepatología, endoscopia digestiva avanzada, ecografía digestiva, elastografía hepática (Fibroscan) y estudio de intolerancias.",
+      "bullets": [
+        "Consulta de gastroenterología, hepatología y aparato digestivo",
+        "Endoscopia digestiva avanzada y detección precoz de patologías complejas",
+        "Ecografía digestiva avanzada y elastografía hepática / fibroscan",
+        "Acompañamiento integral en enfermedad inflamatoria intestinal, hepatopatías y patología digestiva compleja",
+        "Atención cercana en Calafell y Baix Penedès con enfoque personalizado"
+      ],
+      "professionals": [
+        {
+          "id": "jordi-asensio-porti",
+          "name": "Dr. Jordi Asensio Porti"
+        }
+      ],
+      "reelsCount": 0,
+      "kbFiles": [
+        "03_catalogo_servicios/especialidades/aparato_digestivo.md"
+      ]
+    },
+    {
+      "slug": "psicologia",
+      "name": "Psicología",
+      "url": "https://villaquet.com/servicios/psicologia/",
+      "customLanding": false,
+      "accessMode": "mixed",
+      "accessLabelEs": "Mutuas según póliza y sesiones privadas / bonos",
+      "description": "Terapia individual para adultos, adolescentes e infantil, terapia de pareja y familiar, acompañamiento emocional y bonos de sesiones.",
+      "bullets": [
+        "Terapia individual, de pareja y acompañamiento familiar",
+        "Atención en ansiedad, estrés, autoestima y procesos de duelo",
+        "Apoyo emocional para adolescentes, adultos y personas en situaciones complejas",
+        "Consultas centradas en la escucha activa, la comprensión y la estrategia terapéutica"
+      ],
+      "professionals": [
+        {
+          "id": "maria-cecilia-cristaldi",
+          "name": "María Cecilia Cristaldi"
+        },
+        {
+          "id": "klay-escobar",
+          "name": "Klay del Carmen Escobar"
+        }
+      ],
+      "reelsCount": 0,
+      "kbFiles": [
+        "03_catalogo_servicios/especialidades/psicologia.md"
+      ]
+    },
+    {
+      "slug": "fisioterapia",
+      "name": "Fisioterapia",
+      "url": "https://villaquet.com/servicios/fisioterapia/",
+      "customLanding": false,
+      "accessMode": "mixed",
+      "accessLabelEs": "Mutuas colaboradoras, privado, visitas a domicilio y Club CSV",
+      "description": "Fisioterapia individual, traumatológica y deportiva, fisioterapia neurológica (neurorrehabilitación), visitas a domicilio, fisioterapia invasiva ecoguiada (EPI/MEP), punción seca, ondas de choque, fisioterapia respiratoria infantil y rehabilitación funcional.",
+      "bullets": [
+        "Fisioterapia individual (45 min), traumatológica, deportiva y rehabilitación postquirúrgica",
+        "Fisioterapia neurológica y neurorrehabilitación con nuestra fisioterapeuta Laura",
+        "Visitas de fisioterapia a domicilio (sesiones de 1 h y bonos de 5 sesiones) en Calafell y alrededores con Laura",
+        "Fisioterapia invasiva ecoguiada (EPI / MEP), punción seca, ondas de choque y fisioterapia respiratoria infantil (20 min)",
+        "Bonos de sesiones y plan de recuperación adaptado a tu evolución"
+      ],
+      "professionals": [
+        {
+          "id": "luciano-herlein",
+          "name": "Lic. Luciano Ezequiel Herlein"
+        },
+        {
+          "id": "laura-fisioterapia",
+          "name": "Laura"
+        }
+      ],
+      "reelsCount": 3,
+      "kbFiles": [
+        "03_catalogo_servicios/especialidades/fisioterapia_y_rehabilitacion.md"
+      ]
+    },
+    {
+      "slug": "podologia",
+      "name": "Podología",
+      "url": "https://villaquet.com/servicios/podologia/",
+      "customLanding": true,
+      "accessMode": "mixed",
+      "accessLabelEs": "Mutuas según póliza, privado y ventajas Club CSV",
+      "description": "Quiropodia básica, estudio biomecánico de la marcha, plantillas a medida, tratamiento de papilomas, pie diabético y cirugía ungueal y de antepié.",
+      "bullets": [
+        "Quiropodia básica (corte de uñas y durezas), papilomas y cuidado del pie diabético",
+        "Estudio biomecánico de la marcha, plantillas a medida y ortesis de silicona",
+        "Cirugía ungueal definitiva (matricectomía) y cirugía menor de dedos en garra/martillo",
+        "Pack Ahorro de estudio biomecánico + plantillas y seguimiento personalizado"
+      ],
+      "professionals": [
+        {
+          "id": "didac-melero",
+          "name": "Dídac Melero"
+        }
+      ],
+      "reelsCount": 1,
+      "kbFiles": [
+        "03_catalogo_servicios/especialidades/podologia.md"
+      ],
+      "structuredAreas": [
+        {
+          "id": "estudio-biomecanico",
+          "name": "Qué incluye tu Estudio Biomecánico paso a paso",
+          "items": [
+            "1. Historia clínica y deportiva",
+            "2. Exploración articular y muscular en camilla",
+            "3. Análisis estático y presiones plantares",
+            "4. Estudio dinámico de la marcha y carrera",
+            "5. Diagnóstico y plan honesto de acción",
+            "6. Apoyo con ecografía o RX en el centro"
+          ]
+        },
+        {
+          "id": "plantillas-a-medida",
+          "name": "Plantillas Personalizadas para Deporte y Vida Diaria",
+          "items": [
+            "Pack Biomecánico (Estudio + Plantillas)",
+            "Plantillas Deportivas de Alto Rendimiento",
+            "Plantillas para Uso Diario y Laboral",
+            "Podología y Plantillas Infantiles",
+            "Adaptación, Revisiones y Ajustes",
+            "Ventaja Especial Club CSV Sport"
+          ]
+        },
+        {
+          "id": "podologia-clinica",
+          "name": "Podología Clínica, Quiropodia y Atención a Domicilio",
+          "items": [
+            "Quiropodia Básica",
+            "Uña Encarnada (Onicocriptosis)",
+            "Tratamiento de Papilomas Plantares",
+            "Ortesis de Silicona a Medida",
+            "Cuidado Especializado del Pie Diabético",
+            "Quiropodia a Domicilio"
+          ]
+        },
+        {
+          "id": "cirugia-podologica",
+          "name": "Cirugía Ungueal y Cirugía Menor de Antepié",
+          "items": [
+            "Cirugía Ungueal Definitiva (Matricectomía)",
+            "Cirugía Menor de Dedos en Garra o Martillo",
+            "Valoración Preoperatoria con Imagen"
+          ]
+        }
+      ],
+      "specialtyInsurers": {
+        "mode": "mixed",
+        "insurers": [
+          "Adeslas",
+          "DKV",
+          "ASISA",
+          "FIATC",
+          "Mutua de Granollers",
+          "Mutuacat",
+          "Occident"
+        ],
+        "exclusions": [
+          "ISFAS",
+          "Plantillas a medida y cirugía habitualmente privadas salvo póliza"
+        ]
+      }
+    },
+    {
+      "slug": "enfermeria",
+      "name": "Enfermería",
+      "url": "https://villaquet.com/servicios/enfermeria/",
+      "customLanding": false,
+      "accessMode": "mixed",
+      "accessLabelEs": "Mutuas colaboradoras (sin ISFAS), Cerba y privado",
+      "description": "Extracciones y analíticas (Laboratorio Cerba Internacional), curas, inyectables, lavado de oídos, control clínico, pendientes de bebé y apoyo asistencial.",
+      "bullets": [
+        "Extracciones y más de 3.300 pruebas de laboratorio con Cerba Internacional (analíticas, hormonas, VPH, intolerancias, ETS)",
+        "Curas simples y postquirúrgicas, inyectables, lavado de oídos y control de tensión",
+        "Pendientes de bebé, seguimiento clínico de tratamientos y apoyo en pruebas diagnósticas",
+        "Coordinación asistencial directa con medicina general y especialidades del centro"
+      ],
+      "professionals": [
+        {
+          "id": "calipso-del-pino",
+          "name": "Calipso del Pino"
+        }
+      ],
+      "reelsCount": 0,
+      "kbFiles": [
+        "03_catalogo_servicios/especialidades/medicina_general_y_enfermeria.md",
+        "03_catalogo_servicios/especialidades/diagnostico_por_imagen_y_laboratorio.md"
+      ]
+    },
+    {
+      "slug": "estetica",
+      "name": "Tratamientos estéticos y dermoestética",
+      "url": "https://villaquet.com/servicios/estetica/",
+      "customLanding": true,
+      "accessMode": "private",
+      "accessLabelEs": "Modalidad exclusivamente privada (no cubierta por mutuas)",
+      "description": "Tratamientos de estética, técnicas médicas y enfermería dermoestética: toxina botulínica (neuromoduladores), tratamientos faciales y aparatología (Hidrafacial, radiofrecuencia Zemits Eau Santé, Dermapen, peelings), inyectables y bioestimulación (ácido hialurónico, skin boosters, polinucleótidos, exosomas), PRP estético facial y capilar, maderoterapia corporal y depilación láser.",
+      "bullets": [
+        "Toxina botulínica (1, 2 y 3 zonas, full face, cuello Nefertiti, bruxismo, sonrisa gingival, mesobotox e hiperhidrosis axilar)",
+        "Primera visita de valoración facial con lámpara de Wood + higiene Hidrafacial y educación dermocosmética",
+        "Radiofrecuencia facial Zemits Eau Santé, Dermapen (microneedling individual o combinado) y peelings (BioRePeel y piel acneica)",
+        "Inyectables y bioestimulación: ácido hialurónico labial y armonización facial, skin boosters, inductores de colágeno, mesoterapia, polinucleótidos y exosomas",
+        "PRP estético facial, escote/manos y capilar (alopecia) en sesiones individuales y bonos",
+        "Maderoterapia corporal (sesiones y bonos de 5 o 10) y depilación láser médica"
+      ],
+      "professionals": [
+        {
+          "id": "iliane-casanova-ramos",
+          "name": "Iliane Casanova Ramos"
+        }
+      ],
+      "reelsCount": 2,
+      "kbFiles": [
+        "03_catalogo_servicios/especialidades/estetica_y_dermoestetica.md"
+      ],
+      "structuredAreas": [
+        {
+          "id": "toxina-botulinica",
+          "name": "Toxina Botulínica (Neuromoduladores)",
+          "items": [
+            "Neuromodulador 1 zona",
+            "Neuromodulador 2 zonas",
+            "Neuromodulador 3 zonas",
+            "Full face",
+            "Full face + cuello",
+            "Cuello (efecto Nefertiti)",
+            "Bruxismo",
+            "Sonrisa gingival",
+            "Mesobotox con vitaminas",
+            "Hiperhidrosis axilar"
+          ]
+        },
+        {
+          "id": "faciales-aparatologia",
+          "name": "Tratamientos Faciales y Aparatología",
+          "items": [
+            "Primera visita: valoración + Hidrafacial",
+            "Radiofrecuencia facial Zemits Eau Santé",
+            "Dermapen (microneedling)",
+            "Peeling químico BioRePeel",
+            "Peeling para piel acneica",
+            "Facial combinado con Dermapen"
+          ]
+        },
+        {
+          "id": "inyectables-bioestimulacion",
+          "name": "Inyectables y Bioestimulación",
+          "items": [
+            "Aumento o perfilado de labios",
+            "Skin booster",
+            "Mesoterapia facial",
+            "Polinucleótidos",
+            "Exosomas",
+            "Inductores de colágeno y armonización"
+          ]
+        },
+        {
+          "id": "prp-estetico",
+          "name": "PRP Estético (Plasma Rico en Plaquetas)",
+          "items": [
+            "PRP Facial Rejuvenecimiento",
+            "PRP Facial + Escote / Manos",
+            "PRP Capilar (Alopecia)"
+          ]
+        },
+        {
+          "id": "corporales-laser",
+          "name": "Tratamientos Corporales y Láser",
+          "items": [
+            "Maderoterapia corporal",
+            "Mesoterapia corporal",
+            "Depilación láser"
+          ]
+        }
+      ],
+      "specialtyInsurers": {
+        "mode": "private_only",
+        "insurers": []
+      }
+    },
+    {
+      "slug": "nutricion",
+      "name": "Nutrición y obesidad",
+      "url": "https://villaquet.com/servicios/nutricion/",
+      "customLanding": false,
+      "accessMode": "private",
+      "accessLabelEs": "Modalidad privada · Primera visita informativa gratuita",
+      "description": "Unidad de Nutrición, Obesidad y Composición Corporal con bioimpedancia Tanita: nutrición deportiva y rendimiento, pérdida de peso y recomposición corporal, nutrición clínica, bienestar digestivo y programa médico-nutricional conjunto.",
+      "bullets": [
+        "Primera visita informativa gratuita para conocer tus objetivos y elegir el plan adecuado",
+        "Análisis de composición corporal con bioimpedancia médica Tanita",
+        "Pérdida de peso y grasa con planes personalizados de recomposición corporal",
+        "Nutrición deportiva y rendimiento (ganancia muscular, fuerza, timing y competición)",
+        "Nutrición clínica y bienestar digestivo (intolerancias, SII, reflujo, colesterol, diabetes, menopausia)",
+        "Modalidad privada con seguimiento mensual coordinado con el equipo médico"
+      ],
+      "professionals": [
+        {
+          "id": "carolina-labrador",
+          "name": "Dra. Carolina Labrador Dominguez"
+        },
+        {
+          "id": "eric-raventos",
+          "name": "Eric Raventós Piñol"
+        }
+      ],
+      "reelsCount": 1,
+      "kbFiles": [
+        "03_catalogo_servicios/especialidades/nutricion_y_obesidad.md"
+      ]
+    },
+    {
+      "slug": "diagnostico-por-imagen",
+      "name": "Diagnóstico por imagen",
+      "url": "https://villaquet.com/servicios/diagnostico-por-imagen/",
+      "customLanding": false,
+      "accessMode": "mixed",
+      "accessLabelEs": "Mutuas según póliza (sin ISFAS) y privado con cita ágil",
+      "description": "Ecografía Doppler color (abdominal, mamaria, tiroidea, urológica, musculoesquelética, vascular y ginecológica) y radiología digital en clínica, además de analíticas Cerba y derivación a RMN/TAC.",
+      "bullets": [
+        "Ecografías abdominales, mamarias, tiroideas, urológicas, musculoesqueléticas, pulmonares, ginecológicas y Eco-Doppler vascular",
+        "Radiología digital para estudios generales y traumatológicos (tórax, columna completa, extremidades y cráneo)",
+        "Electrocardiograma (ECG), espirometría y analíticas clínicas con Laboratorio Cerba Internacional",
+        "Derivación coordinada para Resonancia Magnética (RMN) y TAC en centros colaboradores"
+      ],
+      "professionals": [
+        {
+          "id": "carolina-labrador",
+          "name": "Dra. Carolina Labrador Dominguez"
+        }
+      ],
+      "reelsCount": 0,
+      "kbFiles": [
+        "03_catalogo_servicios/especialidades/diagnostico_por_imagen_y_laboratorio.md"
+      ]
+    }
+  ],
+  "professionals": [
+    {
+      "id": "jaime-paredes",
+      "name": "Dr. Jaime Paredes",
+      "primarySpecialty": "Medicina general",
+      "additionalSpecialties": [],
+      "specialtySlugs": [
+        "medicina-general"
+      ],
+      "bio": "Más de 25 años de experiencia en urgencias y medicina general. Especialista en atención primaria, diagnóstico clínico y coordinación de tratamientos complejos.",
+      "image": "images/servicios/medicina-general/Dr.Paredes_Amaya.png",
+      "imageExists": true,
+      "photoStatus": "real_photo"
+    },
+    {
+      "id": "esteban-pedro-mussin",
+      "name": "Dr. Esteban Pedro Mussin",
+      "primarySpecialty": "Ginecología y obstetricia",
+      "additionalSpecialties": [],
+      "specialtySlugs": [
+        "ginecologia-obstetricia"
+      ],
+      "bio": "Más de 20 años de experiencia internacional en ginecología y obstetricia, con especial interés en cirugía ginecológica y atención integral a la salud femenina.",
+      "image": "images/servicios/ginecologia-obstetricia/Dr.Esteban_Pedro_Mussin.png",
+      "imageExists": true,
+      "photoStatus": "real_photo"
+    },
+    {
+      "id": "alvaro-gomez-tomas",
+      "name": "Dr. Álvaro Gómez Tomás",
+      "primarySpecialty": "Dermatología",
+      "additionalSpecialties": [],
+      "specialtySlugs": [
+        "dermatologia"
+      ],
+      "bio": "Formación en dermatología integral y pediátrica, con especialización en diagnóstico de patologías cutáneas, prevención y tratamiento.",
+      "image": "images/servicios/dermatologia/Dr.Alvaro_Gomez_Tomas.png",
+      "imageExists": true,
+      "photoStatus": "real_photo"
+    },
+    {
+      "id": "jordi-asensio-porti",
+      "name": "Dr. Jordi Asensio Porti",
+      "primarySpecialty": "Aparato digestivo",
+      "additionalSpecialties": [],
+      "specialtySlugs": [
+        "aparato-digestivo"
+      ],
+      "bio": "Especialista en gastroenterología, hepatología, endoscopia digestiva, ecografía digestiva avanzada y elastografía hepática o fibroscan.",
+      "image": "images/servicios/aparato-digestivo/Dr-Jordi-Asensio-Porti.png",
+      "imageExists": true,
+      "photoStatus": "real_photo"
+    },
+    {
+      "id": "maria-cecilia-cristaldi",
+      "name": "María Cecilia Cristaldi",
+      "primarySpecialty": "Psicología",
+      "additionalSpecialties": [],
+      "specialtySlugs": [
+        "psicologia"
+      ],
+      "bio": "Psicóloga con experiencia en terapia individual, acompañamiento emocional y abordaje del trauma para adolescentes y adultos.",
+      "image": "images/servicios/psicologia/Dra.Maria_Cecilia_.png",
+      "imageExists": true,
+      "photoStatus": "real_photo"
+    },
+    {
+      "id": "klay-escobar",
+      "name": "Klay del Carmen Escobar",
+      "primarySpecialty": "Psicología",
+      "additionalSpecialties": [],
+      "specialtySlugs": [
+        "psicologia"
+      ],
+      "bio": "Especializada en psicología infantil, terapia breve y acompañamiento en procesos emocionales y familiares.",
+      "image": "images/servicios/psicologia/Klay.png",
+      "imageExists": true,
+      "photoStatus": "real_photo"
+    },
+    {
+      "id": "luciano-herlein",
+      "name": "Lic. Luciano Ezequiel Herlein",
+      "primarySpecialty": "Fisioterapia",
+      "additionalSpecialties": [],
+      "specialtySlugs": [
+        "fisioterapia"
+      ],
+      "bio": "Fisioterapeuta especializado en traumatología, rehabilitación funcional y deporte, con técnicas avanzadas para recuperar y prevenir lesiones.",
+      "image": "images/servicios/fisioterapia/Lic.Luciano_Ezequiel_Herlein.png",
+      "imageExists": true,
+      "photoStatus": "real_photo"
+    },
+    {
+      "id": "laura-fisioterapia",
+      "name": "Laura",
+      "primarySpecialty": "Fisioterapia",
+      "additionalSpecialties": [],
+      "specialtySlugs": [
+        "fisioterapia"
+      ],
+      "bio": "Fisioterapeuta especializada en fisioterapia neurológica (neurorrehabilitación) y visitas de fisioterapia a domicilio. Acompaña la recuperación funcional, el equilibrio, la movilidad y la autonomía tanto en consulta como en el hogar del paciente.",
+      "image": "images/servicios/fisioterapia/Laura_Fisioterapia.svg",
+      "imageExists": true,
+      "photoStatus": "placeholder_svg"
+    },
+    {
+      "id": "didac-melero",
+      "name": "Dídac Melero",
+      "primarySpecialty": "Podología",
+      "additionalSpecialties": [],
+      "specialtySlugs": [
+        "podologia"
+      ],
+      "bio": "Especialista en podología, imagen diagnóstica, medicina nuclear y cirugía de antepié, con atención integral y personalizada del pie.",
+      "image": "images/servicios/podologia/Didac_Melero.png",
+      "imageExists": true,
+      "photoStatus": "real_photo"
+    },
+    {
+      "id": "meritxell-paredes",
+      "name": "Dra. Meritxell Paredes",
+      "primarySpecialty": "Medicina general",
+      "additionalSpecialties": [],
+      "specialtySlugs": [
+        "medicina-general"
+      ],
+      "bio": "Doctora con formación sanitaria y experiencia en Atención Primaria y medicina general, con un enfoque integral basado en la seguridad, la confianza y la personalización de cada paciente.",
+      "image": "images/servicios/medicina-general/Dra.Meritxell_Paredes.png",
+      "imageExists": true,
+      "photoStatus": "real_photo"
+    },
+    {
+      "id": "calipso-del-pino",
+      "name": "Calipso del Pino",
+      "primarySpecialty": "Enfermería",
+      "additionalSpecialties": [],
+      "specialtySlugs": [
+        "enfermeria"
+      ],
+      "bio": "Enfermera con experiencia en extracciones, consultas, urgencias, control de tratamientos y apoyo en procedimientos diagnósticos.",
+      "image": "images/servicios/enfermeria/Calipso_del_Pino.png",
+      "imageExists": true,
+      "photoStatus": "real_photo"
+    },
+    {
+      "id": "iliane-casanova-ramos",
+      "name": "Iliane Casanova Ramos",
+      "primarySpecialty": "Tratamientos estéticos y dermoestética",
+      "additionalSpecialties": [],
+      "specialtySlugs": [
+        "estetica"
+      ],
+      "bio": "Enfermera especializada en dermoestética con máster en estética. Realiza valoración facial con lámpara de Wood, higiene Hidrafacial, radiofrecuencia Zemits Eau Santé, Dermapen, peelings químicos y educación dermocosmética con enfoque seguro y natural.",
+      "image": "images/servicios/estetica/enfermera-iliane-casanova-ramos.jpeg",
+      "imageExists": true,
+      "photoStatus": "real_photo"
+    },
+    {
+      "id": "carolina-labrador",
+      "name": "Dra. Carolina Labrador Dominguez",
+      "primarySpecialty": "Medicina general",
+      "additionalSpecialties": [
+        "Diagnóstico por imagen",
+        "Nutrición y obesidad"
+      ],
+      "specialtySlugs": [
+        "medicina-general",
+        "diagnostico-por-imagen",
+        "nutricion"
+      ],
+      "bio": "Médica cirujana con formación integral en medicina de familia, atención primaria y diagnóstico ecográfico. Cuenta con Diplomado en Ecografía Integral y Ecofast, Curso de Ecografía Pulmonar y Diplomado en Terapia Neural. Ofrece diagnóstico clínico, ecografías y seguimiento preventivo y metabólico cercano para todas las edades.",
+      "image": "images/servicios/medicina-general/Dra.Carolina_Labrador_Dominguez.png",
+      "imageExists": true,
+      "photoStatus": "real_photo"
+    },
+    {
+      "id": "jose-andres-collantes-cosquillo",
+      "name": "Dr. José Andrés Collantes Cosquillo",
+      "primarySpecialty": "Traumatología",
+      "additionalSpecialties": [],
+      "specialtySlugs": [
+        "traumatologia"
+      ],
+      "bio": "Médico cirujano especializado en Cirugía Ortopédica y Traumatología, especialista en fracturas y cirugía de rodilla, hombro, mano, muñeca y cadera. Miembro de SECOT y SEROD. Habla español, inglés y francés.",
+      "image": "images/servicios/traumatologia/Dr.Collantes.png",
+      "imageExists": true,
+      "photoStatus": "real_photo"
+    },
+    {
+      "id": "eric-raventos",
+      "name": "Eric Raventós Piñol",
+      "primarySpecialty": "Nutrición y obesidad",
+      "additionalSpecialties": [],
+      "specialtySlugs": [
+        "nutricion"
+      ],
+      "bio": "Dietista-Nutricionista graduado en Nutrición Humana y Dietética (URV) y Técnico Superior en Enseñanza y Animación Sociodeportiva (TSEAS). Especializado en nutrición deportiva y rendimiento, pérdida de peso con bioimpedancia Tanita, nutrición clínica y educación nutricional.",
+      "image": "images/servicios/nutricion/Eric_Raventos.webp",
+      "imageExists": true,
+      "photoStatus": "real_photo"
+    },
+    {
+      "id": "cristina-perez",
+      "name": "Dra. Cristina Pérez",
+      "primarySpecialty": "Ginecología y obstetricia",
+      "additionalSpecialties": [],
+      "specialtySlugs": [
+        "ginecologia-obstetricia"
+      ],
+      "bio": "Ginecóloga experta en fertilidad y Directora Médica de NatuVitro. Realiza consulta y seguimiento presencial de reproducción asistida en Calafell, coordinada con el laboratorio y quirófano de NatuVitro en Barcelona.",
+      "image": "images/servicios/ginecologia-obstetricia/Dra.Cristina_Perez.webp",
+      "imageExists": true,
+      "photoStatus": "real_photo"
+    }
+  ],
+  "mediaInventory": {
+    "realClinicPhotosCount": 7,
+    "realReelsCount": 8,
+    "reels": [
+      {
+        "id": "didac-podologia",
+        "specialtySlug": "podologia",
+        "professionalName": "Dídac Melero",
+        "title": "Cómo tratamos la uña encarnada sin dolor",
+        "instagramUrl": "https://www.instagram.com/csv_calafell/reel/DeC_BjJO920/"
+      },
+      {
+        "id": "luciano-rehab-70",
+        "specialtySlug": "fisioterapia",
+        "professionalName": "Lic. Luciano E. Herlein",
+        "title": "Rehabilitación activa a los 70 años en nuestra espaldera",
+        "instagramUrl": "https://www.instagram.com/csv_calafell/reel/Ddr_TbyouXM/"
+      },
+      {
+        "id": "iliane-limpieza-facial",
+        "specialtySlug": "estetica",
+        "professionalName": "Iliane Casanova Ramos",
+        "title": "Así es tu primera visita y limpieza facial ultrasónica",
+        "instagramUrl": "https://www.instagram.com/ilianeenfermeradermoestetica/reel/De-HGnFoz6O/"
+      },
+      {
+        "id": "luciano-lca-gym",
+        "specialtySlug": "fisioterapia",
+        "professionalName": "Lic. Luciano E. Herlein",
+        "title": "Recuperación de ligamento cruzado (LCA) pre y post cirugía",
+        "instagramUrl": "https://www.instagram.com/csv_calafell/reel/DeMJ6_nO5BC/"
+      },
+      {
+        "id": "eric-nutricion-plat",
+        "specialtySlug": "nutricion",
+        "professionalName": "Eric Raventós Piñol",
+        "title": "El método del plato: proporciones según tu objetivo",
+        "instagramUrl": "https://www.instagram.com/csv_calafell/reel/Dgs7CysIneD/"
+      },
+      {
+        "id": "iliane-prp",
+        "specialtySlug": "estetica",
+        "professionalName": "Iliane Casanova Ramos",
+        "title": "Qué es el PRP estético y cómo mejora la calidad de la piel",
+        "instagramUrl": "https://www.instagram.com/ilianeenfermeradermoestetica/reel/Df9hdHhIcs8/"
+      },
+      {
+        "id": "fisio-hombro",
+        "specialtySlug": "fisioterapia",
+        "professionalName": "Lic. Luciano E. Herlein",
+        "title": "Dolor de hombro: tecnología y terapia ecoguiada",
+        "instagramUrl": "https://www.instagram.com/csv_calafell/reel/DgTXYhiOuuU/"
+      },
+      {
+        "id": "cristina-fertilidad",
+        "specialtySlug": "ginecologia-obstetricia",
+        "professionalName": "Dra. Cristina Pérez",
+        "title": "Consulta de fertilidad presencial en Calafell",
+        "instagramUrl": "https://www.instagram.com/csv_calafell/reel/Dd_ekTDu2xb/"
+      }
+    ]
+  },
+  "pricingProtection": {
+    "enabled": true,
+    "authEndpointEnvVar": "PUBLIC_PATIENT_API",
+    "protectedTokenCount": 419,
+    "publicEuroFilesInSrc": []
+  },
+  "complianceAndHealth": {
+    "forbiddenTermsHits": [],
+    "brokenImages": [],
+    "missingTranslations": [],
+    "pendingAssets": [
+      {
+        "type": "professional_photo",
+        "id": "laura-fisioterapia",
+        "name": "Laura",
+        "currentAsset": "images/servicios/fisioterapia/Laura_Fisioterapia.svg",
+        "note": "Avatar corporativo SVG temporal; sustituir cuando haya retrato real."
+      }
+    ]
+  }
+}

@@ -7,11 +7,13 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "build": "npm run ai:prompt && astro build",
+    "build": "npm run ai:prompt && npm run web:manifest && astro build",
     "preview": "astro preview",
     "astro": "astro",
     "ai:prompt": "node scripts/generate-ai-prompt.mjs",
     "ai:prompt:check": "node scripts/generate-ai-prompt.mjs --check",
+    "web:manifest": "node scripts/generate-web-manifest.mjs",
+    "web:manifest:check": "node scripts/generate-web-manifest.mjs --check",
     "i18n:check": "node scripts/i18n-sync.mjs --check",
     "i18n:sync": "node scripts/i18n-sync.mjs"
   },
