@@ -1,3 +1,4 @@
+import directoryLinks from './scripts/directory-links.mjs';
 import protectedPrices from './scripts/protected.mjs';
 // @ts-check
 import { defineConfig } from 'astro/config';
@@ -19,8 +20,9 @@ export default defineConfig({
 
   integrations: [
     protectedPrices,
+    directoryLinks,
     sitemap({
-      filter: (page) => !/\/gracias(-redirect|\/redirect)?\/?$/.test(new URL(page).pathname),
+      filter: (page) => !/^\/acceso\/?$/.test(new URL(page).pathname) && !/\/gracias(-redirect|\/redirect)?\/?$/.test(new URL(page).pathname),
     }),
   ],
 });

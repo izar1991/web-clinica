@@ -32,13 +32,13 @@ const reservationIdsBySlug: Record<string, string> = {
 };
 const profesionalesEspecialidad = profesionales.filter((profesional) => (profesional.especialidades || [profesional.especialidad]).includes(slug || ''));
 const accessMode = specialtyAccessMode[(slug || '') as keyof typeof specialtyAccessMode];
-const reservationLink = reservationIdsBySlug[slug || ''] ? `${base}reservar-cita?esp_id=${reservationIdsBySlug[slug || '']}` : `${base}reservar-cita`;
+const reservationLink = reservationIdsBySlug[slug || ''] ? `${base}reservar-cita/?esp_id=${reservationIdsBySlug[slug || '']}` : `${base}reservar-cita`;
 const serviceJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'Service',
   name: data.title,
   description: data.intro,
-  url: new URL(`${base}servicios/${slug}`, 'https://www.villaquet.com').toString(),
+  url: new URL(`${base}servicios/${slug}/`, 'https://www.villaquet.com').toString(),
   areaServed: {
     '@type': 'City',
     name: 'Calafell',
@@ -54,6 +54,13 @@ const serviceJsonLd = {
   extraJsonLd={[serviceJsonLd]}
 >
   <main>
+    {slug === 'estetica' && (
+      <div style="padding:0.8rem;text-align:center;background:#edf6f5">
+        <a style="color:#07595a;text-decoration:underline;font-weight:600" href={base + 'servicios/estetica/peeling-quimico/'}>
+          Peeling químico en Calafell →
+        </a>
+      </div>
+    )}
     {slug === 'estetica' ? (
       <AestheticCatalog
         locale="es"

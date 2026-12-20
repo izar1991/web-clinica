@@ -26,14 +26,16 @@ const localeSegment = relativePath.split('/')[0];
 const currentLocale = (supportedLocales.includes(localeSegment as (typeof supportedLocales)[number]) ? localeSegment : 'es') as (typeof supportedLocales)[number];
 const isRtl = currentLocale === 'ar';
 const normalizedPath = currentLocale === 'es' ? relativePath : relativePath.replace(new RegExp(`^${currentLocale}/?`), '');
-const spanishOnlyRoutes = new Set(['aviso-legal', 'politica-privacidad', 'politica-cookies']);
+const spanishOnlyRoutes = new Set(['acceso', 'aviso-legal', 'politica-privacidad', 'politica-cookies']);
+const bilingual = /^(servicios\/estetica\/peeling-quimico)\/?$/.test(normalizedPath);
 const isSpanishOnlyRoute = spanishOnlyRoutes.has(normalizedPath.replace(/\/+$/, ''));
 const localeBase = currentLocale === 'es' ? base : `${base}${currentLocale}/`;
 const getLocalePath = (locale: (typeof supportedLocales)[number]) => {
   const prefix = locale === 'es' ? '' : `${locale}/`;
-  const targetPath = isSpanishOnlyRoute && locale !== 'es' ? '' : normalizedPath;
+  const targetPath = isSpanishOnlyRoute && locale !== 'es' ? '' :
+    bilingual && !['es','ca'].includes(locale) ? normalizedPath.split('/').slice(0,2).join('/') : normalizedPath;
   const composed = `${base}${prefix}${targetPath}`;
-  return composed.replace(/\/+$/, '') || '/';
+  return composed.replace(/\/*$/, '/');
 };
 const esPath = getLocalePath('es');
 const caPath = getLocalePath('ca');
@@ -44,14 +46,14 @@ const zhPath = getLocalePath('zh-CN');
 const arPath = getLocalePath('ar');
 const localeContent = getLocaleContent(currentLocale);
 const localeSeo = getLocaleSeo(currentLocale);
-const canonicalURL = new URL(currentPath, siteUrl).toString().replace(/\/$/, '');
-const esAlternateURL = new URL(esPath, siteUrl).toString().replace(/\/$/, '');
-const caAlternateURL = new URL(caPath, siteUrl).toString().replace(/\/$/, '');
-const enAlternateURL = new URL(enPath, siteUrl).toString().replace(/\/$/, '');
-const deAlternateURL = new URL(dePath, siteUrl).toString().replace(/\/$/, '');
-const frAlternateURL = new URL(frPath, siteUrl).toString().replace(/\/$/, '');
-const zhAlternateURL = new URL(zhPath, siteUrl).toString().replace(/\/$/, '');
-const arAlternateURL = new URL(arPath, siteUrl).toString().replace(/\/$/, '');
+const canonicalURL = new URL(currentPath, siteUrl).toString().replace(/\/*$/, '/');
+const esAlternateURL = new URL(esPath, siteUrl).toString().replace(/\/*$/, '/');
+const caAlternateURL = new URL(caPath, siteUrl).toString().replace(/\/*$/, '/');
+const enAlternateURL = new URL(enPath, siteUrl).toString().replace(/\/*$/, '/');
+const deAlternateURL = new URL(dePath, siteUrl).toString().replace(/\/*$/, '/');
+const frAlternateURL = new URL(frPath, siteUrl).toString().replace(/\/*$/, '/');
+const zhAlternateURL = new URL(zhPath, siteUrl).toString().replace(/\/*$/, '/');
+const arAlternateURL = new URL(arPath, siteUrl).toString().replace(/\/*$/, '/');
 const defaultTitle = localeSeo.homeTitle;
 const defaultDescription = localeSeo.homeDescription;
 const {
@@ -75,7 +77,7 @@ const imageUrl = resolveAbsoluteUrl(image);
 const robotsContent = noindex ? 'noindex, nofollow' : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1';
 const ogLocale = localeMeta[currentLocale].ogLocale;
 const ogLocaleAlternates = supportedLocales
-  .filter((locale) => locale !== currentLocale)
+  .filter((locale) => locale !== currentLocale && !isSpanishOnlyRoute && (!bilingual || ['es','ca'].includes(locale)))
   .map((locale) => localeMeta[locale].ogLocale);
 
 const pathSegments = normalizedPath.replace(/\/$/, '').split('/').filter(Boolean);
@@ -86,13 +88,13 @@ const segmentTitleMap: Record<string, string> = {
   ClubCSV: localeContent.club,
 };
 
-const breadcrumbItems = [{ name: localeContent.home, url: esAlternateURL === canonicalURL ? canonicalURL : new URL(localeBase, siteUrl).toString().replace(/\/$/, '') }];
+const breadcrumbItems = [{ name: localeContent.home, url: new URL(localeBase, siteUrl).href }];
 
 if (pathSegments.length > 0) {
   let composedPath = '';
   pathSegments.forEach((segment) => {
     composedPath += `${segment}/`;
-    const url = new URL(`${localeBase}${composedPath}`, siteUrl).toString().replace(/\/$/, '');
+    const url = new URL(`${localeBase}${composedPath}`, siteUrl).toString().replace(/\/*$/, '/');
     const serviceMatch = localizedServices.find((item) => item.slug === segment);
     breadcrumbItems.push({
       name: segmentTitleMap[segment] || serviceMatch?.title || segment.replace(/-/g, ' '),
@@ -313,11 +315,13 @@ const jsonLdEntries = [organizationJsonLd, websiteJsonLd, medicalBusinessJsonLd,
     {!isSpanishOnlyRoute && (
       <>
         <link rel="alternate" hreflang="ca" href={caAlternateURL} />
+        {!bilingual && <>
         <link rel="alternate" hreflang="en-GB" href={enAlternateURL} />
         <link rel="alternate" hreflang="de-DE" href={deAlternateURL} />
         <link rel="alternate" hreflang="fr-FR" href={frAlternateURL} />
         <link rel="alternate" hreflang="zh-CN" href={zhAlternateURL} />
         <link rel="alternate" hreflang="ar" href={arAlternateURL} />
+        </>}
       </>
     )}
     <link rel="alternate" hreflang="x-default" href={esAlternateURL} />
