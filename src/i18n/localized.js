@@ -299,49 +299,49 @@ const homeDetails = {
     why: [['Profesionales cualificados', 'Equipo con experiencia clínica y atención cercana, rigurosa y personalizada.'], ['Instalaciones punteras', 'Tecnología moderna para facilitar un diagnóstico ágil y seguro.'], ['Salud integral', 'Especialidades y servicios coordinados para cuidar de toda la familia.']],
     tech: [['Ecografía', 'Ecógrafo Doppler color CHISON QBit 7 con alta definición, ecografía 4D y elastografía.'], ['Radiología', 'Sistema Universal Vertix digitalizado para estudios generales y traumatológicos.']],
     insurerNotice: ['Cobertura de mutuas', 'La cobertura depende de tu póliza y del servicio solicitado. No trabajamos con el colectivo ISFAS en ninguna mutua; consulta tu cobertura antes de reservar.'],
-    plans: [['General', 'Ideal para adultos y familias.', '[[VQp0231]] / año · [[VQp0232]] / mes'], ['Sport', 'Para personas activas y deportistas.', '[[VQp0233]] / año · [[VQp0234]] / mes'], ['Senior (+60)', 'Para mayores de 60 años.', '[[VQp0235]] / año · [[VQp0236]] / mes']],
+    plans: [['General', 'Ideal para adultos y familias.', '[[VQp0231]] / año'], ['Sport', 'Para personas activas y deportistas.', '[[VQp0233]] / año'], ['Senior (+60)', 'Para mayores de 60 años.', '[[VQp0235]] / año']],
     address: 'Carrer Molí del Blanquet, 24, baixos', city: 'El Vilarenc, 43820 Calafell, Tarragona', phone: 'Teléfono', email: 'Email', hoursLabel: 'Horario', map: 'Ubicación Centre Sanitari Villaquet', online: 'Reserva tu cita online', onlineText: 'Completa tus datos en nuestra página de reserva dedicada.'
   },
   ca: {
     why: [['Professionals qualificats', 'Equip amb experiència clínica i atenció propera, rigorosa i personalitzada.'], ['Instal·lacions capdavanteres', 'Tecnologia moderna per facilitar un diagnòstic àgil i segur.'], ['Salut integral', 'Especialitats i serveis coordinats per cuidar de tota la família.']],
     tech: [['Ecografia', 'Ecògraf Doppler color CHISON QBit 7 amb alta definició, ecografia 4D i elastografia.'], ['Radiologia', 'Sistema Universal Vertix digitalitzat per a estudis generals i traumatològics.']],
     insurerNotice: ['Cobertura de mútues', 'La cobertura depèn de la teva pòlissa i del servei sol·licitat. No treballem amb el col·lectiu ISFAS en cap mútua; consulta la cobertura abans de reservar.'],
-    plans: [['General', 'Ideal per a adults i famílies.', '[[VQp0237]] / any · [[VQp0238]] / mes'], ['Sport', 'Per a persones actives i esportistes.', '[[VQp0239]] / any · [[VQp0240]] / mes'], ['Sènior (+60)', 'Per a majors de 60 anys.', '[[VQp0241]] / any · [[VQp0242]] / mes']],
+    plans: [['General', 'Ideal per a adults i famílies.', '[[VQp0237]] / any'], ['Sport', 'Per a persones actives i esportistes.', '[[VQp0239]] / any'], ['Sènior (+60)', 'Per a majors de 60 anys.', '[[VQp0241]] / any']],
     address: 'Carrer Molí del Blanquet, 24, baixos', city: 'El Vilarenc, 43820 Calafell, Tarragona', phone: 'Telèfon', email: 'Email', hoursLabel: 'Horari', map: 'Ubicació Centre Sanitari Villaquet', online: 'Reserva la teva visita en línia', onlineText: 'Completa les teves dades a la nostra pàgina de reserva dedicada.'
   },
   'en-GB': {
     why: [['Qualified professionals', 'An experienced team providing close, rigorous and personalised care.'], ['Leading facilities', 'Modern technology to support fast and safe diagnosis.'], ['Whole-person care', 'Coordinated specialties and services for the whole family.']],
     tech: [['Ultrasound', 'CHISON QBit 7 colour Doppler ultrasound with high definition, 4D imaging and elastography.'], ['Radiology', 'Digital Universal Vertix system for general and trauma examinations.']],
     insurerNotice: ['Insurance coverage', 'Coverage depends on your policy and the requested service. We do not accept ISFAS policies under any insurer; please confirm your coverage before booking.'],
-    plans: [['General', 'Ideal for adults and families.', '[[VQp0243]] / year · [[VQp0244]] / month'], ['Sport', 'For active people and athletes.', '[[VQp0245]] / year · [[VQp0246]] / month'], ['Senior (+60)', 'For people aged over 60.', '[[VQp0247]] / year · [[VQp0248]] / month']],
+    plans: [['General', 'Ideal for adults and families.', '[[VQp0243]] / year'], ['Sport', 'For active people and athletes.', '[[VQp0245]] / year'], ['Senior (+60)', 'For people aged over 60.', '[[VQp0247]] / year']],
     address: 'Carrer Molí del Blanquet, 24, baixos', city: 'El Vilarenc, 43820 Calafell, Tarragona', phone: 'Telephone', email: 'Email', hoursLabel: 'Opening hours', map: 'Centre location', online: 'Book your appointment online', onlineText: 'Complete your details on our dedicated booking page.'
   },
   'de-DE': {
     why: [['Qualifizierte Fachkräfte', 'Ein erfahrenes Team mit persönlicher, sorgfältiger und individueller Betreuung.'], ['Moderne Einrichtungen', 'Moderne Technologie für eine schnelle und sichere Diagnostik.'], ['Ganzheitliche Gesundheit', 'Koordinierte Fachbereiche und Leistungen für die ganze Familie.']],
     tech: [['Ultraschall', 'Farbdoppler-Ultraschall CHISON QBit 7 mit hoher Auflösung, 4D-Ultraschall und Elastografie.'], ['Radiologie', 'Digitales Universal-Vertix-System für allgemeine und traumatologische Untersuchungen.']],
     insurerNotice: ['Versicherungsdeckung', 'Die Kostenübernahme hängt von Ihrer Police und der gewünschten Leistung ab. Wir arbeiten bei keinem Versicherer mit dem Kollektiv ISFAS zusammen; bitte prüfen Sie Ihren Schutz vor der Buchung.'],
-    plans: [['Allgemein', 'Ideal für Erwachsene und Familien.', '[[VQp0249]] / Jahr · [[VQp0250]] / Monat'], ['Sport', 'Für aktive Menschen und Sportler.', '[[VQp0251]] / Jahr · [[VQp0252]] / Monat'], ['Senior (+60)', 'Für Menschen über 60.', '[[VQp0253]] / Jahr · [[VQp0254]] / Monat']],
+    plans: [['Allgemein', 'Ideal für Erwachsene und Familien.', '[[VQp0249]] / Jahr'], ['Sport', 'Für aktive Menschen und Sportler.', '[[VQp0251]] / Jahr'], ['Senior (+60)', 'Für Menschen über 60.', '[[VQp0253]] / Jahr']],
     address: 'Carrer Molí del Blanquet, 24, baixos', city: 'El Vilarenc, 43820 Calafell, Tarragona', phone: 'Telefon', email: 'E-Mail', hoursLabel: 'Öffnungszeiten', map: 'Standort des Zentrums', online: 'Termin online buchen', onlineText: 'Füllen Sie Ihre Daten auf unserer Buchungsseite aus.'
   },
   'fr-FR': {
     why: [['Professionnels qualifiés', 'Une équipe expérimentée pour un accompagnement proche, rigoureux et personnalisé.'], ['Installations modernes', 'Une technologie actuelle pour un diagnostic rapide et sûr.'], ['Santé globale', 'Des spécialités et services coordonnés pour toute la famille.']],
     tech: [['Échographie', 'Échographe Doppler couleur CHISON QBit 7 avec haute définition, échographie 4D et élastographie.'], ['Radiologie', 'Système Universal Vertix numérique pour les examens généraux et traumatologiques.']],
     insurerNotice: ['Couverture d’assurance', 'La prise en charge dépend de votre contrat et du service demandé. Nous ne travaillons pas avec le régime ISFAS auprès d’aucune mutuelle ; veuillez confirmer votre couverture avant de réserver.'],
-    plans: [['Général', 'Idéal pour les adultes et les familles.', '[[VQp0255]] / an · [[VQp0256]] / mois'], ['Sport', 'Pour les personnes actives et les sportifs.', '[[VQp0257]] / an · [[VQp0258]] / mois'], ['Senior (+60)', 'Pour les personnes de plus de 60 ans.', '[[VQp0259]] / an · [[VQp0260]] / mois']],
+    plans: [['Général', 'Idéal pour les adultes et les familles.', '[[VQp0255]] / an'], ['Sport', 'Pour les personnes actives et les sportifs.', '[[VQp0257]] / an'], ['Senior (+60)', 'Pour les personnes de plus de 60 ans.', '[[VQp0259]] / an']],
     address: 'Carrer Molí del Blanquet, 24, baixos', city: 'El Vilarenc, 43820 Calafell, Tarragona', phone: 'Téléphone', email: 'E-mail', hoursLabel: 'Horaires', map: 'Localisation du centre', online: 'Prenez rendez-vous en ligne', onlineText: 'Complétez vos informations sur notre page de rendez-vous.'
   },
   'zh-CN': {
     why: [['专业医疗团队', '经验丰富的团队，为您提供贴心、严谨和个性化的护理。'], ['先进设施', '现代化技术支持快速、安全的诊断。'], ['全方位健康服务', '协调的专科和服务，守护全家健康。']],
     tech: [['超声检查', 'CHISON QBit 7 彩色多普勒超声，支持高清、四维超声和弹性成像。'], ['放射科', 'Universal Vertix 数字化系统，适用于常规和创伤检查。']],
     insurerNotice: ['保险覆盖说明', '报销范围取决于您的保单及所选项目。本中心不接受任何保险公司旗下的 ISFAS 计划，请在预约前确认您的保障范围。'],
-    plans: [['普通计划', '适合成人和家庭。', '每年 [[VQp0261]] · 每月 [[VQp0262]]'], ['运动计划', '适合积极生活和运动人群。', '每年 [[VQp0263]] · 每月 [[VQp0264]]'], ['长者计划（60岁以上）', '适合 60 岁以上人士。', '每年 [[VQp0265]] · 每月 [[VQp0266]]']],
+    plans: [['普通计划', '适合成人和家庭。', '每年 [[VQp0261]]'], ['运动计划', '适合积极生活和运动人群。', '每年 [[VQp0263]]'], ['长者计划（60岁以上）', '适合 60 岁以上人士。', '每年 [[VQp0265]]']],
     address: 'Carrer Molí del Blanquet, 24, baixos', city: 'El Vilarenc, 43820 Calafell, Tarragona', phone: '电话', email: '电子邮箱', hoursLabel: '服务时间', map: '中心位置', online: '在线预约就诊', onlineText: '请在我们的预约页面填写您的信息。'
   },
   ar: {
     why: [['متخصصون مؤهلون', 'فريق ذو خبرة يقدم رعاية قريبة ودقيقة وشخصية.'], ['مرافق متقدمة', 'تقنيات حديثة لدعم تشخيص سريع وآمن.'], ['رعاية صحية شاملة', 'تخصصات وخدمات منسقة للعناية بالعائلة بأكملها.']],
     tech: [['التصوير بالموجات فوق الصوتية', 'جهاز CHISON QBit 7 دوبلر ملون بدقة عالية وتصوير رباعي الأبعاد وإلاستوغرافيا.'], ['الأشعة', 'نظام Universal Vertix الرقمي للفحوصات العامة وفحوصات الإصابات.']],
     insurerNotice: ['تغطية التأمين', 'تعتمد التغطية على وثيقة التأمين والخدمة المطلوبة. لا يتعامل المركز مع نظام ISFAS في أي شركة تأمين؛ يرجى التحقق من تغطيتك قبل الحجز.'],
-    plans: [['عام', 'مثالي للبالغين والعائلات.', '[[VQp0267]] / سنة · [[VQp0268]] / شهر'], ['رياضي', 'للأشخاص النشطين والرياضيين.', '[[VQp0269]] / سنة · [[VQp0270]] / شهر'], ['كبار السن (+60)', 'للأشخاص الذين تزيد أعمارهم عن 60 عاماً.', '[[VQp0271]] / سنة · [[VQp0272]] / شهر']],
+    plans: [['عام', 'مثالي للبالغين والعائلات.', '[[VQp0267]] / سنة'], ['رياضي', 'للأشخاص النشطين والرياضيين.', '[[VQp0269]] / سنة'], ['كبار السن (+60)', 'للأشخاص الذين تزيد أعمارهم عن 60 عاماً.', '[[VQp0271]] / سنة']],
     address: 'Carrer Molí del Blanquet, 24, baixos', city: 'El Vilarenc, 43820 Calafell, Tarragona', phone: 'الهاتف', email: 'البريد الإلكتروني', hoursLabel: 'ساعات العمل', map: 'موقع المركز', online: 'احجز موعدك عبر الإنترنت', onlineText: 'أكمل بياناتك في صفحة الحجز المخصصة.'
   },
 };

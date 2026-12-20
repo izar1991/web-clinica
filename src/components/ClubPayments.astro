@@ -1,0 +1,31 @@
+---
+interface Props {locale: string; index: number}
+const {locale,index} = Astro.props;
+// El precio anual y los plazos proceden del mismo catálogo protegido.
+const amounts = [
+  ['[[VQp0420]]', '[[VQp0423]]', '[[VQp0426]]'],
+  ['[[VQp0421]]', '[[VQp0424]]', '[[VQp0427]]'],
+  ['[[VQp0422]]', '[[VQp0425]]', '[[VQp0428]]'],
+];
+const [a,b,sum] = amounts[index];
+const translations: Record<string, string[]> = {
+  es: ['O en dos pagos', `${a} al firmar y ${b} al mes siguiente`, `Total en dos pagos · ${sum}`, 'Permanencia de un año'],
+  ca: ['O en dos pagaments', `${a} en signar i ${b} el mes següent`, `Total en dos pagaments · ${sum}`, 'Permanència d’un any'],
+  'en-GB': ['Or pay in two instalments', `${a} at signing and ${b} the following month`, `Total in two instalments · ${sum}`, 'One-year commitment'],
+  'de-DE': ['Oder in zwei Raten', `${a} bei Vertragsabschluss und ${b} im Folgemonat`, `Ratenzahlung gesamt · ${sum}`, 'Ein Jahr Mindestlaufzeit'],
+  'fr-FR': ['Ou en deux fois', `${a} à la signature et ${b} le mois suivant`, `Total en deux fois · ${sum}`, 'Engagement d’un an'],
+  'zh-CN': ['也可分两期支付', `签约时支付 ${a}，次月支付 ${b}`, `两期共计 ${sum}`, '合约期一年'],
+  ar: ['أو على دفعتين', `${a} عند التوقيع و${b} في الشهر التالي`, `مجموع الدفعتين · ${sum}`, 'مدة الالتزام سنة واحدة'],
+};
+const [option, schedule, total, term] = translations[locale];
+---
+<span class="club-payments" data-club-payments>
+  <span>{option}</span>
+  <span data-payment-details hidden>{schedule}<br />{total}</span>
+  <small>{term}</small>
+</span>
+<style>
+  .club-payments { display: grid; width: 100%; gap: .15rem; line-height: 1.4; font-weight: 500; text-wrap: pretty; }
+  .club-payments small { color: inherit; font-size: .85em; }
+  [data-payment-details][hidden] { display: none !important; }
+</style>
