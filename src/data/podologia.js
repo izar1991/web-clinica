@@ -212,7 +212,7 @@ export const podologyCatalog = {
         badge: 'Pack Ahorro · Deportivas y diarias',
         image: `${base}images/clinica/gimnasio-fisioterapia.webp`,
         imageAlt: 'Área clínica de fisioterapia y readaptación deportiva coordinada con podología en Calafell',
-        name: 'Plantillas Personalizadas para Deporte y Vida Diaria',
+        name: 'Plantillas ortopédicas a medida en Calafell',
         lead: 'Fabricadas exclusivamente a partir de tu estudio biomecánico con materiales técnicos adaptados a tu actividad, tu peso y tu calzado habitual.',
         items: [
           {
@@ -562,7 +562,7 @@ export const podologyCatalog = {
         badge: 'Pack Estalvi · Esportives i diàries',
         image: `${base}images/clinica/gimnasio-fisioterapia.webp`,
         imageAlt: 'Àrea de fisioteràpia i readaptació esportiva coordinada amb podologia a Calafell',
-        name: 'Plantilles Personalitzades per a Esport i Vida Diària',
+        name: 'Plantilles ortopèdiques a mida a Calafell',
         lead: 'Fabricades exclusivament a partir del teu estudi biomecànic amb materials tècnics adaptats a la teva activitat, pes i calçat.',
         items: [
           { name: 'Pack Biomecànic (Estudi + Plantilles)', format: 'Estudi complet + Plantilles a mida', badge: 'Pack Estalvi', details: 'La nostra opció més sol·licitada: combina estudi biomecànic complet i plantilles personalitzades en un pack més avantatjós.' },
