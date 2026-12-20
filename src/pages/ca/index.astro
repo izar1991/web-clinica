@@ -1,4 +1,5 @@
 ---
+import ClubPayments from '../../components/ClubPayments.astro';
 import Layout from '../../layouts/Layout.astro';
 import TeamShowcase from '../../components/TeamShowcase.astro';
 import RealReelsSection from '../../components/RealReelsSection.astro';
@@ -293,7 +294,7 @@ const journeys = patientJourneys.ca;
               <span class="club__plan-badge">General</span>
             </div>
             <h3>Club CSV General</h3>
-            <p class="club__plan-price"><strong>[[VQp0408]] / any</strong> · [[VQp0409]] / mes</p>
+            <p class="club__plan-price"><strong>[[VQp0408]] / any</strong><ClubPayments locale="ca" index={0} /></p>
             <p class="club__plan-audience">Ideal per a adults i famílies que busquen salut, prevenció i atenció completa.</p>
             <ul class="club__plan-list">
               <li>Medicina general</li><li>Infermeria</li><li>Analítica general completa</li><li>Revisió ginecològica anual</li><li>Fisioteràpia (5 sessions)</li><li>Podologia (quiropòdia)</li>
@@ -307,7 +308,7 @@ const journeys = patientJourneys.ca;
               <span class="club__plan-badge club__plan-badge--soft">Sport</span>
             </div>
             <h3>Club CSV Sport</h3>
-            <p class="club__plan-price"><strong>[[VQp0410]] / any</strong> · [[VQp0411]] / mes</p>
+            <p class="club__plan-price"><strong>[[VQp0410]] / any</strong><ClubPayments locale="ca" index={1} /></p>
             <p class="club__plan-audience">Pensat per a persones actives i esportistes que volen rendiment i recuperació.</p>
             <ul class="club__plan-list">
               <li>Medicina general</li><li>Infermeria</li><li>Analítica “Sport” completa</li><li>Fisioteràpia (10 sessions)</li><li>Podologia (quiropòdia + estudi biomecànic)</li>
@@ -321,7 +322,7 @@ const journeys = patientJourneys.ca;
               <span class="club__plan-badge club__plan-badge--warm">Sènior</span>
             </div>
             <h3>Club CSV Senior (+60)</h3>
-            <p class="club__plan-price"><strong>[[VQp0412]] / any</strong> · [[VQp0413]] / mes</p>
+            <p class="club__plan-price"><strong>[[VQp0412]] / any</strong><ClubPayments locale="ca" index={2} /></p>
             <p class="club__plan-audience">Dissenyat per a majors de 60 anys amb atenció preventiva i benestar integral.</p>
             <ul class="club__plan-list">
               <li>Medicina general</li><li>Infermeria</li><li>Analítica sènior completa</li><li>Fisioteràpia (5 sessions)</li><li>Podologia (2 quiropòdies)</li>

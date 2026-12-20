@@ -57,7 +57,7 @@
 | Dra. Cristina Pérez (`cristina-perez`) | Ginecología y obstetricia | Foto real |
 
 ## 5. Estado de salud, seguridad y cumplimiento
-- **Tarifas protegidas tras login (`/acceso/`):** 419 marcadores `[[VQpXXXX]]` · fugas públicas en euros en `src/`: **0**
+- **Tarifas protegidas tras login (`/acceso/`):** 395 marcadores `[[VQpXXXX]]` · fugas públicas en euros en `src/`: **0**
 - **Incidencias de terminología restringida:** **0**
 - **Imágenes rotas:** **0**
 - **Traducciones faltantes de profesionales:** **0**

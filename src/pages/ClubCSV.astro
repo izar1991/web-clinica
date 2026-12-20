@@ -1,4 +1,5 @@
 ---
+import ClubPayments from '../components/ClubPayments.astro';
 import Layout from '../layouts/Layout.astro';
 
 const base = (import.meta.env.BASE_URL || '/').replace(/\/?$/, '/');
@@ -11,7 +12,6 @@ const plans = [
     icon: '👤',
     featured: true,
     annual: '[[VQp0336]] / año',
-    monthly: '[[VQp0337]] / mes',
     audience: 'Ideal para adultos y familias que buscan atención médica preventiva, continuidad y servicios de salud integrales.',
     benefits: [
       'Medicina General: 12 visitas / año',
@@ -34,7 +34,6 @@ const plans = [
     icon: '⚡',
     featured: false,
     annual: '[[VQp0343]] / año',
-    monthly: '[[VQp0344]] / mes',
     audience: 'Pensado para personas activas y deportistas que quieren rendimiento, recuperación y atención preventiva orientada al movimiento.',
     benefits: [
       'Medicina General: 12 visitas / año',
@@ -60,7 +59,6 @@ const plans = [
     icon: '🌿',
     featured: false,
     annual: '[[VQp0353]] / año',
-    monthly: '[[VQp0354]] / mes',
     audience: 'Diseñado para mayores de 60 años con atención preventiva, continuidad y bienestar integral para el día a día.',
     benefits: [
       'Medicina General: 12 visitas / año',
@@ -174,7 +172,7 @@ const isUniqueValueInRow = (row: { general: string; sport: string; senior: strin
         </div>
 
         <div class="club-page__plans">
-          {plans.map((plan) => (
+          {plans.map((plan, index) => (
             <article id={plan.slug} class={`club-page__plan ${plan.featured ? 'club-page__plan--featured' : ''}`}>
               <div class="club-page__head">
                 <div class="club-page__icon" aria-hidden="true">{plan.icon}</div>
@@ -186,7 +184,7 @@ const isUniqueValueInRow = (row: { general: string; sport: string; senior: strin
               <h2>{plan.name}</h2>
               <p class="club-page__price">
                 <strong>{plan.annual}</strong>
-                <span>o {plan.monthly} · Permanencia 1 año</span>
+                <ClubPayments locale="es" index={index} />
               </p>
               <p class="club-page__audience">{plan.audience}</p>
 

@@ -22,7 +22,15 @@ function isValidApiUrl(url) {
   return false;
 }
 
+function showClubPayments(values = {}) {
+  for (const details of document.querySelectorAll('[data-payment-details]')) {
+    const cells = [...details.querySelectorAll('[data-amount]')];
+    details.hidden = cells.length !== 3 || !cells.every(el => values[el.dataset.amount]);
+  }
+}
+
 const clearPrices = () => {
+  showClubPayments();
   prices.forEach((el, i) => {
     el.textContent = originalPrices[i];
     el.style.textDecoration = 'underline';
@@ -157,6 +165,7 @@ async function render() {
 
     if (active && prices.length) {
       const values = await post('/patient/prices', { keys: prices.map((el) => el.dataset.amount) });
+      showClubPayments(values);
       for (const el of prices) {
         if (values[el.dataset.amount]) {
           el.textContent = values[el.dataset.amount];
