@@ -316,6 +316,29 @@ function createSessionCookie(user) {
   return formatCookie(SESSION_COOKIE, token, SESSION_TTL_SEC);
 }
 
+// Puerto de loopback del túnel privado al servicio de códigos en el Mac Studio.
+const waEnabled = process.env.PATIENT_WHATSAPP === 'true';
+const waCookie = '__Host-villaquet';
+async function waRequest(req, operation, body = {}) {
+  const token = parseCookies(req)[waCookie] || '';
+  if (!/^[a-zA-Z0-9_-]{0,100}$/.test(token)) throw Error('Invalid challenge');
+  return fetch('http://127.0.0.1:8118/auth/' + operation, {
+    method: 'POST', redirect: 'error', signal: AbortSignal.timeout(10000),
+    headers: {'Content-Type':'application/json', Origin:'https://www.villaquet.com',
+              Cookie: waCookie + '=' + token},
+    body: JSON.stringify(body)
+  });
+}
+
+async function patientSession(req) {
+  const existing = getSessionFromReq(req);
+  if (existing || !waEnabled || !parseCookies(req)[waCookie]) return existing;
+  const response = await waRequest(req, 'session');
+  if (response.ok && (await response.json()).level === 1)
+    return {sub:'mobile', name:'Paciente', email:'', picture:''};
+  return null;
+}
+
 const server = http.createServer(async (req, res) => {
   applyCors(req, res);
 
@@ -332,6 +355,7 @@ const server = http.createServer(async (req, res) => {
     if (req.method === 'GET' && pathname === '/health') {
       return sendJson(res, 200, {
         ok: true,
+        whatsappOtp: waEnabled,
         google: GOOGLE_ENABLED,
         emailOtp: Boolean(RESEND_API_KEY) || !IS_PROD,
         env: NODE_ENV,
@@ -438,11 +462,25 @@ const server = http.createServer(async (req, res) => {
       return sendJson(res, 403, { error: 'forbidden_origin' });
     }
 
+    if (waEnabled && ['/auth/whatsapp/request','/auth/whatsapp/verify'].includes(pathname)) {
+      const action = pathname.split('/').pop();
+      if (!checkRateLimit('mobile:' + action + ':' + getClientIp(req), 20, 900000))
+        return sendJson(res,429,{error:'Demasiados intentos.'});
+      const body = await readJsonBody(req);
+      const response = await waRequest(req,action,action === 'request' ? {phone:body.phone} : {code:body.code});
+      const result = await response.json();
+      const sessionCookie = response.headers.get('set-cookie');
+      if (!response.ok || !sessionCookie?.startsWith(waCookie + '=') ||
+          (action === 'verify' && result.level !== 1))
+        return sendJson(res,403,{error:'No se ha podido verificar el acceso. Consulta con recepción.'});
+      return sendJson(res,200,{ok:true,message:result.message},[sessionCookie]);
+    }
     if (pathname === '/auth/session') {
-      const session = getSessionFromReq(req);
+      const session = await patientSession(req);
       return sendJson(res, 200, {
         authenticated: Boolean(session),
         level: session ? 1 : 0,
+        whatsappOtp: waEnabled,
         google: GOOGLE_ENABLED,
         emailOtp: Boolean(RESEND_API_KEY) || !IS_PROD,
         user: session
@@ -536,11 +574,13 @@ const server = http.createServer(async (req, res) => {
     }
 
     if (pathname === '/auth/logout') {
-      return sendJson(res, 200, { ok: true }, [formatCookie(SESSION_COOKIE, '', 0)]);
+      if (waEnabled && parseCookies(req)[waCookie]) await waRequest(req,'logout');
+      return sendJson(res, 200, { ok: true }, [formatCookie(SESSION_COOKIE, '', 0),
+        waCookie + '=; Path=/; Max-Age=0; Secure; HttpOnly; SameSite=Lax']);
     }
 
     if (pathname === '/patient/prices') {
-      const session = getSessionFromReq(req);
+      const session = await patientSession(req);
       if (!session) {
         return sendJson(res, 401, { error: 'authentication_required' });
       }

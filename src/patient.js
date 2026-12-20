@@ -9,6 +9,9 @@ const originalPrices = prices.map((el) => el.textContent);
 const navIndicators = [...document.querySelectorAll('[data-patient-nav]')];
 const originalNavLabels = navIndicators.map((el) => el.textContent);
 
+let useMobile = false;
+let mobileEnabled = false;
+const mobileForm = byId('mobile-code');
 let pendingEmail = '';
 let pendingName = '';
 
@@ -122,7 +125,7 @@ async function render() {
       const returnLink = byId('return-price');
 
       if (active) {
-        setStatus(`Sesión activa como ${session.user.email}. Ya puedes consultar todas las tarifas de la web.`, 'success');
+        setStatus(`Sesión activa como ${session.user.email || session.user.name}. Ya puedes consultar todas las tarifas de la web.`, 'success');
         renderMemberProfile(session.user);
         if (loginBox) loginBox.hidden = true;
         if (memberBox) memberBox.hidden = false;
@@ -136,6 +139,9 @@ async function render() {
             'info'
           );
         }
+        mobileEnabled = session.whatsappOtp === true;
+        if (mobileForm) mobileForm.hidden = !mobileEnabled;
+        if (mobileEnabled) setStatus('Elige WhatsApp, correo electrónico o Google para entrar.', 'info');
         if (loginBox) loginBox.hidden = false;
         if (memberBox) memberBox.hidden = true;
         if (requestForm) requestForm.hidden = false;
@@ -181,7 +187,25 @@ if (status) {
   const changeEmailBtn = byId('change-email');
   const verifyTarget = byId('verify-email-target');
 
+  mobileForm?.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    const button = mobileForm.querySelector('button');
+    const phone = byId('mobile').value.trim();
+    button.disabled = true;
+    try {
+      const result = await post('/auth/whatsapp/request',{phone});
+      useMobile = true;
+      mobileForm.hidden = requestForm.hidden = true;
+      verifyForm.hidden = false;
+      verifyTarget.textContent = 'WhatsApp · ' + phone.slice(-3);
+      setStatus(result.message,'info');
+      byId('otp').focus();
+    } catch {
+      setStatus('No se pudo solicitar el código. Inténtalo más tarde.', 'error');
+    } finally { button.disabled = false; }
+  });
   requestForm?.addEventListener('submit', async (e) => {
+    useMobile = false;
     e.preventDefault();
     const form = e.currentTarget;
     const button = form.querySelector('button[type="submit"]');
@@ -195,6 +219,7 @@ if (status) {
       const result = await post('/auth/request', { email: pendingEmail, name: pendingName });
       setStatus(result.message || 'Código enviado. Revisa tu bandeja de entrada.', 'success');
       if (verifyTarget) verifyTarget.textContent = pendingEmail;
+      if (mobileForm) mobileForm.hidden = true;
       requestForm.hidden = true;
       if (verifyForm) verifyForm.hidden = false;
       byId('otp')?.focus();
@@ -220,7 +245,8 @@ if (status) {
     if (button) button.disabled = true;
     setStatus('Verificando código…', 'info');
     try {
-      await post('/auth/verify', { email: pendingEmail, name: pendingName, code });
+      if (useMobile) await post('/auth/whatsapp/verify',{code});
+      else await post('/auth/verify', { email: pendingEmail, name: pendingName, code });
       form.reset();
       location.replace(destination());
     } catch (err) {
@@ -236,6 +262,9 @@ if (status) {
   });
 
   changeEmailBtn?.addEventListener('click', () => {
+    useMobile = false;
+    verifyForm.reset();
+    if (mobileForm) mobileForm.hidden = !mobileEnabled;
     if (verifyForm) verifyForm.hidden = true;
     if (requestForm) requestForm.hidden = false;
     setStatus('Introduce tu correo electrónico para recibir un nuevo código de acceso.', 'info');

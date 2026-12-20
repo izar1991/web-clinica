@@ -45,6 +45,14 @@
             <span>o entra con tu correo electrónico</span>
           </div>
 
+          <form id="mobile-code" class="access__form" hidden>
+            <div class="access__field">
+              <label for="mobile">Móvil registrado en el centro</label>
+              <input id="mobile" type="tel" autocomplete="tel" name="phone" maxlength="20" required />
+            </div>
+            <button type="submit" class="btn-primary">Recibir código por WhatsApp</button>
+            <p>Acceso en pruebas para móviles autorizados. El código caduca en cinco minutos.</p>
+          </form>
           <form id="request-code" class="access__form">
             <div class="access__field">
               <label for="email">Correo electrónico</label>
@@ -76,7 +84,7 @@
 
           <form id="verify-code" class="access__form" hidden>
             <p class="access__otp-note">
-              Hemos enviado un código de 6 cifras a <strong id="verify-email-target"></strong>.
+              Introduce el código de 6 cifras para <strong id="verify-email-target"></strong>.
             </p>
             <div class="access__field">
               <label for="otp">Código de verificación (6 cifras)</label>
@@ -94,7 +102,7 @@
 
             <div class="access__form-actions">
               <button class="btn-primary" type="submit">Verificar y entrar</button>
-              <button type="button" id="change-email" class="btn-ghost">Cambiar correo</button>
+              <button type="button" id="change-email" class="btn-ghost">Cambiar método</button>
             </div>
           </form>
         </div>
