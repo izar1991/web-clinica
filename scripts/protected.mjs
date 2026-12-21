@@ -139,7 +139,7 @@ export default {
         if (campaign) {
           const locale = campaign[1] || 'es';
           const fmt = new Intl.NumberFormat(locale,{style:'currency',currency:'EUR'});
-          for (const cents of [0,5000,9400,10000,13950,15000,19000,20000]) {
+          for (const cents of [0,5000,9500,10000,14100,15000,18600,20000]) {
             const price = campaign[2]==='condiciones' ? fmt.format(cents/100) :
               new Intl.NumberFormat(locale,{style:'currency',currency:'EUR',minimumFractionDigits:cents%100?2:0}).format(cents/100);
             const literal = price.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');

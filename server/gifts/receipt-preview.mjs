@@ -10,7 +10,7 @@ const id=hash(version+'-sample-01');
 store.reserve(id,[{id:'N01',n:1},{id:'N07',n:1}],'es');
 store.bind(id,'demo');
 store.fulfill({id:'demo',mode:'payment',metadata:{order:id,campaign:version},status:'complete',
-  payment_status:'paid',livemode:false,amount_total:18950,currency:'eur',payment_intent:'pi_sample'}, Date.now());
+  payment_status:'paid',livemode:false,amount_total:19100,currency:'eur',payment_intent:'pi_sample'}, Date.now());
 const envelope=store.startMail(id);
 envelope.gifts.forEach(item=>{item.code='MUESTRA · SIN VALOR';});
 envelope.row.expires='2027-12-20';
