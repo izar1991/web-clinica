@@ -39,10 +39,13 @@ const clearPrices = () => {
 };
 
 function updateNavIndicators(user) {
+  document.documentElement.dataset.shopLogin=user?.email?'yes':'no';
+  window.dispatchEvent(new Event('shop-session'));
   navIndicators.forEach((el, i) => {
-    if (user && user.name) {
-      const firstName = user.name.split(/\s+/)[0].slice(0, 18);
-      el.textContent = firstName;
+    const link=el.closest('a');
+    if(link)link.href=user||location.pathname==='/acceso/'?'/acceso/':'/acceso/?volver='+encodeURIComponent(location.pathname);
+    if (user) {
+      el.textContent = el.dataset.account || originalNavLabels[i];
       el.dataset.authenticated = 'true';
     } else {
       el.textContent = originalNavLabels[i];
@@ -123,6 +126,8 @@ async function render() {
     updateNavIndicators(active ? session.user : null);
 
     if (status) {
+      byId('account-action').hidden=active;
+      byId('account-lead').hidden=active;
       const oauthErr = readOAuthError();
       const loginBox = byId('login-box');
       const memberBox = byId('member-links');
@@ -137,7 +142,10 @@ async function render() {
         renderMemberProfile(session.user);
         if (loginBox) loginBox.hidden = true;
         if (memberBox) memberBox.hidden = false;
-        if (returnLink) returnLink.href = destination();
+        if (returnLink) {
+          returnLink.href = destination();
+          if(destination().endsWith('/navidad/'))returnLink.textContent='Volver a mi carrito';
+        }
       } else {
         if (oauthErr) {
           setStatus(oauthErr, 'error');
@@ -283,6 +291,8 @@ if (status) {
   byId('close-session')?.addEventListener('click', async () => {
     try {
       await post('/auth/logout');
+      const {version}=await import('../server/gifts/catalogue.mjs');
+      try{sessionStorage.removeItem(version)}catch{}
       await render();
     } catch {
       setStatus('No se ha podido cerrar la sesión. Inténtalo de nuevo.', 'error');
@@ -294,5 +304,5 @@ window.addEventListener('pagehide', clearPrices);
 window.addEventListener('pageshow', render);
 document.addEventListener('visibilitychange', () => {
   if (document.hidden) clearPrices();
-  else if (prices.length) render();
+  else if (prices.length || navIndicators.length) render();
 });

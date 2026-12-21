@@ -42,12 +42,12 @@ test('solo Checkout alojado en Stripe',()=>{
 function setup(file=':memory:') {
   const secret=random(),clock={ms:timestamp};
   const store=openStore(file,secret,false,()=>clock.ms);
-  const key=random(),id=hash(key);
+  const buyer=random(),key=random(),id=hash(buyer+':'+key);
   const session={id:'cs_test_'+random(),livemode:false,mode:'payment',metadata:{order:id,campaign:version},
     currency:'eur',amount_total:52200,payment_intent:'pi_'+random(),status:'complete',payment_status:'paid',
     customer_details:{email:'test@example.invalid'}};
   const bind=()=>{store.reserve(id,input,'es');store.bind(id,session.id);};
-  return {store,key,id,session,clock,bind,secret};
+  return {store,buyer,key,id,session,clock,bind,secret};
 }
 
 test('relectura del pago y exclusión de cambios de pedido',()=>{
@@ -135,7 +135,7 @@ test('correo ES y CA con referencia, saldo nominal y validez, sin destinatarios 
 });
 
 test('HTTP local, SDK y firma real, Stripe y correo simulados, errores y reintento',async()=>{
-  const {store,key,id,session,clock}=setup(),secret=random();
+  const {store,buyer,key,id,session,clock}=setup(),secret=random();
   const sdk=new Stripe(random());
   const open={...session,status:'open',payment_status:'unpaid',url:'https://checkout.stripe.com/g/pay/example'};
   let creations=0, deliveries=0, paid=false, enabled=false;
@@ -151,7 +151,7 @@ test('HTTP local, SDK y firma real, Stripe y correo simulados, errores y reinten
   const server=createServer(handler({stripe,store,mail,secret,live:false,enabled:()=>enabled,now:()=>clock.ms}));
   await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
   const endpoint='http://127.0.0.1:'+server.address().port+'/gifts/';
-  const post=(path,b,headers={})=>fetch(endpoint+path,{method:'POST',headers:{origin:site,'content-type':'application/json',...headers},body:JSON.stringify(b)});
+  const post=(path,b,headers={})=>fetch(endpoint+path,{method:'POST',headers:{origin:site,'x-gift-buyer':buyer,'content-type':'application/json',...headers},body:JSON.stringify(b)});
   const webhook=(type,object,live=false)=>{
     const event={type,livemode:live,created:timestamp/1000,data:{object}};
     const sig=sdk.webhooks.generateTestHeaderString({payload:JSON.stringify(event),secret});
@@ -161,6 +161,8 @@ test('HTTP local, SDK y firma real, Stripe y correo simulados, errores y reinten
     const basket={key,lang:'es',items:input,terms:version};
     assert.equal((await post('checkout',basket)).status,503);
     enabled=true;
+    assert.equal((await post('checkout',basket,{'x-gift-buyer':''})).status,401);
+    assert.equal(creations,0);
     assert.equal((await post('checkout',basket,{origin:'https://example.invalid'})).status,403);
     assert.equal((await post('checkout',{...basket,terms:'old'})).status,422);
     assert.equal((await post('checkout',{...basket,items:[{id:'N10',n:1}]})).status,400);
@@ -170,6 +172,7 @@ test('HTTP local, SDK y firma real, Stripe y correo simulados, errores y reinten
     assert.equal((await webhook('checkout.session.completed',session,true)).status,400);
     assert.equal((await post('receipt',{key:random()})).status,404);
     assert.equal((await (await post('receipt',{key})).json()).status,'pending');
+    assert.equal((await post('receipt',{key},{'x-gift-buyer':random()})).status,404);
     paid=true;
     assert.equal((await webhook('checkout.session.completed',session)).status,503);
     assert.equal(store.receipt(id).sent,false);
@@ -184,4 +187,20 @@ test('HTTP local, SDK y firma real, Stripe y correo simulados, errores y reinten
     clock.ms=Date.parse('2027-01-07T00:00:00+01:00');
     assert.equal((await post('checkout',basket)).status,410);
   } finally {await new Promise(r=>server.close(r));store.close();}
+});
+
+test('El proxy rechaza la compra anónima, cabeceras inventadas y origen ajeno',async()=>{
+  const {forwardGiftRequest}=await import('./forward.mjs');
+  const server=createServer((req,res)=>forwardGiftRequest(req,res,()=>null));
+  await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
+  try{
+    for(const path of ['checkout','receipt']){
+      for(const origin of [site,'https://example.invalid']){
+        const r=await fetch('http://127.0.0.1:'+server.address().port+'/gifts/'+path,{
+          method:'POST',headers:{origin,'x-gift-buyer':random()},body:'{}'});
+        assert.equal(r.status,origin===site?401:403);
+        if(origin===site)assert.equal(r.headers.get('access-control-allow-credentials'),'true');
+      }
+    }
+  }finally{await new Promise(resolve=>server.close(resolve))}
 });

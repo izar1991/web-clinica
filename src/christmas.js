@@ -8,7 +8,9 @@ export async function init(root) {
     movie.src=movie.dataset.src;
     movie.play().catch(()=>{});
   }
-  const slot=version+lang;
+  const slot=version;
+  const loggedIn=()=>document.documentElement.dataset.shopLogin==='yes';
+  window.addEventListener('shop-session',render);
   let cart={}, key='', busy=false, open=false;
   try {
     const saved=JSON.parse(sessionStorage.getItem(slot));
@@ -35,16 +37,25 @@ export async function init(root) {
     $('[data-jump]').hidden=!sum||busy;
     $('.clear').hidden=!sum||busy;
     $('[data-purchase]').hidden=!sum||!open;
-    $('.pay').disabled=!terms.checked||busy||!sum||!open;
+    $('[data-sign-in]').hidden=loggedIn();
+    $('[data-member]').hidden=!loggedIn();
+    $('.pay').disabled=!loggedIn()||!terms.checked||busy||!sum||!open;
     terms.disabled=busy;
   }
   async function post(path,data){
-    const res=await fetch('https://acceso.villaquet.com/gifts/'+path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data),signal:AbortSignal.timeout(15000)});
+    const res=await fetch('https://acceso.villaquet.com/gifts/'+path,{method:'POST',credentials:path==='status'?'omit':'include',headers:{'Content-Type':'application/json'},body:JSON.stringify(data),signal:AbortSignal.timeout(15000)});
+    if(res.status===401){
+      document.documentElement.dataset.shopLogin='no';
+      terms.checked=false;
+      render();
+      if(path==='checkout')location.assign($('[data-sign-in]').href);
+    }
     if(!res.ok)throw Error('checkout');
     return res.json();
   }
   function save(){
     sessionStorage.setItem(slot,JSON.stringify({cart,key}));
+    window.dispatchEvent(new Event('cart-change'));
   }
   function change(){
     terms.checked=false;
@@ -63,7 +74,7 @@ export async function init(root) {
   terms.onchange=render;
   const failed=t('Compra no disponible. Consulta con recepción.','Compra no disponible. Consulta amb recepció.');
   $('.pay').onclick=async()=>{
-    if(busy||!open||!terms.checked||!lines().length)return;
+    if(!loggedIn()||busy||!open||!terms.checked||!lines().length)return;
     busy=true;render();
     status.textContent=t('Abriendo Stripe…','Obrint Stripe…');
     try{
@@ -76,6 +87,7 @@ export async function init(root) {
   };
   window.addEventListener('pageshow',e=>{if(e.persisted)location.reload()});
   const result=new URLSearchParams(location.search).get('gift');
+  if(!result&&lines().length)$('#carrito').scrollIntoView({block:'center'});
   if(result==='return'){
     busy=true;render();
     const pending=t('Pago pendiente de verificar. No repitas la compra. Consulta con recepción.','Pagament pendent de verificar. No repeteixis la compra. Consulta amb recepció.');
@@ -85,7 +97,7 @@ export async function init(root) {
       for(let i=0;i<5;i++){
         const r=await post('receipt',{key});
         if(r.status==='paid'){
-          cart={};render();
+          cart={};save();render();
           status.textContent=t('Pago confirmado. ','Pagament confirmat. ')+r.reference+' · '+(r.sent?t('Correo enviado.','Correu enviat.'):t('Correo pendiente.','Correu pendent.'));
           if(r.sent){sessionStorage.removeItem(slot);return}
         }else if(r.status!=='pending'){status.textContent=t('Consulta con recepción.','Consulta amb recepció.');return}

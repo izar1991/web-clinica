@@ -66,8 +66,11 @@ const bodyLink='https://wa.me/34877643360?text='+encodeURIComponent(t('Hola, qui
           </div>
           <p>{t('Precio final con impuestos incluidos. Sin gastos de envío.','Preu final amb impostos inclosos. Sense despeses d’enviament.')}</p>
           <div data-purchase hidden>
+            <a data-sign-in class="shop-action" href={ca?'/acceso/?volver=/ca/navidad/':'/acceso/?volver=/navidad/'}>{t('Inicia sesión o regístrate para comprar','Inicia sessió o registra’t per comprar')} →</a>
+            <div data-member hidden>
             <label><input id="terms" type="checkbox" />{t('He leído y acepto las','He llegit i accepto les')} <a href={ca?"/ca/condiciones/":"/condiciones/"} target="_blank" rel="noopener">{t('condiciones de compra','condicions de compra')}</a> {t('y he leído la','i he llegit la')} <a href="/politica-privacidad/" target="_blank" rel="noopener">{t('política de privacidad','política de privacitat')}</a>.</label>
             <button type="button" class="shop-action pay" disabled>{t('Continuar a Stripe','Continuar a Stripe')} →</button>
+            </div>
           </div>
           <p id="shop-status" role="status"></p>
           <a data-help class="help" href="tel:877643360">{t('Consultar con recepción','Consultar amb recepció')} · 877 643 360</a>
