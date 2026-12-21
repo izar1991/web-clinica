@@ -100,7 +100,7 @@
       "FIATC",
       "Occident",
       "IMQ",
-      "Mutua de Granollers",
+      "MGC Mútua",
       "Mutuacat",
       "Vivaz",
       "Línea Directa",
@@ -186,7 +186,7 @@
           "DKV",
           "ASISA",
           "FIATC",
-          "Mutua de Granollers",
+          "MGC Mútua",
           "Mutuacat",
           "Occident"
         ],
@@ -278,7 +278,7 @@
           "DKV",
           "ASISA",
           "FIATC",
-          "Mutua de Granollers",
+          "MGC Mútua",
           "Mutuacat",
           "Occident"
         ],
@@ -347,7 +347,7 @@
           "Adeslas",
           "DKV",
           "FIATC",
-          "Mutua de Granollers",
+          "MGC Mútua",
           "Mutuacat",
           "Occident"
         ],
@@ -428,7 +428,7 @@
           "DKV",
           "ASISA",
           "FIATC",
-          "Mutua de Granollers",
+          "MGC Mútua",
           "Mutuacat",
           "Occident"
         ],
@@ -672,7 +672,7 @@
         "insurers": [
           "Adeslas",
           "FIATC",
-          "Mutua de Granollers",
+          "MGC Mútua",
           "Mutuacat",
           "Occident"
         ],
@@ -761,7 +761,7 @@
           "DKV",
           "ASISA",
           "FIATC",
-          "Mutua de Granollers",
+          "MGC Mútua",
           "Mutuacat",
           "Occident"
         ],
@@ -831,7 +831,7 @@
           "Adeslas",
           "DKV",
           "ASISA",
-          "Mutua de Granollers",
+          "MGC Mútua",
           "Occident"
         ],
         "exclusions": [
@@ -1058,7 +1058,7 @@
           "Adeslas",
           "DKV",
           "FIATC",
-          "Mutua de Granollers",
+          "MGC Mútua",
           "Mutuacat",
           "Occident"
         ],
@@ -1349,7 +1349,7 @@
   "pricingProtection": {
     "enabled": true,
     "authEndpointEnvVar": "PUBLIC_PATIENT_API",
-    "protectedTokenCount": 395,
+    "protectedTokenCount": 392,
     "publicEuroFilesInSrc": []
   },
   "complianceAndHealth": {

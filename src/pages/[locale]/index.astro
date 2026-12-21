@@ -1,5 +1,5 @@
 ---
-import LocalizedPage from '../../components/LocalizedPage.astro';
+import Home from '../../components/Home.astro';
 
 export function getStaticPaths() {
   const locales = ['en-GB', 'de-DE', 'fr-FR', 'zh-CN', 'ar'];
@@ -8,4 +8,4 @@ export function getStaticPaths() {
 const { locale } = Astro.props;
 ---
 
-<LocalizedPage locale={locale} page="home" />
+<Home locale={locale} />

@@ -33,3 +33,11 @@ jobs:
 
       - name: Build Astro site
         run: npm run build
+
+      - name: Validate language catalog
+        run: npm run i18n:check
+      - name: Validate campaigns, networks and Club CSV
+        run: node --test tests/*.mjs
+
+      - name: Check shared templates in seven languages
+        run: npm run test:locales

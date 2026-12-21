@@ -1,0 +1,11 @@
+---
+import Insurance from '../../components/Insurance.astro';
+
+export function getStaticPaths() {
+  const locales = ['en-GB', 'de-DE', 'fr-FR', 'zh-CN', 'ar'];
+  return locales.map((locale) => ({ params: { locale }, props: { locale } }));
+}
+const { locale } = Astro.props;
+---
+
+<Insurance locale={locale} />

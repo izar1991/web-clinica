@@ -11,7 +11,6 @@ import { coverageContactUrl, getCoverageText } from '../i18n/coverage';
 import { contenidoEspecialidades } from '../data/especialidades';
 import { hasSpecialtyCatalog } from '../data/specialties';
 import { getLocaleContent, getLocaleSeo, getServiceContent } from '../i18n/localized';
-import { mutuas } from '../data/mutuas';
 
 const { locale, page, slug } = Astro.props;
 const content = getLocaleContent(locale);
@@ -236,67 +235,6 @@ const isUniqueValueInRow = (row: ClubDifferenceRow, value: string) => {
 
 <Layout title={pageTitle} description={pageDescription} extraJsonLd={serviceJsonLd ? [serviceJsonLd] : []}>
   <main>
-    {page === 'home' && (
-      <>
-        <section class="hero" id="inicio">
-          <div class="hero__bg"></div>
-          <div class="container hero__grid">
-            <div class="hero__content">
-              <div class="hero__content-panel">
-                <p class="hero__tag">Centre Sanitari Villaquet · Calafell</p>
-                <h1 class="hero__title">{locale === 'zh-CN' ? '您在加拉费尔值得信赖的医疗中心' : locale === 'ar' ? 'مركزك الصحي الموثوق في كالافيل' : locale === 'de-DE' ? 'Ihr vertrauenswürdiges Zentrum in Calafell' : locale === 'fr-FR' ? 'Votre centre de confiance à Calafell' : locale === 'en-GB' ? 'Your trusted centre in Calafell' : 'Tu centro de confianza en Calafell'}</h1>
-                <p class="hero__subtitle">{locale === 'zh-CN' ? '卓越而亲近的医疗服务，结合经验丰富的专业团队、先进技术和个性化护理。' : locale === 'ar' ? 'رعاية طبية متميزة وقريبة تجمع بين الخبرة والتقنية المتقدمة والعناية الشخصية.' : locale === 'de-DE' ? 'Medizinische Versorgung mit Erfahrung, moderner Technologie und persönlicher Betreuung.' : locale === 'fr-FR' ? 'Une médecine d’excellence et de proximité, avec une équipe expérimentée et une attention personnalisée.' : locale === 'en-GB' ? 'A centre of excellence and personal care, with experienced professionals and advanced technology.' : 'Un centro médico de excelencia y proximidad, con profesionales experimentados y atención personalizada.'}</p>
-                <div class="hero__cta-group">
-                  <a href={`${localeBase}reservar-cita`} class="btn btn--primary">{content.book}</a>
-                </div>
-                <div class="hero__stats" aria-label={content.home}>
-                  <div class="hero__stat"><strong><span class="nowrap">8:00–13:00</span> · <span class="nowrap">15:00–20:00</span></strong><span>{locale === 'zh-CN' ? '服务时间' : locale === 'ar' ? 'ساعات العمل' : locale === 'de-DE' ? 'Öffnungszeiten' : locale === 'fr-FR' ? 'Horaires' : locale === 'en-GB' ? 'Opening hours' : 'Horario de atención'}</span></div>
-                  <div class="hero__stat"><strong>{serviceList.length}</strong><span>{locale === 'zh-CN' ? '专科服务' : locale === 'ar' ? 'تخصصات' : locale === 'de-DE' ? 'Fachbereiche' : locale === 'fr-FR' ? 'Spécialités' : locale === 'en-GB' ? 'Specialties' : 'Especialidades'}</span></div>
-                  <div class="hero__stat"><strong>Calafell</strong><span>{locale === 'zh-CN' ? '本地医疗中心' : locale === 'ar' ? 'مركز طبي محلي' : locale === 'de-DE' ? 'Lokales Zentrum' : locale === 'fr-FR' ? 'Centre local' : locale === 'en-GB' ? 'Local centre' : 'Centro médico local'}</span></div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-        <section class="services section" id="servicios">
-          <div class="container">
-            <div class="section__header"><span class="section__tag">{content.services}</span><h2 class="section__title">{content.viewAll}</h2></div>
-            <div class="services__grid">
-                {serviceList.map((item) => <a href={`${localeBase}servicios/${item.slug}`} class="service-card service-card--link"><div class="service-card__icon" aria-hidden="true"><span class={`medical-icon-${item.slug === 'medicina-general' ? 'i-family-practice' : item.slug === 'ginecologia-obstetricia' ? 'i-womens-health' : item.slug === 'dermatologia' ? 'i-dermatology' : item.slug === 'traumatologia' ? 'i-outpatient' : item.slug === 'aparato-digestivo' ? 'i-internal-medicine' : item.slug === 'psicologia' ? 'i-mental-health' : item.slug === 'fisioterapia' ? 'i-physical-therapy' : item.slug === 'enfermeria' ? 'i-care-staff-area' : item.slug === 'estetica' ? 'i-alternative-complementary' : item.slug === 'nutricion' ? 'i-nutrition' : item.slug === 'diagnostico-por-imagen' ? 'i-radiology' : ''}`} />
-                  {item.slug === 'podologia' && <img src={`${base}images/podologia-pie.svg`} alt="" aria-hidden="true" />}
-                </div><h3>{item.title}</h3><p>{item.description}</p></a>)}
-            </div>
-          </div>
-        </section>
-        <section class="why section section--alt" id="nosotros">
-          <div class="container">
-            <div class="section__header"><span class="section__tag">{content.team}</span><h2 class="section__title">{content.whyTitle}</h2><p class="section__desc">{content.whyText}</p></div>
-            <div class="why__grid">
-              {whyItems.map(([title, text]) => <article class="why-card"><h3>{title}</h3><p>{text}</p></article>)}
-            </div>
-          </div>
-        </section>
-        <section class="team section" id="equipo">
-          <div class="container">
-            <div class="section__header"><span class="section__tag">{content.team}</span><h2 class="section__title">{content.teamTitle}</h2><p class="section__desc">{content.whyText}</p></div>
-            <div class="team__grid">{localizedProfessionals.map((professional) => <a href={`${localeBase}Equipoyservicios#${professional.id}`} class="doctor-card doctor-card--link"><div class="doctor-card__header"><div class="doctor-card__avatar"><img src={professional.image} alt={professional.nombre} width="72" height="72" loading="lazy" decoding="async" /></div><div><h3>{professional.nombre}</h3><p class="doctor-card__role">{professional.role}</p></div></div><p class="doctor-card__bio">{professional.bio}</p></a>)}</div>
-          </div>
-        </section>
-        <section class="tech section" id="tecnologia">
-          <div class="container"><div class="section__header"><span class="section__tag">{content.technology}</span><h2 class="section__title">{content.techTitle}</h2><p class="section__desc">{content.techText}</p></div><div class="tech__grid">{techItems.map(([label, text]) => <article class="tech-card"><div class="tech-card__label">{label}</div><h3>{label === techItems[0][0] ? 'CHISON QBit 7' : 'Universal Vertix'}</h3><p>{text}</p></article>)}</div></div>
-        </section>
-        <section class="mutuas section" id="mutuas">
-          <div class="container mutuas__inner"><div class="section__header"><span class="section__tag">{content.insurers}</span><h2 class="section__title">{content.insurers}</h2></div><div class="mutuas__content"><ul class="mutuas__grid" aria-label={content.insurers}>{mutuas.map((mutua) => <li class="mutua-card"><img src={`${base}images/mutuas/${mutua.file}`} alt={mutua.name} loading="lazy" /></li>)}</ul><p class="mutuas__note">{content.insurerNotice[1]}</p><a href={coverageContactUrl(localeBase)} class="btn btn--outline">{getCoverageText(locale)[0]}</a></div></div>
-        </section>
-        <section class="club section section--dark" id="club">
-          <div class="container club__wrapper"><div class="club__header"><span class="section__tag section__tag--light">{content.club}</span><h2 class="section__title section__title--light">{content.clubTitle}</h2><p>{content.clubText}</p></div><div class="club__plans">{planItems.map(([name, audience, price], index) => <article class={`club__plan ${index === 0 ? 'club__plan--featured' : ''}`}><div class="club__plan-head"><div class="club__plan-icon" aria-hidden="true">{index === 0 ? '👤' : index === 1 ? '⚡' : '🌿'}</div><span class="club__plan-badge">{name}</span></div><h3>{content.club} {name}</h3>{price && <p class="club__plan-price"><strong>{price}</strong><ClubPayments locale={locale} index={index} /></p>}<p class="club__plan-audience">{audience}</p><ul class="club__plan-list">{clubCardBenefits[index].map((benefit) => <li>{benefit}</li>)}</ul><a href={`${localeBase}ClubCSV#${index === 0 ? 'general' : index === 1 ? 'sport' : 'senior'}`} class="btn btn--light">{content.viewDetails}</a></article>)}</div><div class="club__actions"><a href={`${localeBase}ClubCSV`} class="btn btn--outline btn--outline-light">{content.viewAll}</a></div></div>
-        </section>
-        <section class="contact section" id="contacto">
-          <div class="container contact__grid"><div class="contact__info"><span class="section__tag">{content.contact}</span><h2 class="section__title">{content.appointment}</h2><div class="contact__item"><div><strong>{content.address}</strong><p>{content.address}<br />{content.city}</p></div></div><div class="contact__item"><div><strong>{content.phone}</strong><p><a href="tel:877643360">877 643 360</a></p></div></div><div class="contact__item"><div><strong>{content.email}</strong><p><a href="mailto:info@villaquet.com">info@villaquet.com</a></p></div></div><div class="contact__item"><div><strong>{content.hoursLabel}</strong><p>{content.hours}</p></div></div><div class="contact__map"><iframe title={content.map} src="https://maps.google.com/maps?q=Carrer+Mol%C3%AD+del+Blanquet+24+Calafell&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div></div><div class="contact__cta"><h3>{content.online}</h3><p>{content.onlineText}</p><div class="contact__cta-actions"><a href={`${localeBase}reservar-cita`} class="btn btn--primary">{content.book}</a><a href="tel:877643360" class="btn btn--outline">{content.call}</a></div></div></div>
-        </section>
-      </>
-    )}
-
     {page === 'services' && (
       <>
         <section class="specialties-page__hero"><div class="container"><span class="section__tag">{content.services}</span><h1 class="section__title">{content.viewAll}</h1><p class="section__desc">{content.appointmentText}</p></div></section>

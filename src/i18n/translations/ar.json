@@ -1,3 +1,35 @@
 {
-  "_meta": { "locale": "ar", "sourceHash": "", "status": "machine" }
+  "_meta": {
+    "locale": "ar",
+    "sourceHash": "17d0dfcb4aaacc3927b90f8a4989d6c8bd52cd1a9f89163d75965c308b448256",
+    "status": "machine"
+  },
+  "site.name": "Centre Sanitari Villaquet",
+  "site.medicalCenter": "مركز طبي في كالافيل",
+  "nav.home": "الرئيسية",
+  "nav.services": "الخدمات",
+  "nav.team": "الفريق المهني",
+  "nav.technology": "التقنية",
+  "nav.insurers": "شركات التأمين",
+  "nav.club": "Club CSV",
+  "nav.bookAppointment": "حجز موعد",
+  "nav.patientPortal": "بوابة المريض",
+  "search.label": "البحث في الموقع",
+  "search.placeholder": "ابحث عن التخصصات أو المهنيين أو الخدمات",
+  "footer.followUs": "تابعنا",
+  "footer.sections": "الأقسام",
+  "footer.contact": "اتصل بنا",
+  "footer.rights": "جميع الحقوق محفوظة.",
+  "appointment.request": "طلب موعد",
+  "appointment.online": "حجز عبر الإنترنت",
+  "appointment.needHelp": "هل تحتاج إلى مساعدة؟",
+  "services.specialties": "التخصصات",
+  "services.viewAll": "عرض الكل",
+  "services.viewMore": "المزيد",
+  "team.medical": "الفريق الطبي",
+  "common.contact": "اتصل بنا",
+  "common.address": "العنوان",
+  "common.phone": "الهاتف",
+  "common.email": "البريد الإلكتروني",
+  "common.hours": "ساعات العمل"
 }

@@ -1,0 +1,15 @@
+---
+import { transform } from '../../scripts/home-text.mjs';
+import unchanged from '../i18n/home/invariant.json';
+const dictionaries=import.meta.glob('../i18n/home/*.json',{eager:true,import:'default'});
+const {locale}=Astro.props;
+const dict=dictionaries['../i18n/home/'+locale+'.json'];
+const source=await Astro.slots.render('default');
+const html=transform(source,(value:string)=>{
+ if(locale==='es'||unchanged.includes(value))return value;
+ const translated=dict?.[value];
+ if(!translated) throw new Error('Falta traducción '+locale+' '+JSON.stringify(value));
+ return translated||value;
+},locale);
+---
+<Fragment set:html={html}/>

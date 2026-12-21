@@ -13,7 +13,7 @@
 - **Archivos KB a contrastar:** `01_identidad_y_legal/datos_centro_y_contacto.md`, `01_identidad_y_legal/horarios_centro.md`
 
 ## 2. Mutuas y cobertura
-- **Mutuas globales publicadas (13):** Adeslas, DKV, ASISA, FIATC, Occident, IMQ, Mutua de Granollers, Mutuacat, Vivaz, Línea Directa, Alan, Globality, Afemefa
+- **Mutuas globales publicadas (13):** Adeslas, DKV, ASISA, FIATC, Occident, IMQ, MGC Mútua, Mutuacat, Vivaz, Línea Directa, Alan, Globality, Afemefa
 - **Exclusión universal:** No se atiende el colectivo **ISFAS** en ninguna mutua.
 - **Servicios privados (sin mutuas):** Tratamientos Estéticos, Nutrición y Obesidad, Fertilidad (NatuVitro).
 - **Archivos KB a contrastar:** `04_mutuas_y_tarifas/mutuas/00_indice_mutuas.md` y `04_mutuas_y_tarifas/club_csv.md`.
@@ -57,7 +57,7 @@
 | Dra. Cristina Pérez (`cristina-perez`) | Ginecología y obstetricia | Foto real |
 
 ## 5. Estado de salud, seguridad y cumplimiento
-- **Tarifas protegidas tras login (`/acceso/`):** 395 marcadores `[[VQpXXXX]]` · fugas públicas en euros en `src/`: **0**
+- **Tarifas protegidas tras login (`/acceso/`):** 392 marcadores `[[VQpXXXX]]` · fugas públicas en euros en `src/`: **0**
 - **Incidencias de terminología restringida:** **0**
 - **Imágenes rotas:** **0**
 - **Traducciones faltantes de profesionales:** **0**

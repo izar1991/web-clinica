@@ -1,0 +1,14 @@
+<script>
+ import {alanActive,alanUntil} from '../data/networks.mjs';
+ let timer:number;
+ function refresh(){
+   clearTimeout(timer);
+   const now=Date.now(), active=alanActive(now);
+   document.querySelectorAll<HTMLElement>('[data-alan]').forEach(node=>node.hidden=(node.dataset.alan==='active')!==active);
+   if(active)timer=window.setTimeout(refresh,Math.min(alanUntil-now,2147483647));
+ }
+ refresh();
+ window.addEventListener('pageshow',refresh);
+ document.addEventListener('visibilitychange',refresh);
+</script>
+<style is:global>[data-alan][hidden]{display:none!important}</style>

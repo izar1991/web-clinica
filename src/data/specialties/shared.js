@@ -5,7 +5,7 @@ export const INSURERS = {
   dkv: { name: 'DKV', file: 'dkv-seguro-salud.png' },
   asisa: { name: 'ASISA', file: 'asisa-seguro-salud.png' },
   fiatc: { name: 'FIATC', file: 'fiatc-seguro-salud.svg' },
-  mgc: { name: 'Mutua de Granollers', file: 'mutua-granollers-mgc.webp' },
+  mgc: { name: 'MGC Mútua', file: 'mgc-mutua.webp' },
   mutuacat: { name: 'Mutuacat', file: 'mutuacat-seguro-salud.webp' },
   occident: { name: 'Occident', file: 'occident-seguro-salud.png' },
 };

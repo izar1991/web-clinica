@@ -47,6 +47,12 @@ jobs:
           PUBLIC_PATIENT_API: ${{ vars.PUBLIC_PATIENT_API }}
         run: npm run build
 
+      - name: Validate shared templates before publication
+        run: |
+          npm run i18n:check
+          node --test tests/*.mjs
+          npm run test:locales
+
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:

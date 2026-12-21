@@ -1,0 +1,60 @@
+---
+import Layout from '../layouts/Layout.astro';
+import AlanDates from './AlanDates.astro';
+import {networks,services} from '../data/networks.mjs';
+import {insurance} from '../i18n/insurance.mjs';
+import {coverageContactUrl,getCoverageText} from '../i18n/coverage.js';
+import {getServiceContent} from '../i18n/localized.js';
+const {locale}=Astro.props;
+const base=locale==='es'?'/':'/'+locale+'/';
+const t=insurance[locale];
+const label=(code:string)=>locale==='ca'?({m:'Medicina general',n:'Infermeria',d:'Dermatologia',g:'Ginecologia i obstetrícia',f:'Fisioteràpia',y:'Psicologia',p:'Podologia',r:'Diagnòstic per la imatge',x:'Aparell digestiu',t:'Traumatologia'})[code]:getServiceContent(locale,services[code]).title;
+---
+<Layout title={t[0]+' · Calafell | Villaquet'} description={t[1]}>
+<main class="network">
+  <h1>{t[0]}</h1>
+  <p>{t[1]}</p>
+  <label>{t[8]}<input id="insurance-search" type="search" autocomplete="off"/></label>
+  <p role="status" hidden id="no-insurance">{t[9]}</p>
+  <div class="plans">
+    {networks.map(n=><article id={n.id}>
+      <h2>{n.name}</h2>
+      {n.aliases&&<p data-brands>{n.aliases.join(' · ')}</p>}
+      {n.id==='dkv'&&<>
+        <p data-alan="active" hidden><strong>{t[5]}</strong></p>
+        <p data-alan="past" hidden><strong>{t[6]}</strong></p>
+        <p>{t[7]}</p>
+      </>}
+      {n.id==='allianz'&&<p>{t[4]}</p>}
+      <ul>{[...n.services].map(code=><li><a href={base+'servicios/'+services[code]+'/'}>{label(code)}</a>{n.authorization?.includes(code)&&<small> · {t[2]}</small>}</li>)}</ul>
+      {n.conditional&&<p>{t[3]}</p>}
+    </article>)}
+  </div>
+  <a class="btn btn--primary" href={coverageContactUrl(base)}>{getCoverageText(locale)[0]}</a>
+</main>
+<AlanDates/>
+<script>
+ const search=document.querySelector<HTMLInputElement>('#insurance-search')!;
+ const cards=[...document.querySelectorAll<HTMLElement>('.plans article')];
+ const normalize=(text:string)=>text.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().trim();
+ search.oninput=()=>{
+   for(const card of cards){
+     const names=[...card.querySelectorAll('h2,li a,[data-brands],[data-alan]:not([hidden])')];
+     card.hidden=!names.some(n=>normalize(n.textContent).split(/[^\p{L}\p{N}]+/u).some((_,i,words)=>words.slice(i).join(' ').startsWith(normalize(search.value))));
+   }
+   document.getElementById('no-insurance')!.hidden=cards.some(c=>!c.hidden);
+ };
+</script>
+</Layout>
+<style>
+.network{max-width:1080px;padding:3rem 1rem;margin:auto;color:#164238;line-height:1.55;overflow-wrap:anywhere}
+.network h1{font-size:clamp(2rem,4vw,3rem)}
+.network p{margin-block:1rem}
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,390px),1fr));gap:1rem;margin-block:2rem}
+.plans article{scroll-margin-top:135px;padding:1.5rem;background:#f3f8f6;border-radius:20px}
+.plans article:target{outline:3px solid #237264}
+.plans a{color:#145857;text-decoration:underline}
+.plans ul{padding-inline-start:1rem;list-style:disc}
+.plans li{margin-block:.35rem}
+.network input{display:block;width:100%;font:inherit;border:1px solid #47736b;border-radius:12px;padding:.7rem}
+</style>
