@@ -1,0 +1,38 @@
+---
+const {locale} = Astro.props;
+const copy: Record<string,string[]> = {
+  es:['Disfruta de las ventajas de Club CSV','Desde {price} al mes','Equivalente con pago anual','al año','Compara los planes','12 visitas de medicina general y 12 de enfermería al año en todos los planes.'],
+  ca:['Gaudeix dels avantatges del Club CSV','Des de {price} al mes','Equivalent amb pagament anual',"l’any",'Compara els plans',"12 visites de medicina general i 12 d’infermeria l’any en tots els plans."],
+  'en-GB':['Enjoy the benefits of Club CSV','From {price} a month','Equivalent when paid annually','a year','Compare plans','Every plan includes 12 GP visits and 12 nursing visits a year.'],
+  'de-DE':['Die Vorteile des Club CSV genießen','Ab {price} im Monat','Umgerechnet bei jährlicher Zahlung','pro Jahr','Tarife vergleichen','Alle Tarife umfassen jährlich 12 Hausarztbesuche und 12 Pflegetermine.'],
+  'fr-FR':['Profitez des avantages du Club CSV','Dès {price} par mois','Équivalent avec paiement annuel','par an','Comparer les formules','Toutes les formules incluent 12 consultations de médecine générale et 12 soins infirmiers par an.'],
+  'zh-CN':['尽享 Club CSV 会员权益','每月低至 {price}','按年缴费折算','每年','比较会员方案','所有方案每年均含 12 次全科门诊和 12 次护理服务。'],
+  ar:['استمتع بمزايا Club CSV','ابتداءً من {price} شهريًا','ما يعادل التكلفة الشهرية عند الدفع السنوي','سنويًا','قارن الخطط','تشمل كل خطة 12 زيارة للطب العام و12 زيارة للتمريض سنويًا.']
+};
+const [title,from,equivalent,year,compare,benefits]=copy[locale];
+// Tarifas anuales en pago único. La equivalencia mensual no es una opción de cobro.
+const plans = [{name:'General · Senior (60+)',annual:399},{name:'Sport',annual:469}];
+const money=(value:number)=>new Intl.NumberFormat(locale,{style:'currency',currency:'EUR',minimumFractionDigits:0,maximumFractionDigits:2}).format(value);
+const monthly=money(Math.min(...plans.map(p=>p.annual))/12);
+const href=(locale==='es'?'':'/'+locale)+'/ClubCSV/';
+---
+<a class="club-comparison" href={href}>
+  <div>
+    <h2>{title}</h2>
+    <span>{benefits}</span>
+  </div>
+  <div>
+    <strong>{from.replace('{price}',monthly)}</strong>
+    <small>{equivalent}</small>
+    {plans.map(plan=><div><bdi>{plan.name}</bdi> · <bdi>{money(plan.annual)}</bdi> {year}</div>)}
+  </div>
+  <span class="cta">{compare} <span aria-hidden="true">{locale==='ar'?'←':'→'}</span></span>
+</a>
+<style>
+.club-comparison{display:grid;grid-template-columns:1.25fr 1fr auto;align-items:center;gap:1.5rem;margin-block:1.4rem;padding:1.5rem;border-radius:20px;background:#104c46;color:white;text-decoration:none}
+.club-comparison h2,.club-comparison strong{display:block;color:white;font-size:1.35rem;line-height:1.25;margin:0 0 .4rem}
+.club-comparison small{display:block;color:#ceeee5;margin-bottom:.3rem}
+.cta{background:#fff;color:#104c46;border-radius:2rem;padding:.75rem 1rem;font-weight:700;text-align:center}
+.club-comparison:is(:hover,:focus-visible) .cta{background:#d7f6eb;text-decoration:underline}
+@media(max-width:900px){.club-comparison{grid-template-columns:1fr;gap:.8rem;padding:1.1rem}}
+</style>

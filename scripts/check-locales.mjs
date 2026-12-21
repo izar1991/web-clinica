@@ -71,6 +71,16 @@ try {
         copies:items.map(n=>[...n.childNodes].filter(c=>c.nodeType===3).map(c=>c.textContent).join('').trim())
       };
     });
+    if(path==='/mutuas/'){
+      await page.goto('https://clinic.invalid'+url+'#dkv');
+      const offer=page.locator('#dkv .club-link');
+      await offer.waitFor({state:'visible',timeout:4000});
+      if(!await page.locator('#dkv:target').count()||await offer.getAttribute('href')!==prefix(lang)+'/ClubCSV/'||
+         !await offer.locator('strong').textContent()||await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth))
+        errors.push(id+' enlace de DKV a Club CSV');
+      await offer.click({timeout:4000});
+      if(new URL(page.url()).pathname!==prefix(lang)+'/ClubCSV/')errors.push(id+' destino Club CSV');
+    }
     count++;
     if(data.lang!==lang||data.dir!==(lang==='ar'?'rtl':'ltr')||!data.title||!data.main||data.overflow)errors.push(id+' idioma, dirección, h1, título o desbordamiento '+JSON.stringify([data.lang,data.dir,data.main,data.overflow]));
     if(lang==='es'){reference=data;continue}
