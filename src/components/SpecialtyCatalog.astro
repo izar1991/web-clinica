@@ -1,4 +1,5 @@
 ---
+import InsurerLogo from './InsurerLogo.astro';
 import { getSpecialtyCatalog } from '../data/specialties';
 import RealReelsSection from './RealReelsSection.astro';
 
@@ -340,12 +341,7 @@ const heroLayout = heroDocs.length >= 3 ? 'trio' : heroDocs.length === 2 ? 'dual
           <ul class="mutuas__grid spec-insurers__grid" aria-label={catalog.insurersTitle}>
             {catalog.insurers.map((mutua) => (
               <li class="mutua-card">
-                <img
-                  src={`${base}images/mutuas/${mutua.file}`}
-                  alt={mutua.name}
-                  loading="lazy"
-                  decoding="async"
-                />
+                <InsurerLogo {locale} file={mutua.file} variant="specialty" />
               </li>
             ))}
           </ul>

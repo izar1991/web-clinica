@@ -136,6 +136,21 @@ export default {
         // Only the exact public gift prices on the campaign and terms pages.
         const campaign = /^(?:(ca|en-GB|de-DE|fr-FR|zh-CN|ar)\/)?(condiciones|navidad)\/index\.html$/.exec(file);
         let checked = html;
+        // Solo la comparativa pública del Club en Mutuas. Los demás precios siguen protegidos.
+        const coverage = /^(?:(ca|en-GB|de-DE|fr-FR|zh-CN|ar)\/)?mutuas\/index\.html$/.exec(file);
+        if (coverage) {
+          const fmt = new Intl.NumberFormat(coverage[1] || 'es', {style:'currency',currency:'EUR',minimumFractionDigits:0,maximumFractionDigits:2});
+          checked = html.replace(/<a [^>]*class="club-comparison"[^>]*>[^]*?<\/a>/, block => {
+            for (const price of [399/12,399,469]) {
+              const formatted = fmt.format(price);
+              const pos = block.indexOf(formatted);
+              if (pos < 0 || /[0-9.,]/.test(block[pos-1]) || /[0-9]/.test(block[pos+formatted.length]))
+                throw Error('Precio de Club CSV incorrecto en '+file);
+              block = block.replace(formatted, '');
+            }
+            return block;
+          });
+        }
         if (campaign) {
           const locale = campaign[1] || 'es';
           const fmt = new Intl.NumberFormat(locale,{style:'currency',currency:'EUR'});

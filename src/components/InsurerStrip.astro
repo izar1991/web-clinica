@@ -1,20 +1,16 @@
 ---
+import InsurerLogo from './InsurerLogo.astro';
 import AlanDates from './AlanDates.astro';
-import {brands} from '../data/networks.mjs';
-import {mutuas} from '../data/mutuas';
+import {coveragePath,logos} from '../data/insurerLogos';
 import {insurance} from '../i18n/insurance.mjs';
 const {locale}=Astro.props;
-const url=(locale==='es'?'/':'/'+locale+'/')+'mutuas/';
+const url=coveragePath(locale);
 ---
 <section id="mutuas" class="insurance-strip" data-translated>
   <div class="container">
     <a class="all" href={url}>{insurance[locale][0]} →</a>
     <div class="logos">
-    {brands.map(n=>{
-      const file=mutuas.find(m=>m.name.toLowerCase()===n.name.toLowerCase()||(m.name==='Línea Directa'&&n.name==='Línea Directa Salud'))?.file;
-      if(!file&&!['MGC Mútua','Allianz Partners'].includes(n.name))return null;
-      return <a data-alan={n.name==='Alan'?'active':undefined} hidden={n.name==='Alan'} href={url+'#'+n.id}>{file?<img alt={n.name} src={'/images/mutuas/'+file} />:n.name}</a>
-    })}
+    {logos.map(brand=><InsurerLogo {locale} {brand} variant="strip" />)}
     </div>
   </div>
 </section><AlanDates />
@@ -23,8 +19,6 @@ const url=(locale==='es'?'/':'/'+locale+'/')+'mutuas/';
 .container,.logos{display:flex;align-items:center;gap:1rem}
 .all{font-weight:650;color:#105858;flex:0 0 170px}
 .logos{flex:1;min-width:0;justify-content:space-between;overflow:auto;scroll-snap-type:x proximity}
-.logos a{min-width:85px;min-height:48px;display:grid;place-items:center;scroll-snap-align:start;text-align:center;color:#124572;font-size:14px;line-height:1.08;font-weight:bold}
-.logos img{width:90px;height:40px;object-fit:contain}
 @media(max-width:980px){.container{display:block}.all{display:inline-block;margin-bottom:6px}}
 </style>
 <style>
@@ -32,8 +26,5 @@ const url=(locale==='es'?'/':'/'+locale+'/')+'mutuas/';
   .insurance-strip .container{max-width:1510px;width:97%;padding-inline:.5rem}
   .insurance-strip .all{flex-basis:190px}
   .insurance-strip .logos{gap:.44vw}
-  .insurance-strip .logos a{min-width:0;flex:1;font-size:12px}
-  .insurance-strip .logos img{max-width:100%;height:44px}
-  .insurance-strip .logos img[alt="MGC Mútua"]{height:56px}
 }
 </style>

@@ -1,4 +1,7 @@
 ---
+import ClubComparison from './ClubComparison.astro';
+import InsurerLogo from './InsurerLogo.astro';
+import {logos} from '../data/insurerLogos';
 import Layout from '../layouts/Layout.astro';
 import AlanDates from './AlanDates.astro';
 import {networks,services} from '../data/networks.mjs';
@@ -14,11 +17,19 @@ const label=(code:string)=>locale==='ca'?({m:'Medicina general',n:'Infermeria',d
 <main class="network">
   <h1>{t[0]}</h1>
   <p>{t[1]}</p>
+  <ClubComparison {locale} />
+  <a hidden class="club-link" href={base+'ClubCSV/'}>Club CSV · </a>
   <label>{t[8]}<input id="insurance-search" type="search" autocomplete="off"/></label>
   <p role="status" hidden id="no-insurance">{t[9]}</p>
   <div class="plans">
     {networks.map(n=><article id={n.id}>
-      <h2>{n.name}</h2>
+      <header class="plan-title">
+        {logos.filter(b=>b.id===n.id && b.name===n.name && b.file).map(brand=><InsurerLogo {locale} {brand} variant="primary" />)}
+        <h2>{n.name}</h2>
+      </header>
+      {logos.some(b=>b.id===n.id && b.name!==n.name) && <div class="partners">
+        {logos.filter(b=>b.id===n.id && b.name!==n.name).map(brand=><InsurerLogo {locale} {brand} variant="partner" />)}
+      </div>}
       {n.aliases&&<p data-brands>{n.aliases.join(' · ')}</p>}
       {n.id==='dkv'&&<>
         <p data-alan="active" hidden><strong>{t[5]}</strong></p>
@@ -37,6 +48,24 @@ const label=(code:string)=>locale==='ca'?({m:'Medicina general',n:'Infermeria',d
  const search=document.querySelector<HTMLInputElement>('#insurance-search')!;
  const cards=[...document.querySelectorAll<HTMLElement>('.plans article')];
  const normalize=(text:string)=>text.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().trim();
+ const offer=document.querySelector<HTMLAnchorElement>('.club-link')!;
+ for (const part of document.querySelectorAll('.club-comparison strong,.club-comparison small,.club-comparison .cta')){
+   offer.append(part.cloneNode(true));
+ }
+ function revealTarget(){
+   offer.hidden=true;
+   const target=cards.find(card=>'#'+card.id===location.hash);
+   if(!target) return;
+   if(target.hidden){
+     search.value='';
+     search.dispatchEvent(new Event('input'));
+   }
+   target.querySelector('.plan-title')!.after(offer);
+   offer.hidden=false;
+   target.scrollIntoView({block:'start',behavior:'instant'});
+ }
+ window.addEventListener('hashchange',revealTarget);
+ window.addEventListener('pageshow',revealTarget);
  search.oninput=()=>{
    for(const card of cards){
      const names=[...card.querySelectorAll('h2,li a,[data-brands],[data-alan]:not([hidden])')];
@@ -51,9 +80,15 @@ const label=(code:string)=>locale==='ca'?({m:'Medicina general',n:'Infermeria',d
 .network h1{font-size:clamp(2rem,4vw,3rem)}
 .network p{margin-block:1rem}
 .plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,390px),1fr));gap:1rem;margin-block:2rem}
-.plans article{scroll-margin-top:135px;padding:1.5rem;background:#f3f8f6;border-radius:20px}
+.plans article{scroll-margin-top:12px;padding:1.5rem;background:#f3f8f6;border-radius:20px}
 .plans article:target{outline:3px solid #237264}
-.plans a{color:#145857;text-decoration:underline}
+.plan-title{display:flex;align-items:center;flex-wrap:wrap;gap:.8rem;margin-bottom:.75rem}
+.plan-title h2{margin:0}
+.partners{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,108px),1fr));gap:.5rem}
+.club-link:not([hidden]){display:block;color:#104c46;background:#dfefe8;border-radius:12px;padding:.7rem 1rem;margin-block:.8rem}
+.club-link :global(small),.club-link :global(.cta){display:block}
+.club-link :global(.cta){text-decoration:underline;font-weight:700}
+.plans li a{color:#145857;text-decoration:underline}
 .plans ul{padding-inline-start:1rem;list-style:disc}
 .plans li{margin-block:.35rem}
 .network input{display:block;width:100%;font:inherit;border:1px solid #47736b;border-radius:12px;padding:.7rem}
