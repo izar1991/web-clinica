@@ -1,4 +1,4 @@
-export const version = 'VQ26-20261220-2';
+export const version = 'VQ26-20261221-1';
 export const opens = Date.parse('2026-12-18T00:00:00+01:00');
 export const closes = Date.parse('2027-01-07T00:00:00+01:00');
 export const active = time => time >= opens && time < closes;
@@ -7,9 +7,9 @@ export const active = time => time >= opens && time < closes;
 export const goods = Object.freeze([
   { id: 'N01', face: 5000, discount: 0, service: true, es: 'Limpieza facial', ca: 'Neteja facial' },
   { id: 'N05', face: 5000, discount: 0 },
-  { id: 'N06', face: 10000, discount: 6 },
-  { id: 'N07', face: 15000, discount: 7 },
-  { id: 'N08', face: 20000, discount: 5 },
+  { id: 'N06', face: 10000, discount: 5 },
+  { id: 'N07', face: 15000, discount: 6 },
+  { id: 'N08', face: 20000, discount: 7 },
 ].map(row => Object.freeze({
   ...row, price: row.face - Math.round(row.face * row.discount / 100),
 })));

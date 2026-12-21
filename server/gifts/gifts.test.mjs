@@ -23,14 +23,14 @@ test('campaña en hora de Calafell, caducidad por mes natural',()=>{
   assert.equal(validUntil(Date.parse('2028-02-29T10:00:00Z')),'2029-02-28');
 });
 test('precios y exclusiones, sin importes del navegador',()=>{
-  assert.deepEqual(quote(input).map(p=>p.price),[5000,5000,9400,13950,19000]);
+  assert.deepEqual(quote(input).map(p=>p.price),[5000,5000,9500,14100,18600]);
   assert.deepEqual(quote(input).map(p=>p.face),[5000,5000,10000,15000,20000]);
-  assert.deepEqual(quote(input).map(p=>p.discount),[0,0,6,7,5]);
-  assert.equal(total(quote(input)),52350);
+  assert.deepEqual(quote(input).map(p=>p.discount),[0,0,5,6,7]);
+  assert.equal(total(quote(input)),52200);
   for(const n of [0,-1,'1',NaN,1.5,10,1e15]) assert.throws(()=>quote([{id:'N01',n}]));
   for(const id of ['N03','N04','N09','N10','N11','N12','N13','__proto__'])assert.throws(()=>quote([{id,n:1}]));
   for(const items of [[],[input[0],input[0]],null,[null],[{...input[0],price:1}]])assert.throws(()=>quote(items));
-  assert.equal(total(quote([{id:'N07',n:3}])),41850);
+  assert.equal(total(quote([{id:'N07',n:3}])),42300);
 });
 test('solo Checkout alojado en Stripe',()=>{
   assert(checkoutURL("https://checkout.stripe.com/c/pay/abc"));
@@ -44,7 +44,7 @@ function setup(file=':memory:') {
   const store=openStore(file,secret,false,()=>clock.ms);
   const key=random(),id=hash(key);
   const session={id:'cs_test_'+random(),livemode:false,mode:'payment',metadata:{order:id,campaign:version},
-    currency:'eur',amount_total:52350,payment_intent:'pi_'+random(),status:'complete',payment_status:'paid',
+    currency:'eur',amount_total:52200,payment_intent:'pi_'+random(),status:'complete',payment_status:'paid',
     customer_details:{email:'test@example.invalid'}};
   const bind=()=>{store.reserve(id,input,'es');store.bind(id,session.id);};
   return {store,key,id,session,clock,bind,secret};
@@ -119,7 +119,7 @@ test('correo ES y CA con referencia, saldo nominal y validez, sin destinatarios 
     e.row.lang=lang;
     const m=message(e);
     assert(m.html.includes('20/12/2027'));
-    assert(m.text.includes('139,50') && m.text.includes('523,50'));
+    assert(m.text.includes('141') && m.text.includes('522'));
     assert(m.html.includes(lang==='ca'?'Neteja':'Limpieza'));
     assert(e.gifts.every(g=>m.html.includes(g.code)));
   }
@@ -142,7 +142,7 @@ test('HTTP local, SDK y firma real, Stripe y correo simulados, errores y reinten
   const stripe={webhooks:sdk.webhooks,checkout:{sessions:{
     create:async(params,options)=>{
       assert.deepEqual(params.allowed_payment_method_types,["card"]);assert(!("payment_method_types" in params));
-      creations++;assert.equal(params.line_items.length,5);assert.equal(params.line_items[3].price_data.unit_amount,13950);
+      creations++;assert.equal(params.line_items.length,5);assert.equal(params.line_items[3].price_data.unit_amount,14100);
       assert.equal(options.idempotencyKey,'vq26-'+id);assert(!params.success_url.includes(key));return open;
     },
     retrieve:async sid=>{assert.equal(sid,session.id);return paid?session:open;},
