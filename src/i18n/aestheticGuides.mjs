@@ -100,3 +100,14 @@ export const copy = {
  ['ميزوثيرابي الجسم','حقن دقيقة في منطقة محددة. يقيّم الفريق المنطقة ويقدم عرض سعر فرديًا.'],
  ['إزالة الشعر بالليزر','نراعي نوع البشرة وكثافة الشعر. اسأل عن أسعار المناطق والباقات.']]]
 };
+
+// Additional facial services are separate sessions, never bundled with a cleanse or peel.
+export const sessionNotes = {
+ es:['Sesión individual de radiofrecuencia facial bipolar. Pregunta por la valoración previa o el bono de tres sesiones.','Sesión individual de microneedling facial. El facial combinado con Dermapen tiene una tarifa diferente.'],
+ ca:['Sessió individual de radiofreqüència facial bipolar. Pregunta per la valoració prèvia o el bo de tres sessions.','Sessió individual de microneedling facial. El facial combinat amb Dermapen té una tarifa diferent.'],
+ 'en-GB':['A single session of bipolar facial radiofrequency. Ask about the initial assessment or a three-session pack.','One facial microneedling session. A facial combined with Dermapen is priced separately.'],
+ 'fr-FR':['Séance individuelle de radiofréquence bipolaire du visage. Renseignez-vous sur le bilan ou le forfait de trois séances.','Une séance de microneedling du visage. Le soin du visage associé au Dermapen a un tarif différent.'],
+ 'de-DE':['Einzelbehandlung mit bipolarer Radiofrequenz im Gesicht. Fragen Sie nach der Beratung oder dem Paket mit drei Sitzungen.','Eine Sitzung Microneedling im Gesicht. Für die kombinierte Gesichtsbehandlung mit Dermapen gilt ein anderer Preis.'],
+ 'zh-CN':['面部双极射频单次护理。可咨询初次评估或三次套餐。','单次面部微针护理。面部护理与 Dermapen 组合项目另有定价。'],
+ ar:['جلسة واحدة للترددات الراديوية ثنائية القطب للوجه. اسأل عن التقييم المسبق أو باقة ثلاث جلسات.','جلسة واحدة للوخز بالإبر الدقيقة للوجه. تختلف تعرفة العناية بالوجه مع ديرمابن.']
+};

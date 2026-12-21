@@ -1,13 +1,21 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import AestheticLinks from './AestheticLinks.astro';
-import {copy,slugs} from '../i18n/aestheticGuides.mjs';
+import {copy,slugs,sessionNotes} from '../i18n/aestheticGuides.mjs';
 const {locale,guide}=Astro.props;
 const parent=(locale==='es'?'/':'/'+locale+'/')+'servicios/estetica/';
 const [team,cta,message,acne,radio,...services]=copy[locale];
 const index=slugs.indexOf(guide);
 const [name,description,...cards]=services[index];
-const url='https://wa.me/34877643360?text='+encodeURIComponent(message+' · '+name);
+const contact=(service:string)=>'https://wa.me/34877643360?text='+encodeURIComponent(message+' · '+service);
+const anchors = {
+ 'tratamientos-corporales':['maderoterapia',null,'depilacion-laser'],
+ 'peeling-quimico':[null,'biorepeel',null],
+}[guide] ?? [];
+const related = [
+ {id:'radiofrecuencia-facial',title:radio,price:'[[VQp0099]]',note:sessionNotes[locale][0]},
+ {id:'dermapen',title:'Dermapen',price:'[[VQp0102]]',note:sessionNotes[locale][1]},
+];
 const canonical='https://www.villaquet.com'+parent+guide+'/';
 const schema=[
  {'@context':'https://schema.org','@type':'Service',name,description,url:canonical,provider:{'@id':'https://www.villaquet.com/#medical-business'},areaServed:'Calafell'},
@@ -28,11 +36,28 @@ const prices=[
    <div class="opening"><div>
      <h1>{name}</h1><p>{description}</p>
      {prices[index].map(([label,amount])=><p><strong>{label} · <bdi dir="ltr">{amount}</bdi></strong></p>)}
-     <a class="action" href={url} rel="noreferrer">{cta} · WhatsApp</a>
+     <a class="action" href={contact(name)} rel="noreferrer">{cta} · WhatsApp</a>
      <p><a href="tel:+34877643360"><bdi>877 643 360</bdi></a> · Carrer Molí del Blanquet, 24, Calafell</p>
    </div><img src="/images/servicios/estetica/enfermera-iliane-casanova-ramos.jpeg" alt="Iliane Casanova Ramos" width="360" height="400" /></div>
-   <div class="cards">{cards.map(([heading,body])=><section><h2>{heading}</h2><p>{body}</p></section>)}</div>
-   {index!==2 && <a href={parent}>{radio} · [[VQp0099]] · Dermapen · [[VQp0102]]</a>}
+   <div class="cards">
+     {cards.map(([heading,body],i)=>
+       <section id={anchors[i]}>
+         <h2>{heading}</h2><p>{body}</p>
+         {anchors[i] && <a href={contact(heading)} rel="noreferrer">{cta} · WhatsApp</a>}
+       </section>
+     )}
+   </div>
+   {guide!=='tratamientos-corporales' && <div class="cards related">
+     {related.map(({id,title,price,note})=>
+       <section id={id}>
+         <h2>{title}</h2>
+         <strong><bdi dir="ltr">{price}</bdi></strong>
+         <p>{note}</p>
+         <a href={contact(title)} rel="noreferrer">{cta} · WhatsApp</a>
+       </section>
+     )}
+   </div>}
+   <a href={parent}>{team} →</a>
    <AestheticLinks locale={locale} current={guide}/>
  </main>
 </Layout>
@@ -46,8 +71,14 @@ const prices=[
 .guide img{width:100%;height:auto;max-height:380px;object-fit:cover;object-position:center 25%;border-radius:24px}
 .cards{grid-template-columns:repeat(3,1fr);align-items:stretch;gap:1rem}
 .cards section{background:#edf6f5;padding:1.4rem;border-radius:20px}
+.cards.related{grid-template-columns:repeat(2,1fr)}
+.cards.related section{background:white;border:1px solid #c5e0dc}
+.cards section[id]{scroll-margin-top:10rem;display:flex;flex-direction:column}
+.cards section:target{outline:2px solid #086467}
+.cards section a{margin-top:auto;display:inline-flex;align-items:center;min-height:44px;font-weight:600}
+.cards strong{font-size:1.55rem;margin-top:.5rem}
 .cards h2{font-size:1.35rem}
 .guide a{color:#086467;text-decoration:underline}
 .guide .action{display:inline-block;background:#086467;color:white;border-radius:24px;padding:.9rem 1.2rem;text-decoration:none}
-@media(max-width:720px){.opening,.cards{grid-template-columns:1fr}}
+@media(max-width:720px){.opening,.cards,.cards.related{grid-template-columns:1fr}}
 </style>
