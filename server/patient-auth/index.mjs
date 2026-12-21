@@ -341,7 +341,7 @@ async function patientSession(req) {
 
 
 // Solo se admiten las cuatro rutas de la tienda. Nunca se reenvían cookies ni datos de sesión.
-function forwardGiftRequest(req, res) {
+function forwardGiftRequest(req, res, buyerFor) {
   const paths=['/gifts/checkout','/gifts/receipt','/gifts/status','/gifts/webhook'];
   if (!paths.includes(req.url)) return false;
   const fail=(status)=>{
@@ -350,6 +350,18 @@ function forwardGiftRequest(req, res) {
   };
   if(!['POST','OPTIONS'].includes(req.method)) {fail(405);return true;}
   const headers={};
+  if(req.url==='/gifts/checkout'||req.url==='/gifts/receipt'){
+    if(req.headers.origin!=='https://www.villaquet.com'){fail(403);return true;}
+    res.setHeader('Access-Control-Allow-Origin',req.headers.origin);
+    res.setHeader('Access-Control-Allow-Credentials','true');
+    res.setHeader('Vary','Origin');
+    if(req.method==='POST'){
+      let buyer;
+      try{buyer=buyerFor(req)}catch{buyer=null}
+      if(!buyer||!/^[a-f0-9]{64}$/.test(buyer)){fail(401);return true;}
+      headers['x-gift-buyer']=buyer;
+    }
+  }
   for(const name of ['origin','content-type','stripe-signature','cf-connecting-ip']) {
     if(typeof req.headers[name]==='string') headers[name]=req.headers[name];
   }
@@ -371,8 +383,14 @@ function forwardGiftRequest(req, res) {
   return true;
 }
 
+function giftBuyer(req){
+  const session=getSessionFromReq(req);
+  if(!session?.sub||!Number.isFinite(session.exp)||session.exp<=Date.now())return null;
+  return crypto.createHmac('sha256',SESSION_SECRET).update('gift:'+session.sub).digest('hex');
+}
+
 const server = http.createServer(async (req, res) => {
-  if (forwardGiftRequest(req, res)) return;
+  if (forwardGiftRequest(req, res, giftBuyer)) return;
   applyCors(req, res);
 
   if (req.method === 'OPTIONS') {

@@ -1,4 +1,5 @@
 ---
+import CartLink from '../components/CartLink.astro';
 import CampaignBanner from '../components/CampaignBanner.astro';
 import ServiceMenu from '../components/ServiceMenu.astro';
 import { navigationRevision } from '../i18n/coverage';
@@ -46,6 +47,10 @@ const frPath = getLocalePath('fr-FR');
 const zhPath = getLocalePath('zh-CN');
 const arPath = getLocalePath('ar');
 const localeContent = getLocaleContent(currentLocale);
+const [login,account] = {
+  es:['Iniciar sesión','Mi cuenta'],ca:['Inicia sessió','El meu compte'],'en-GB':['Sign in','My account'],
+  'de-DE':['Anmelden','Mein Konto'],'fr-FR':['Connexion','Mon compte'],'zh-CN':['登录','我的账户'],ar:['دخول','حسابي']
+}[currentLocale];
 const localeSeo = getLocaleSeo(currentLocale);
 const canonicalURL = new URL(currentPath, siteUrl).toString().replace(/\/*$/, '/');
 const esAlternateURL = new URL(esPath, siteUrl).toString().replace(/\/*$/, '/');
@@ -422,8 +427,9 @@ const jsonLdEntries = [organizationJsonLd, websiteJsonLd, medicalBusinessJsonLd,
           </a>
           <a href={`${base}acceso/`} class="btn btn--portal btn--icon">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 11V7a5 5 0 0 1 10 0v4"/><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M12 15v2"/></svg>
-            <span data-patient-nav>{localeContent.portal}</span>
+            <span data-patient-nav data-account={account}>{login}</span>
           </a>
+          <CartLink locale={currentLocale} />
         </div>
       </div>
     </div>
@@ -489,7 +495,7 @@ const jsonLdEntries = [organizationJsonLd, websiteJsonLd, medicalBusinessJsonLd,
             <li><a href="tel:877643360">877 643 360</a></li>
             <li><a href="https://wa.me/34877643360" target="_blank" rel="noopener noreferrer">WhatsApp</a></li>
             <li><a href="mailto:info@villaquet.com">info@villaquet.com</a></li>
-            <li><a href="/acceso/" class="nav__link">{localeContent.portal}</a></li>
+            <li><a href="/acceso/" class="nav__link">{account}</a></li>
             <li><a href={`${localeBase}reservar-cita`}>{localeContent.book}</a></li>
             <li><a href="https://g.page/r/Ce8ilW0XWDw9EAE/review" target="_blank" rel="noopener noreferrer">Google Reviews ★</a></li>
           </ul>

@@ -112,7 +112,10 @@ export function handler({stripe,store,mail,secret,live,enabled=()=>false,now=Dat
       try{body=JSON.parse(raw);}catch{return done(400);}
       if (req.url==='/gifts/status') return done(200,{version,open:!!(enabled()&&active(now())&&secret&&stripe&&mail)});
       if (!body||!orderKey(body.key)) return done(400);
-      const id=hash(body.key);
+      // La red interna recibe el identificador opaco del proxy, nunca la cookie.
+      const buyer=req.headers['x-gift-buyer'];
+      if(!orderKey(buyer))return done(401);
+      const id=hash(buyer+':'+body.key);
       if (req.url==='/gifts/receipt') {
         const row=store.order(id);
         if (!row) return done(404);

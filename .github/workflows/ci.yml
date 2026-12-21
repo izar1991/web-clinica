@@ -32,6 +32,8 @@ jobs:
         run: npm run web:manifest:check
 
       - name: Build Astro site
+        env:
+          PUBLIC_PATIENT_API: https://acceso.villaquet.com
         run: npm run build
 
       - name: Validate language catalog
@@ -41,3 +43,9 @@ jobs:
 
       - name: Check shared templates in seven languages
         run: npm run test:locales
+
+      - name: Check account and cart with isolated services
+        run: |
+          npm ci --prefix server/gifts --ignore-scripts
+          npm --prefix server/gifts test
+          node scripts/check-shop-account.mjs
