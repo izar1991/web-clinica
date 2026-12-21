@@ -11,7 +11,7 @@ const orderKey = value => typeof value==='string' && /^[a-f0-9]{64}$/.test(value
 export const checkoutURL = url => {
   try {
     const dest=new URL(url);
-    return dest.origin==='https://checkout.stripe.com' && !dest.username && !dest.password && dest.pathname.startsWith('/c/pay/');
+    return dest.origin==='https://checkout.stripe.com' && !dest.username && !dest.password && ['/c/pay/','/g/pay/'].some(prefix=>dest.pathname.startsWith(prefix));
   } catch {return false;}
 };
 
@@ -20,7 +20,7 @@ export function parameters(id,cart,lang,created) {
   const expiry=Math.floor(created/1000)+1860;
   if (expiry>closes/1000+1860) throw Error('ended');
   return {
-    mode:'payment',payment_method_types:['card'],locale:ca?'auto':'es',
+    mode:'payment',allowed_payment_method_types:['card'],locale:ca?'auto':'es',
     line_items:cart.map(x=>({quantity:x.n,price_data:{currency:'eur',unit_amount:x.price,
       product_data:{name:'Villaquet · '+productName(x,ca)}}})),
     metadata:{order:id,campaign:version},payment_intent_data:{metadata:{campaign:version,order:id}},

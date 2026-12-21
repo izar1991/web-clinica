@@ -33,8 +33,9 @@ test('precios y exclusiones, sin importes del navegador',()=>{
   assert.equal(total(quote([{id:'N07',n:3}])),41850);
 });
 test('solo Checkout alojado en Stripe',()=>{
-  assert(checkoutURL('https://checkout.stripe.com/c/pay/abc'));
-  for(const url of ['http://checkout.stripe.com/c/pay/a','https://checkout.stripe.com.invalid/c/pay/a',
+  assert(checkoutURL("https://checkout.stripe.com/c/pay/abc"));
+  assert(checkoutURL('https://checkout.stripe.com/g/pay/abc'));
+  for(const url of ['http://checkout.stripe.com/g/pay/a','https://checkout.stripe.com.invalid/c/pay/a',
     'https://checkout.stripe.com:8011/c/pay/a','https://checkout.stripe.com@evil.invalid/c/pay/a',null])assert(!checkoutURL(url));
 });
 
@@ -136,10 +137,11 @@ test('correo ES y CA con referencia, saldo nominal y validez, sin destinatarios 
 test('HTTP local, SDK y firma real, Stripe y correo simulados, errores y reintento',async()=>{
   const {store,key,id,session,clock}=setup(),secret=random();
   const sdk=new Stripe(random());
-  const open={...session,status:'open',payment_status:'unpaid',url:'https://checkout.stripe.com/c/pay/example'};
+  const open={...session,status:'open',payment_status:'unpaid',url:'https://checkout.stripe.com/g/pay/example'};
   let creations=0, deliveries=0, paid=false, enabled=false;
   const stripe={webhooks:sdk.webhooks,checkout:{sessions:{
     create:async(params,options)=>{
+      assert.deepEqual(params.allowed_payment_method_types,["card"]);assert(!("payment_method_types" in params));
       creations++;assert.equal(params.line_items.length,5);assert.equal(params.line_items[3].price_data.unit_amount,13950);
       assert.equal(options.idempotencyKey,'vq26-'+id);assert(!params.success_url.includes(key));return open;
     },

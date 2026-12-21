@@ -20,7 +20,7 @@ export function message({row,gifts},preview=false) {
   const summary=quote(JSON.parse(row.cart)).map(i=>i.n+' × '+productName(i,ca)+' · '+money(i.price*i.n,ca)).join(' / ');
   const info='Ref. '+ref+' · Total '+money(total(quote(JSON.parse(row.cart))),ca);
   const address='Clínica Segur de Calafell S.L. · B21760129 · C. del Molí del Blanquet, 24, baixos, local 1 · 43820 Calafell · 877 643 360 · info@villaquet.com';
-  const url=site+(ca?'/ca':'')+'/navidad/#condiciones';
+  const url=site+(ca?'/ca':'')+'/condiciones/';
   const mark=preview?'PRUEBA INTERNA · SIN VALOR DE CANJE':'';
   return {
     subject:(preview?'[PRUEBA SIN VALOR] ':'')+title+' · '+ref,

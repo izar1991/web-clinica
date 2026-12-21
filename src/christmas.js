@@ -70,7 +70,7 @@ export async function init(root) {
       key ||= Array.from(crypto.getRandomValues(new Uint8Array(32)),v=>v.toString(16).padStart(2,'0')).join('');
       save();
       const {url}=await post('checkout',{lang,terms:version,key,items:lines().map(({id,n})=>({id,n}))});
-      if(!url.startsWith('https://checkout.stripe.com/c/pay/'))throw Error();
+      if(!['c','g'].some(p=>url.startsWith('https://checkout.stripe.com/'+p+'/pay/')))throw Error();
       location.assign(url);
     }catch{status.textContent=failed;busy=false;render()}
   };
