@@ -62,3 +62,29 @@ for(const url of urls){
  if(!/\/servicios\/estetica\/(?:limpieza-facial\/|peeling-quimico\/)?$/.test(route))
    assert(!fs.readFileSync('dist'+route+'index.html','utf8').includes('data-facial='),route);
 }
+
+// A campaign fragment must land on the advertised service. The CTA must mention
+// that service in the user's language without passing tracking or patient data.
+for (const lang of languages) {
+ const prefix=lang==='es'?'':'/'+lang;
+ for(const [slug,anchors] of [
+   ['tratamientos-corporales',['maderoterapia','depilacion-laser']],
+   ['limpieza-facial',['radiofrecuencia-facial','dermapen']],
+   ['peeling-quimico',['biorepeel','radiofrecuencia-facial','dermapen']],
+ ]){
+   const html=fs.readFileSync('dist'+prefix+'/servicios/estetica/'+slug+'/index.html','utf8');
+   for (const id of anchors) {
+     const parts=html.split('id="'+id+'"');
+     assert.equal(parts.length,2,lang+' '+slug+' '+id);
+     const block=parts[1].split('</section>')[0];
+     const title=block.match(/<h2[^>]*>([^<]+)<\/h2>/)?.[1];
+     const href=block.match(/href="(https:\/\/wa\.me\/34877643360\?text=[^"]+)"/)?.[1];
+     assert(title && href,id);
+     const url=new URL(href);
+     assert.deepEqual([...url.searchParams.keys()],['text']);
+     assert(url.searchParams.get('text').endsWith(' · '+title));
+     if(id==='radiofrecuencia-facial') assert.deepEqual(block.match(/data-facial="[^"]+">\d+ €/g),['data-facial="p0099">60 €']);
+     if(id==='dermapen') assert.deepEqual(block.match(/data-facial="[^"]+">\d+ €/g),['data-facial="p0102">80 €']);
+   }
+ }
+}
