@@ -1,0 +1,24 @@
+services:
+  gift-checkout:
+    build: ./app
+    image: villaquet-gifts:2026.12.20
+    user: "1000:1000"
+    restart: unless-stopped
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    read_only: true
+    pids_limit: 96
+    mem_limit: 256m
+    volumes:
+      - ./private:/run/private:ro
+      - ./data:/data
+    networks: [checkout]
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:8791/gifts/status',{headers:{'Origin':'https://www.villaquet.com','Content-Type':'application/json'},method:'POST',body:'{}'}).then(r=>process.exit(r.ok?0:1))"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+networks:
+  checkout:
+    external: true
+    name: villaquet-auth_default

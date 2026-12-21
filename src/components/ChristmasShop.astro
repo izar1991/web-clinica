@@ -1,0 +1,164 @@
+---
+import Layout from '../layouts/Layout.astro';
+import {goods,money} from '../../server/gifts/catalogue.mjs';
+import movie from '../assets/navidad/regalo.mp4?url';
+import poster from '../assets/navidad/regalo.webp';
+import gift from '../assets/navidad/vale.webp';
+const {ca}=Astro.props;
+const t=(es:string,cat:string)=>ca?cat:es;
+const title=t('Regalos de Navidad en Calafell · Vales de estética y limpieza facial | Villaquet','Regals de Nadal a Calafell · Vals d’estètica i neteja facial | Villaquet');
+const description=t('Regala una limpieza facial con estudio de la piel y rutina, o elige un vale de estética de Villaquet. Hasta el 6 de enero en Calafell.','Regala una neteja facial amb estudi de la pell i rutina, o tria un val d’estètica de Villaquet. Fins al 6 de gener a Calafell.');
+const bodyLink='https://wa.me/34877643360?text='+encodeURIComponent(t('Hola, quiero consultar los tratamientos corporales seleccionados para la promoción web de Navidad.','Hola, vull consultar els tractaments corporals seleccionats per a la promoció web de Nadal.'));
+---
+<Layout title={title} description={description} image={poster.src}>
+<main id="shop" data-language={ca?'ca':'es'}>
+  <section class="shop-hero">
+    <div>
+      <p class="eyebrow">{t('Navidad en Calafell','Nadal a Calafell')}</p>
+      <h1>{t('Regala tiempo','Regala temps')}<br/><em>{t('para cuidarse','per cuidar-se')}</em></h1>
+      <p>{t('Una limpieza facial con estudio de la piel y rutina de regalo. O un vale para que elija quien lo recibe.','Una neteja facial amb estudi de la pell i rutina de regal. O un val perquè triï qui el rep.')}</p>
+      <a class="shop-action" href="#elegir">{t('Elegir mi regalo','Triar el meu regal')} <span>↓</span></a>
+    </div>
+    <video muted playsinline aria-hidden="true" poster={poster.src} preload="none" data-src={movie} width="960" height="960"></video>
+  </section>
+  <div class="paper">
+    <section id="elegir">
+      <div class="intro">
+        <p class="eyebrow">{t('Hasta el 6 de enero','Fins al 6 de gener')}</p>
+        <h2>{t('¿Qué te gustaría regalar?','Què voldries regalar?')}</h2>
+        <p>{t('En los vales, quien recibe el regalo disfruta del valor completo. El descuento se aplica al comprar.','En els vals, qui rep el regal gaudeix del valor complet. El descompte s’aplica en comprar.')}</p>
+      </div>
+      <div data-expired hidden>{t('Esta promoción ha finalizado. Los vales comprados siguen siendo válidos hasta la fecha indicada en cada correo.','Aquesta promoció ha acabat. Els vals adquirits continuen sent vàlids fins a la data indicada a cada correu.')}</div>
+      <div class="shop-grid">
+        <div>
+          <div class="products">
+          {goods.map(item=>{
+            const label=item.service?t('Limpieza facial','Neteja facial'):t('Vale de ','Val de ')+money(item.face,ca);
+            return <article data-sku={item.id}>
+              <div>
+                {item.discount>0 && <span class="offer">−{item.discount} % web</span>}
+                <h3>{label}</h3>
+                {item.service && <p>{t('Incluye el estudio de tu piel y una rutina para seguir en casa.','Inclou l’estudi de la pell i una rutina per seguir a casa.')}</p>}
+                <span class="price">{item.discount>0 && <del>{money(item.face,ca)}</del>} <b>{money(item.price,ca)}</b></span>
+                {item.discount===0 && <span class="fixed">{t('Precio fijo, sin descuento','Preu fix, sense descompte')}</span>}
+              </div>
+              <div class="select">
+                <button type="button" aria-label={t('Quitar ','Treure ')+label} data-step="-1" disabled>−</button>
+                <output aria-label={label}>0</output>
+                <button type="button" aria-label={t('Añadir ','Afegir ')+label} data-step="1" disabled>+</button>
+              </div>
+            </article>
+          })}
+          </div>
+          <p class="body-offer"><b>{t('Tratamientos corporales seleccionados','Tractaments corporals seleccionats')}</b><br/>
+            {t('5 % web a través de recepción. Queda excluida la maderoterapia.','5 % web a través de recepció. En queda exclosa la fustoteràpia.')} <a href={bodyLink} rel="noreferrer">{t('Consultar por WhatsApp','Consultar per WhatsApp')} →</a>
+          </p>
+        </div>
+        <aside id="carrito">
+          <img src={gift.src} alt="" width="96" height="115" />
+          <h2>{t('Tu regalo','El teu regal')}</h2>
+          <p class="intro-cart">{t('Te lo enviamos por correo para que puedas regalarlo.','Te l’enviem per correu perquè puguis regalar-lo.')}</p>
+          <div class="selections" aria-live="polite">
+            <ul data-lines></ul>
+            <p data-empty>{t('Elige una opción con el botón +.','Tria una opció amb el botó +.')}</p>
+            <p data-saving hidden></p>
+            <p class="sum"><span>Total</span><strong data-total>{money(0,ca)}</strong></p>
+          </div>
+          <p>{t('Precio final con impuestos incluidos. Sin gastos de envío.','Preu final amb impostos inclosos. Sense despeses d’enviament.')}</p>
+          <div data-purchase hidden>
+            <label><input id="terms" type="checkbox" />{t('He leído y acepto las','He llegit i accepto les')} <a href={ca?"/ca/condiciones/":"/condiciones/"} target="_blank" rel="noopener">{t('condiciones de compra','condicions de compra')}</a> {t('y he leído la','i he llegit la')} <a href="/politica-privacidad/" target="_blank" rel="noopener">{t('política de privacidad','política de privacitat')}</a>.</label>
+            <button type="button" class="shop-action pay" disabled>{t('Continuar a Stripe','Continuar a Stripe')} →</button>
+          </div>
+          <p id="shop-status" role="status"></p>
+          <a data-help class="help" href="tel:877643360">{t('Consultar con recepción','Consultar amb recepció')} · 877 643 360</a>
+          <button type="button" class="clear" hidden>{t('Vaciar carrito','Buidar cistella')}</button>
+          <noscript>{t('Activa JavaScript para elegir y pagar tu regalo.','Activa el JavaScript per triar i pagar el regal.')}</noscript>
+        </aside>
+      </div>
+      <a data-jump href="#carrito" hidden></a>
+    </section>
+    <section id="condiciones">
+      <h2>{t('Condiciones de compra','Condicions de compra')}</h2>
+      <p>{t('Compra hasta el 6 de enero de 2027, hora peninsular. Puedes revisar y corregir las cantidades antes de continuar. El pago se completa en Stripe. Indica allí el correo de la persona que compra. Tras confirmarse el pago te enviaremos un código por regalo a ese correo. No es una reserva de cita.','Compra fins al 6 de gener de 2027, hora peninsular. Pots revisar i corregir les quantitats abans de continuar. El pagament es completa a Stripe. Indica-hi el correu de qui compra. Després de confirmar-se el pagament enviarem un codi per regal a aquest correu. La compra no reserva cita.')}</p>
+      <h3>{t('Canje y saldo','Bescanvi i saldo')}</h3>
+      <p>{t('Validez de 12 meses desde la compra. Los vales de importe se usan solo en estética a tarifa habitual y admiten saldo parcial. La limpieza incluye una sesión, estudio de la piel y rutina, sin descuento adicional. Promociones no acumulables. Presenta el código en recepción. Solicita cita previa. Los tratamientos están sujetos a valoración profesional.','Validesa de 12 mesos des de la compra. Els vals d’import es fan servir només en estètica a tarifa habitual i admeten saldo parcial. La neteja inclou una sessió, estudi de la pell i rutina, sense descompte addicional. Promocions no acumulables. Presenta el codi a recepció. Demana cita prèvia. Els tractaments estan subjectes a valoració professional.')}</p>
+      <h3>{t('Devoluciones y desistimiento','Devolucions i desistiment')}</h3>
+      <p>{t('Gestionamos las devoluciones en recepción por el medio de pago original. Para desistir de la compra de un vale sin utilizar, dispones de 14 días naturales desde la contratación. Escribe a','Gestionem les devolucions a recepció pel mitjà de pagament original. Per desistir de la compra d’un val sense utilitzar, disposes de 14 dies naturals des de la contractació. Escriu a')} <a href="mailto:info@villaquet.com">info@villaquet.com</a> {t('o acude al centro. Basta con una declaración inequívoca. Por ejemplo, «Solicito el desistimiento de mi pedido», con referencia, fecha de compra, nombre y dirección. Si ya has usado parte del saldo, contacta con recepción para revisar tu caso. Se conservan todos los derechos legales.','o vine al centre. N’hi ha prou amb una declaració inequívoca. Per exemple, «Sol·licito el desistiment de la meva comanda», amb referència, data de compra, nom i adreça. Si ja has fet servir part del saldo, contacta amb recepció per revisar el teu cas. Es mantenen tots els drets legals.')}</p>
+      <h3>{t('Quién gestiona tu compra','Qui gestiona la teva compra')}</h3>
+      <p>Clínica Segur de Calafell S.L. · B21760129 · C. del Molí del Blanquet, 24, baixos, local 1 · 43820 Calafell · <a href="tel:877643360">877 643 360</a>.</p>
+      <p>{t('Usamos los datos del pedido para gestionar el contrato de compra, el pago con Stripe, la entrega por correo con Resend y los canjes. No incluyas información médica al comprar. Puedes consultar tus derechos y los plazos de conservación en la','Fem servir les dades de la comanda per gestionar el contracte de compra, el pagament amb Stripe, el lliurament per correu amb Resend i els bescanvis. No incloguis informació mèdica en comprar. Pots consultar els teus drets i els terminis de conservació a la')} <a href="/politica-privacidad/">{t('política de privacidad','política de privacitat')}</a>.</p>
+      <a href="/aviso-legal/">{t('Aviso legal','Avís legal')}</a>
+    </section>
+  </div>
+</main>
+<script>
+  import {init} from '../christmas.js';
+  const shop = document.getElementById('shop');
+  if (shop) init(shop);
+</script>
+</Layout>
+<style>
+  #shop{color:#103b33;background:#f8f3e9;font:400 16px/1.55 system-ui,sans-serif}
+  #shop [hidden]{display:none!important}
+  #shop h1,#shop h2,#shop h3{margin:0;color:inherit;font:normal clamp(32px,3.8vw,52px)/1.07 Georgia,serif;text-wrap:balance}
+  #shop h1{font-size:clamp(47px,6.1vw,86px);line-height:1.04}
+  #shop h1 em{color:#f9d799}
+  #shop h3{font-size:clamp(24px,2.4vw,36px)}
+  #shop p{margin:12px 0}
+  #shop a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+  #shop button{cursor:pointer;color:inherit;font:inherit;border:0}
+  #shop button:disabled{opacity:.55;cursor:default}
+  .shop-hero{display:flex;align-items:center;justify-content:center;gap:4vw;padding:26px 5%;background:#062b20;color:#fff4db}
+  .shop-hero>div{max-width:570px}
+  .shop-hero video{width:min(43%,500px);height:auto;mask-image:radial-gradient(closest-side,#000 76%,transparent)}
+  .shop-hero p{max-width:450px;text-wrap:pretty}
+  .eyebrow{font-weight:600;letter-spacing:.16em;font-size:13px;text-transform:uppercase}
+  #shop .shop-action,#shop [data-jump]{display:inline-flex;align-items:center;justify-content:space-between;gap:20px;padding:14px 22px;background:#ffe3ae;color:#143a2f;border-radius:33px;text-decoration:none;font-weight:650;margin-top:8px}
+  #shop .shop-action:hover{background:#ffefd1}
+  .paper{max-width:1110px;margin:auto;padding:54px 24px}
+  .intro{max-width:720px}
+  .shop-grid{display:grid;grid-template-columns:1.5fr 1fr;gap:clamp(18px,3vw,50px);align-items:start;margin-top:30px}
+  .products{background:#fffefa;border:1px solid #e6decb;border-radius:18px;padding:0 24px}
+  article{display:flex;gap:16px;justify-content:space-between;align-items:center;padding:22px 0}
+  article+article{border-top:1px solid #e4dac3}
+  .price{margin-right:12px}
+  .price b{font-size:19px}
+  del{opacity:.75}
+  .fixed{font-size:14px}
+  .offer{display:inline-block;color:#795211;background:#fff0d4;border-radius:12px;padding:2px 9px;margin-bottom:7px;font:650 13px/1.5 system-ui}
+  .select{display:flex;align-items:center;gap:3px;border:1px solid #c9d6cb;border-radius:33px}
+  .select output{min-width:1.2em;text-align:center;font-size:18px}
+  #shop .select button{background:transparent;font-size:24px;width:44px;height:46px;padding:0}
+  #shop .body-offer{font-size:15px;margin-top:24px}
+  aside{background:#103b32;color:#fff9e9;border-radius:18px;padding:28px 25px;position:sticky;top:calc(var(--search-panel-height,54px) + var(--header-height,72px) + 10px);font-size:15px}
+  aside img{float:right;width:80px;height:84px;object-fit:cover;margin:0 0 8px 14px;border-radius:9px}
+  #shop aside h2{font-size:33px}
+  aside ul{list-style:none;padding:0}
+  aside li{padding-bottom:9px}
+  .selections{border-block:1px solid #c4c0a463;clear:both;margin:18px 0;padding:13px 0}
+  .sum{display:flex;justify-content:space-between;align-items:center;font-size:22px}
+  .sum strong{color:#ffe3ae}
+  label{display:block;margin:14px 0}
+  input{width:20px;height:20px;margin-right:8px;vertical-align:middle;accent-color:#e5bc7b}
+  #shop .pay{width:100%;margin-bottom:8px}
+  #shop .clear{display:block;margin:15px auto 0;background:none;text-decoration:underline}
+  #shop-status{overflow-wrap:anywhere}
+  #condiciones{max-width:770px;margin-top:50px;border-top:1px solid #c6b689;padding-top:38px}
+  #shop #condiciones h3{margin-top:24px;font-size:24px}
+  #shop #condiciones h2{font-size:36px}
+  #shop [data-jump]{display:none}
+  @media(max-height:820px){aside{position:static}}
+  @media(max-width:800px){
+    .shop-hero{flex-direction:column;text-align:center;padding:32px 16px 0;gap:0}
+    .shop-hero video{width:min(270px,83vw)}
+    .shop-grid{display:block}
+    .paper{padding:28px 16px 48px}
+    aside{margin-top:28px;position:static}
+    .products{padding:0 16px}
+    article{gap:7px}
+    .fixed{display:block}
+    .select{gap:1px}
+    #shop [data-jump]{display:flex;position:fixed;left:16px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:113;color:#fff8e5;background:#0c503e;box-shadow:0 3px 14px #06281b22}
+  }
+  @media(max-width:365px){article{align-items:flex-start;flex-direction:column;gap:12px}}
+</style>

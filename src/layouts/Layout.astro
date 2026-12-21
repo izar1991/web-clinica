@@ -1,4 +1,5 @@
 ---
+import ChristmasBanner from '../components/ChristmasBanner.astro';
 import ServiceMenu from '../components/ServiceMenu.astro';
 import { navigationRevision } from '../i18n/coverage';
 import { especialitatsCa } from '../data/catala';
@@ -27,13 +28,13 @@ const currentLocale = (supportedLocales.includes(localeSegment as (typeof suppor
 const isRtl = currentLocale === 'ar';
 const normalizedPath = currentLocale === 'es' ? relativePath : relativePath.replace(new RegExp(`^${currentLocale}/?`), '');
 const spanishOnlyRoutes = new Set(['acceso', 'aviso-legal', 'politica-privacidad', 'politica-cookies']);
-const bilingual = /^(servicios\/estetica\/peeling-quimico)\/?$/.test(normalizedPath);
+const bilingual = /^(navidad|servicios\/estetica\/peeling-quimico)\/?$/.test(normalizedPath);
 const isSpanishOnlyRoute = spanishOnlyRoutes.has(normalizedPath.replace(/\/+$/, ''));
 const localeBase = currentLocale === 'es' ? base : `${base}${currentLocale}/`;
 const getLocalePath = (locale: (typeof supportedLocales)[number]) => {
   const prefix = locale === 'es' ? '' : `${locale}/`;
   const targetPath = isSpanishOnlyRoute && locale !== 'es' ? '' :
-    bilingual && !['es','ca'].includes(locale) ? normalizedPath.split('/').slice(0,2).join('/') : normalizedPath;
+    bilingual && !['es','ca'].includes(locale) ? (normalizedPath.startsWith('navidad') ? '' : normalizedPath.split('/').slice(0,2).join('/')) : normalizedPath;
   const composed = `${base}${prefix}${targetPath}`;
   return composed.replace(/\/*$/, '/');
 };
@@ -446,6 +447,9 @@ const jsonLdEntries = [organizationJsonLd, websiteJsonLd, medicalBusinessJsonLd,
     </header>
 
     <div id="main-content" tabindex="-1"></div>
+    {['es','ca'].includes(currentLocale) &&
+      ['', 'servicios/estetica', 'servicios/estetica/peeling-quimico'].includes(normalizedPath.replace(/\/$/, '')) &&
+      <ChristmasBanner ca={currentLocale==='ca'} />}
     <slot />
 
     <footer class="footer">
@@ -497,6 +501,7 @@ const jsonLdEntries = [organizationJsonLd, websiteJsonLd, medicalBusinessJsonLd,
         <p>&copy; 2026 Centre Sanitari Villaquet. {localeContent.rights}</p>
         <nav class="footer__legal" aria-label="Información legal" style="display:flex;flex-wrap:wrap;gap:0.75rem 1.25rem;justify-content:center;margin-top:0.65rem;font-size:0.85rem;">
           <a href={`${base}aviso-legal`}>Aviso Legal</a>
+          <a href={`${localeBase}condiciones/`}>{localeContent.giftConditions[0]}</a>
           <a href={`${base}politica-privacidad`}>Política de Privacidad</a>
           <a href={`${base}politica-cookies`}>Política de Cookies</a>
           <button type="button" onclick="window.openCookiePreferences && window.openCookiePreferences()" style="background:none;border:0;padding:0;color:inherit;font:inherit;text-decoration:underline;cursor:pointer;">Configurar cookies</button>

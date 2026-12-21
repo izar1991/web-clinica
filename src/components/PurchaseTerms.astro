@@ -1,0 +1,17 @@
+---
+import Layout from '../layouts/Layout.astro';
+import {getLocaleContent} from '../i18n/localized.js';
+import {goods} from '../../server/gifts/catalogue.mjs';
+const {locale}=Astro.props;
+const [title,name,intro,facial,voucher,usage,refund,data]=getLocaleContent(locale).giftConditions;
+const amount=(n:number)=>new Intl.NumberFormat(locale,{style:'currency',currency:'EUR'}).format(n/100);
+---
+<Layout title={title+' · '+name+' | Villaquet'} description={intro}>
+<main class="gift-terms">
+<h1>{title}</h1><h2>{name}</h2><p>{intro}</p>
+<ul>{goods.map(g=><li>{g.service?facial:voucher+' '+amount(g.face)} · <b>{amount(g.price)}</b> {g.discount?'(−'+g.discount+' %)':''}</li>)}</ul>
+<p>{usage}</p><p>{refund}</p><p>{data}</p>
+<address>Clínica Segur de Calafell S.L. · B21760129<br/>C. del Molí del Blanquet, 24, baixos, local 1 · 43820 Calafell<br/><a href="mailto:info@villaquet.com">info@villaquet.com</a> · <a href="tel:+34877643360">+34 877 643 360</a></address>
+</main>
+</Layout>
+<style>.gift-terms{max-width:780px;padding:3rem 1.25rem;margin:auto;line-height:1.75;color:#164238;overflow-wrap:anywhere}.gift-terms p,.gift-terms ul{margin:1.3rem 0}.gift-terms a{color:inherit}</style>
