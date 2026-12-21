@@ -1,0 +1,8 @@
+*
+!package*.json
+!catalogue.mjs
+!mail.mjs
+!store.mjs
+!index.mjs
+!receipt-preview.mjs
+!inspect.mjs

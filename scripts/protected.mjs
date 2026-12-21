@@ -133,7 +133,20 @@ export default {
         if (!/\.(html|js|json|xml|txt)$/i.test(file)) continue;
         const path = join(folder, file);
         const html = await readFile(path, 'utf8');
-        if (/€|欧元|يورو|\d\s*EUR\b/i.test(html)) throw Error('Importe público en ' + file);
+        // Only the exact public gift prices on the campaign and terms pages.
+        const campaign = /^(?:(ca|en-GB|de-DE|fr-FR|zh-CN|ar)\/)?(condiciones|navidad)\/index\.html$/.exec(file);
+        let checked = html;
+        if (campaign) {
+          const locale = campaign[1] || 'es';
+          const fmt = new Intl.NumberFormat(locale,{style:'currency',currency:'EUR'});
+          for (const cents of [0,5000,9400,10000,13950,15000,19000,20000]) {
+            const price = campaign[2]==='condiciones' ? fmt.format(cents/100) :
+              new Intl.NumberFormat(locale,{style:'currency',currency:'EUR',minimumFractionDigits:cents%100?2:0}).format(cents/100);
+            const literal = price.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+            checked = checked.replace(new RegExp('(?<![0-9.,])'+literal+'(?![0-9])','gu'),'');
+          }
+        }
+        if (/€|欧元|يورو|\d\s*EUR\b/i.test(checked)) throw Error('Importe público en ' + file);
         if (!html.includes('[[VQ')) continue;
         if (!file.endsWith('.html')) throw Error('Marcador fuera de una página');
         const text = replacePlaceholders(html, '/' + file);
