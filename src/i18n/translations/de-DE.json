@@ -1,3 +1,35 @@
 {
-  "_meta": { "locale": "de-DE", "sourceHash": "", "status": "machine" }
+  "_meta": {
+    "locale": "de-DE",
+    "sourceHash": "17d0dfcb4aaacc3927b90f8a4989d6c8bd52cd1a9f89163d75965c308b448256",
+    "status": "machine"
+  },
+  "site.name": "Centre Sanitari Villaquet",
+  "site.medicalCenter": "Medizinisches Zentrum in Calafell",
+  "nav.home": "Startseite",
+  "nav.services": "Leistungen",
+  "nav.team": "Unser Team",
+  "nav.technology": "Technologie",
+  "nav.insurers": "Krankenversicherungen",
+  "nav.club": "Club CSV",
+  "nav.bookAppointment": "Termin buchen",
+  "nav.patientPortal": "Patientenportal",
+  "search.label": "Website durchsuchen",
+  "search.placeholder": "Fachgebiete, Fachkräfte oder Leistungen suchen",
+  "footer.followUs": "Folgen Sie uns",
+  "footer.sections": "Bereiche",
+  "footer.contact": "Kontakt",
+  "footer.rights": "Alle Rechte vorbehalten.",
+  "appointment.request": "Termin anfragen",
+  "appointment.online": "Online-Termin",
+  "appointment.needHelp": "Brauchen Sie Hilfe?",
+  "services.specialties": "Fachgebiete",
+  "services.viewAll": "Alle ansehen",
+  "services.viewMore": "Mehr erfahren",
+  "team.medical": "Ärzteteam",
+  "common.contact": "Kontakt",
+  "common.address": "Adresse",
+  "common.phone": "Telefon",
+  "common.email": "E-Mail",
+  "common.hours": "Öffnungszeiten"
 }

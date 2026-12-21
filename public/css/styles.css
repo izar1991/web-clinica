@@ -1055,7 +1055,7 @@ body.is-scrolled .search-panel__inner {
   margin-top: 1rem;
   display: grid;
   gap: 0.5rem;
-  padding-left: 1rem;
+  padding-inline-start: 1rem;
   color: var(--color-text-muted);
 }
 
@@ -1239,7 +1239,7 @@ body.is-scrolled .search-panel__inner {
   display: grid;
   gap: 0.7rem;
   margin: 0 0 1.5rem;
-  padding-left: 1.2rem;
+  padding-inline-start: 1.2rem;
   color: rgba(255, 255, 255, 0.82);
 }
 
@@ -1874,7 +1874,7 @@ body.is-scrolled .search-panel__inner {
   .club__plan-list {
     gap: 0.55rem;
     margin-bottom: 1.1rem;
-    padding-left: 1rem;
+    padding-inline-start: 1rem;
     font-size: 0.94rem;
   }
 

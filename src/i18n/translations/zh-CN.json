@@ -1,3 +1,35 @@
 {
-  "_meta": { "locale": "zh-CN", "sourceHash": "", "status": "machine" }
+  "_meta": {
+    "locale": "zh-CN",
+    "sourceHash": "17d0dfcb4aaacc3927b90f8a4989d6c8bd52cd1a9f89163d75965c308b448256",
+    "status": "machine"
+  },
+  "site.name": "Centre Sanitari Villaquet",
+  "site.medicalCenter": "卡拉费尔医疗中心",
+  "nav.home": "首页",
+  "nav.services": "服务",
+  "nav.team": "专业团队",
+  "nav.technology": "技术",
+  "nav.insurers": "保险公司",
+  "nav.club": "Club CSV",
+  "nav.bookAppointment": "预约",
+  "nav.patientPortal": "患者门户",
+  "search.label": "站内搜索",
+  "search.placeholder": "搜索专科、专业人员或服务",
+  "footer.followUs": "关注我们",
+  "footer.sections": "栏目",
+  "footer.contact": "联系方式",
+  "footer.rights": "版权所有。",
+  "appointment.request": "申请预约",
+  "appointment.online": "在线预约",
+  "appointment.needHelp": "需要帮助吗？",
+  "services.specialties": "专科",
+  "services.viewAll": "查看全部",
+  "services.viewMore": "了解更多",
+  "team.medical": "医疗团队",
+  "common.contact": "联系方式",
+  "common.address": "地址",
+  "common.phone": "电话",
+  "common.email": "电子邮箱",
+  "common.hours": "营业时间"
 }

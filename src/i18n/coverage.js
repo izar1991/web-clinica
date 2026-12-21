@@ -10,7 +10,7 @@ const coverage = {
 };
 
 // Update this revision when changing the navigation assets or the coverage destination.
-export const navigationRevision = '20261214-nav';
+export const navigationRevision = '20261221-nav2';
 export const coverageContactId = 'contacte-mutues';
 export const coverageContactUrl = (localeBase) => `${localeBase}reservar-cita/?v=${navigationRevision}#${coverageContactId}`;
 export const getCoverageText = (locale) => coverage[locale] || coverage.es;

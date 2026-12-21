@@ -5,7 +5,7 @@ export const podologyInsurers = [
   { name: 'DKV', file: 'dkv-seguro-salud.png' },
   { name: 'ASISA', file: 'asisa-seguro-salud.png' },
   { name: 'FIATC', file: 'fiatc-seguro-salud.svg' },
-  { name: 'Mutua de Granollers', file: 'mutua-granollers-mgc.webp' },
+  { name: 'MGC Mútua', file: 'mgc-mutua.webp' },
   { name: 'Mutuacat', file: 'mutuacat-seguro-salud.webp' },
   { name: 'Occident', file: 'occident-seguro-salud.png' },
 ];

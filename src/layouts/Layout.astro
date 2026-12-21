@@ -1,5 +1,5 @@
 ---
-import ChristmasBanner from '../components/ChristmasBanner.astro';
+import CampaignBanner from '../components/CampaignBanner.astro';
 import ServiceMenu from '../components/ServiceMenu.astro';
 import { navigationRevision } from '../i18n/coverage';
 import { especialitatsCa } from '../data/catala';
@@ -148,7 +148,7 @@ const searchIndex = [
   },
   {
     label: localeContent.contact,
-    url: `${localeBase}#mutuas`,
+    url: `${localeBase}mutuas/`,
     keywords: ['aseguradoras', 'seguros', 'cobertura'],
   },
   {
@@ -440,16 +440,14 @@ const jsonLdEntries = [organizationJsonLd, websiteJsonLd, medicalBusinessJsonLd,
           </li>
           <li><a href={`${localeBase}Equipoyservicios`} class="nav__link">{localeContent.team}</a></li>
           <li><a href={`${localeBase}#tecnologia`} class="nav__link">{localeContent.technology}</a></li>
-          <li><a href={`${localeBase}#mutuas`} class="nav__link">{localeContent.insurers}</a></li>
+          <li><a href={`${localeBase}mutuas/`} class="nav__link">{localeContent.insurers}</a></li>
           <li><a href={`${localeBase}#club`} class="nav__link">Club CSV</a></li>
         </ul>
       </nav>
     </header>
 
     <div id="main-content" tabindex="-1"></div>
-    {['es','ca'].includes(currentLocale) &&
-      ['', 'servicios/estetica', 'servicios/estetica/peeling-quimico'].includes(normalizedPath.replace(/\/$/, '')) &&
-      <ChristmasBanner ca={currentLocale==='ca'} />}
+    <CampaignBanner locale={currentLocale} path={normalizedPath.replace(/\/$/, '')} />
     <slot />
 
     <footer class="footer">
@@ -481,7 +479,7 @@ const jsonLdEntries = [organizationJsonLd, websiteJsonLd, medicalBusinessJsonLd,
             <li><a href={`${localeBase}#servicios`}>{localeContent.services}</a></li>
             <li><a href={`${localeBase}#equipo`}>{localeContent.team}</a></li>
             <li><a href={`${localeBase}#tecnologia`}>{localeContent.technology}</a></li>
-            <li><a href={`${localeBase}#mutuas`}>{localeContent.insurers}</a></li>
+            <li><a href={`${localeBase}mutuas/`}>{localeContent.insurers}</a></li>
             <li><a href={`${localeBase}#club`}>Club CSV</a></li>
           </ul>
         </div>

@@ -65,7 +65,7 @@ const professionalBlock = clinic.professionals
     return `- ${name} (${specialtiesLabel}): ${bio}`;
   })
   .join('\n');
-const mutuaBlock = list(mutuaNames);
+const mutuaBlock = list(mutuaNames.filter(name=>name!=='Alan'));
 
 const prompt = `SYSTEM PROMPT PARA EL ASISTENTE DE WHATSAPP
 ${clinic.name.toUpperCase()}
@@ -159,6 +159,8 @@ MUTUAS COLABORADORAS
 ==================================================
 
 ${mutuaBlock}
+
+MGC Mútua es Mútua General de Catalunya. Globality, Afemefa e IMQ pertenecen a la red DKV. Alan solo pertenece al concierto DKV hasta el 31 de diciembre de 2026 inclusive. Desde el 1 de enero de 2027 no se atiende por ese concierto. Verifica la fecha de la visita con recepción si hay dudas. Allianz Partners es asistencia de viaje, distinto de Allianz Salud por DKV.
 
 La colaboración con una mutua no garantiza que todos los servicios estén cubiertos. El centro no trabaja con el colectivo ISFAS en ninguna mutua. Indica siempre: "La cobertura depende de tu póliza y del servicio solicitado. Te recomendamos confirmarla antes de reservar." Nunca garantices una cobertura que no puedas verificar.
 
