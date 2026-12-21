@@ -29,7 +29,7 @@ const currentLocale = (supportedLocales.includes(localeSegment as (typeof suppor
 const isRtl = currentLocale === 'ar';
 const normalizedPath = currentLocale === 'es' ? relativePath : relativePath.replace(new RegExp(`^${currentLocale}/?`), '');
 const spanishOnlyRoutes = new Set(['acceso', 'aviso-legal', 'politica-privacidad', 'politica-cookies']);
-const bilingual = /^(navidad|servicios\/estetica\/peeling-quimico)\/?$/.test(normalizedPath);
+const bilingual = /^navidad\/?$/.test(normalizedPath);
 const isSpanishOnlyRoute = spanishOnlyRoutes.has(normalizedPath.replace(/\/+$/, ''));
 const localeBase = currentLocale === 'es' ? base : `${base}${currentLocale}/`;
 const getLocalePath = (locale: (typeof supportedLocales)[number]) => {

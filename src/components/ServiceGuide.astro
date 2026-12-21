@@ -1,32 +1,44 @@
 ---
 import Layout from '../layouts/Layout.astro';
-const {ca}=Astro.props;
-const t=(es:string,cat:string)=>ca?cat:es;
-const base=ca?'/ca/':'/';
-const parent=base+'servicios/estetica/';
-const name=t('Peeling químico en Calafell','Píling químic a Calafell');
-const team=t('Estética facial','Estètica facial');
-const description=t('Conoce la valoración facial en Villaquet, las diferencias entre limpieza y peeling químico y cómo consultar las opciones de BioRePeel en Calafell.','Coneix la valoració facial a Villaquet, les diferències entre neteja i píling químic i com consultar les opcions de BioRePeel a Calafell.');
-const cards=[
- [t('¿Limpieza o peeling?','Neteja o píling?'),t('La limpieza se centra en la higiene de la piel y la rutina diaria. El peeling utiliza una exfoliación química. Si tienes dudas, pide una valoración antes de elegir una sesión.','La neteja se centra en la higiene de la pell i la rutina diària. El píling utilitza una exfoliació química. Si tens dubtes, demana una valoració abans de triar una sessió.')],
- [t('Qué se revisa en consulta','Què es revisa a la consulta'),t('Cuéntanos qué te gustaría cuidar y qué productos usas. El equipo de dermoestética dispone de lámpara de Wood para el estudio de la piel. La indicación se decide individualmente.','Explica’ns què t’agradaria cuidar i quins productes fas servir. L’equip de dermoestètica disposa de llum de Wood per a l’estudi de la pell. La indicació es decideix individualment.')],
- [t('Opciones y presupuesto','Opcions i pressupost'),t('El catálogo incluye BioRePeel y protocolos para piel acneica. Pregunta por las alternativas, las precauciones y los cuidados posteriores. Antes de decidir, confirma el coste de la sesión y si se prevén revisiones.','El catàleg inclou BioRePeel i protocols per a pell acneica. Pregunta per les alternatives, les precaucions i les cures posteriors. Abans de decidir, confirma el cost de la sessió i si es preveuen revisions.')]
+import AestheticLinks from './AestheticLinks.astro';
+import {copy,slugs} from '../i18n/aestheticGuides.mjs';
+const {locale,guide}=Astro.props;
+const parent=(locale==='es'?'/':'/'+locale+'/')+'servicios/estetica/';
+const [team,cta,message,acne,radio,...services]=copy[locale];
+const index=slugs.indexOf(guide);
+const [name,description,...cards]=services[index];
+const url='https://wa.me/34877643360?text='+encodeURIComponent(message+' · '+name);
+const canonical='https://www.villaquet.com'+parent+guide+'/';
+const schema=[
+ {'@context':'https://schema.org','@type':'Service',name,description,url:canonical,provider:{'@id':'https://www.villaquet.com/#medical-business'},areaServed:'Calafell'},
+ {'@context':'https://schema.org','@type':'BreadcrumbList',itemListElement:[
+  {'@type':'ListItem',position:1,name:team,item:'https://www.villaquet.com'+parent},
+  {'@type':'ListItem',position:2,name,item:canonical}
+ ]}
 ];
-const cta=t('Pedir valoración facial','Demanar valoració facial');
-const url='https://wa.me/34877643360?text='+encodeURIComponent(t('Hola, quiero ','Hola, vull ')+cta.toLowerCase()+'.');
+const prices=[
+ [['Hidrafacial','[[VQp0096]] – [[VQp0097]]']],
+ [['BioRePeel','[[VQp0104]]'],[acne,'[[VQp0105]] – [[VQp0106]]']],
+ []
+];
 ---
-<Layout title={name+' | Villaquet'} description={description} extraJsonLd={[{'@context':'https://schema.org','@type':'Service',name,description,url:new URL(Astro.url.pathname.replace(/\/*$/,'/'),'https://www.villaquet.com').href,provider:{'@id':'https://www.villaquet.com/#medical-business'},areaServed:'Calafell'}]}>
+<Layout title={name+' | Villaquet'} description={description} extraJsonLd={schema}>
  <main class="guide">
-   <a href={parent}>← {team}</a>
+   <a href={parent}>{team}</a>
    <div class="opening"><div>
      <h1>{name}</h1><p>{description}</p>
+     {prices[index].map(([label,amount])=><p><strong>{label} · <bdi dir="ltr">{amount}</bdi></strong></p>)}
      <a class="action" href={url} rel="noreferrer">{cta} · WhatsApp</a>
+     <p><a href="tel:+34877643360"><bdi>877 643 360</bdi></a> · Carrer Molí del Blanquet, 24, Calafell</p>
    </div><img src="/images/servicios/estetica/enfermera-iliane-casanova-ramos.jpeg" alt="Iliane Casanova Ramos" width="360" height="400" /></div>
    <div class="cards">{cards.map(([heading,body])=><section><h2>{heading}</h2><p>{body}</p></section>)}</div>
-   <a href={parent}>{t('Conocer al equipo y consultar los servicios','Conèixer l’equip i consultar els serveis')} →</a>
+   {index!==2 && <a href={parent}>{radio} · [[VQp0099]] · Dermapen · [[VQp0102]]</a>}
+   <AestheticLinks locale={locale} current={guide}/>
  </main>
 </Layout>
 <style>
+.guide{overflow-wrap:anywhere}
+
 .guide{max-width:1120px;margin:auto;padding:3rem 5%;color:#15494b}
 .opening,.cards{display:grid;grid-template-columns:1.55fr 1fr;align-items:center;gap:2rem;margin:2rem 0}
 .guide h1{font-size:clamp(2rem,4vw,3.8rem);line-height:1.1}

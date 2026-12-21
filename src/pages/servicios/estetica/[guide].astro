@@ -1,0 +1,8 @@
+---
+import ServiceGuide from '../../../components/ServiceGuide.astro';
+import {slugs} from '../../../i18n/aestheticGuides.mjs';
+export function getStaticPaths(){
+ return slugs.map(guide=>({params:{guide}}));
+}
+---
+<ServiceGuide locale="es" guide={Astro.params.guide} />

@@ -1,4 +1,5 @@
 ---
+import AestheticLinks from './AestheticLinks.astro';
 import ClubPayments from './ClubPayments.astro';
 import Layout from '../layouts/Layout.astro';
 import TeamShowcase from './TeamShowcase.astro';
@@ -225,6 +226,7 @@ const {homeTitle,homeDescription}=seo;
       </div>
     </section>
 
+    <AestheticLinks locale={locale} />
     <section class="tech section section--alt" id="tecnologia">
       <div class="container">
         <div class="section__header">
