@@ -11,15 +11,24 @@ const labels = {
   ar: 'عرض السعر',
 };
 
+// Approved individual treatments only. ES, CA and EN have distinct catalogue IDs.
+const facialPrices = new Map([
+  ['p0096','p0147','p0198',50], ['p0097','p0148','p0199',60],
+  ['p0099','p0150','p0201',60], ['p0102','p0153','p0204',80],
+  ['p0104','p0155','p0206',100], ['p0105','p0156','p0207',90],
+  ['p0106','p0157','p0208',110],
+].flatMap(([es,ca,en,price])=>[es,ca,en].map(id=>[id,price])));
+
 function replacePlaceholders(html, pathname) {
   const cleanPath = pathname.startsWith('/') ? pathname : `/${pathname}`;
   const normalized = cleanPath.replace(/index\.html$/, '');
   const dest = encodeURIComponent(normalized || '/');
   const firstSeg = normalized.replace(/^\//, '').split('/')[0];
   const label = labels[firstSeg] || 'Ver precio';
+  const facial = /^\/(?:(?:ca|en-GB|de-DE|fr-FR|zh-CN|ar)\/)?servicios\/estetica(?:\/(?:peeling-quimico|limpieza-facial))?\/?$/.test(normalized);
   return html.replace(
     /\[\[VQ(p\d+)\]\]/g,
-    (_, id) =>
+    (_, id) => facial && facialPrices.has(id) ? `<span data-facial="${id}">${facialPrices.get(id)} €</span>` :
       `<a href="/acceso/?volver=${dest}" data-amount="${id}" style="color:inherit;text-decoration:underline;text-underline-offset:3px">${label}</a>`
   );
 }

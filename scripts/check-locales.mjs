@@ -9,7 +9,7 @@ const prefix=l=>l==='es'?'':'/'+l;
 const files=readdirSync(root,{recursive:true}).filter(f=>f.endsWith('index.html'));
 const paths=new Set(files.map(f=>'/'+f.replace(/index\.html$/,'').replace(/^(ca|en-GB|de-DE|fr-FR|zh-CN|ar)\//,'')));
 const global=process.argv.includes('--all');
-const audit=global?[...paths]:['/','/condiciones/','/mutuas/'];
+const audit=global?[...paths]:['/','/condiciones/','/mutuas/',...['limpieza-facial','peeling-quimico','tratamientos-corporales'].map(s=>'/servicios/estetica/'+s+'/')];
 const errors=[];
 const chrome=await chromium.launch({channel:'chrome',headless:true});
 let count=0;

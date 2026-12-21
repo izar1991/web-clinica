@@ -48,19 +48,12 @@ const serviceJsonLd = {
 ---
 
 <Layout
-  title={`${data.title} | Centre Sanitari Villaquet`}
-  description={`${data.intro} Consulta a nuestro centro médico en Calafell y reserva tu cita.`}
+  title={slug === 'estetica' ? "Estética facial y corporal en Calafell | Villaquet" : `${data.title} | Centre Sanitari Villaquet`}
+  description={slug === 'estetica' ? "Precios de limpieza facial, peeling, Dermapen y radiofrecuencia. Consulta los tratamientos corporales y la depilación láser en Villaquet." : `${data.intro} Consulta a nuestro centro médico en Calafell y reserva tu cita.`}
   keywords={`${data.title}, ${data.title.toLowerCase()} Calafell, centro médico Calafell`}
   extraJsonLd={[serviceJsonLd]}
 >
   <main>
-    {slug === 'estetica' && (
-      <div style="padding:0.8rem;text-align:center;background:#edf6f5">
-        <a style="color:#07595a;text-decoration:underline;font-weight:600" href={base + 'servicios/estetica/peeling-quimico/'}>
-          Peeling químico en Calafell →
-        </a>
-      </div>
-    )}
     {slug === 'estetica' ? (
       <AestheticCatalog
         locale="es"

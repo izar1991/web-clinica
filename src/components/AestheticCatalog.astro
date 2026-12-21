@@ -1,4 +1,5 @@
 ---
+import AestheticLinks from './AestheticLinks.astro';
 import { getEsteticaCatalog } from '../data/estetica';
 import RealReelsSection from './RealReelsSection.astro';
 
@@ -33,6 +34,7 @@ const waBase = 'https://wa.me/34877643360?text=';
 const localeBase = servicesLink.replace(/servicios\/?$/, '');
 ---
 
+<AestheticLinks locale={locale} />
 <div class="aesthetic-page" lang={catalog.lang} dir={catalog.dir}>
   <section class="aesthetic-hero">
     <div class="container aesthetic-hero__grid">
