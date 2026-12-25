@@ -56,12 +56,16 @@ function updateNavIndicators(user) {
 
 async function post(route, body = {}) {
   if (!isValidApiUrl(api)) throw new Error('unavailable');
+  const signal = typeof AbortSignal !== 'undefined' && 'timeout' in AbortSignal
+    ? AbortSignal.timeout(12_000)
+    : undefined;
   const response = await fetch(api + route, {
     method: 'POST',
     credentials: 'include',
     cache: 'no-store',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(body),
+    signal,
   });
   const data = await response.json().catch(() => ({}));
   if (!response.ok) {
@@ -103,15 +107,14 @@ function renderMemberProfile(user) {
   if (nameEl) nameEl.textContent = user?.name || 'Paciente';
   if (emailEl) emailEl.textContent = user?.email || '';
   if (avatarEl) {
-    avatarEl.innerHTML = '';
     if (user?.picture && /^https:\/\//.test(user.picture)) {
       const img = document.createElement('img');
       img.src = user.picture;
       img.alt = user.name || '';
       img.referrerPolicy = 'no-referrer';
-      avatarEl.appendChild(img);
+      avatarEl.replaceChildren(img);
     } else {
-      avatarEl.textContent = (user?.name || user?.email || 'P').slice(0, 1).toUpperCase();
+      avatarEl.replaceChildren((user?.name || user?.email || 'P').slice(0, 1).toUpperCase());
     }
   }
 }

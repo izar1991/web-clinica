@@ -223,7 +223,6 @@ const dialogId = `reel-dialog-${specialtySlug || 'home'}`;
       if (igEl) igEl.setAttribute('href', igUrl);
       if (specEl) specEl.setAttribute('href', specUrl);
       if (frameEl) {
-        frameEl.innerHTML = '';
         const iframe = document.createElement('iframe');
         iframe.src = embedUrl;
         iframe.title = title || 'Instagram Reel Centre Sanitari Villaquet';
@@ -231,7 +230,7 @@ const dialogId = `reel-dialog-${specialtySlug || 'home'}`;
         iframe.allowFullscreen = true;
         iframe.setAttribute('allow', 'autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share');
         iframe.className = 'reel-dialog__iframe';
-        frameEl.appendChild(iframe);
+        frameEl.replaceChildren(iframe);
       }
 
       dialog.showModal();
@@ -262,7 +261,7 @@ const dialogId = `reel-dialog-${specialtySlug || 'home'}`;
     document.querySelectorAll('.reel-dialog').forEach(function (dialog) {
       dialog.addEventListener('close', function () {
         const frameEl = dialog.querySelector('[data-reel-dialog-frame]');
-        if (frameEl) frameEl.innerHTML = '';
+        frameEl?.replaceChildren();
         dialog.returnValue = '';
       });
 
@@ -563,9 +562,9 @@ const dialogId = `reel-dialog-${specialtySlug || 'home'}`;
     overflow-y: auto;
   }
 
-  .reel-dialog__iframe {
-    width: 100%;
-    height: 540px;
+  .reel-dialog__frame :global(.reel-dialog__iframe) {
+    inline-size: 100%;
+    block-size: 540px;
     border: 0;
     display: block;
   }

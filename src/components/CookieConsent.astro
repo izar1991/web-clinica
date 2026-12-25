@@ -195,6 +195,11 @@ const copy = labelsByLocale[locale as keyof typeof labelsByLocale] || labelsByLo
 
     if (acceptBtn) acceptBtn.addEventListener('click', function () { saveConsent(true); });
     if (rejectBtn) rejectBtn.addEventListener('click', function () { saveConsent(false); });
+    document.querySelectorAll('[data-open-cookie-preferences]').forEach(function (trigger) {
+      trigger.addEventListener('click', function () {
+        window.openCookiePreferences();
+      });
+    });
     if (settingsBtn) {
       settingsBtn.addEventListener('click', function () {
         if (optionsBox) optionsBox.hidden = !optionsBox.hidden;
