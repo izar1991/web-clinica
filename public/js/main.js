@@ -99,32 +99,56 @@ window.addEventListener('scroll', updateScrollState, { passive: true });
 syncTopbarHeight();
 updateScrollState();
 
-// Resaltar enlace activo según sección visible
+// Resaltar enlace activo según sección visible (CSS scroll-target-group nativo con fallback IntersectionObserver)
 const sections = document.querySelectorAll('section[id]');
-const navLinks = document.querySelectorAll('.nav__link');
+const navLinks = document.querySelectorAll('.nav__menu .nav__link');
+const supportsScrollTargetGroup =
+  typeof CSS !== 'undefined' && typeof CSS.supports === 'function' && CSS.supports('scroll-target-group: auto');
 
-const observer = new IntersectionObserver(
-  entries => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        const targetHash = `#${entry.target.id}`;
-        navLinks.forEach(link => {
-          const href = link.getAttribute('href');
-          if (!href) return;
-          try {
-            const linkHash = new URL(href, window.location.origin).hash;
-            link.classList.toggle('active', linkHash === targetHash);
-          } catch {
-            link.classList.toggle('active', href === targetHash);
-          }
-        });
+if (supportsScrollTargetGroup) {
+  const syncAriaCurrent = () => {
+    const currentLink = document.querySelector('.nav__menu .nav__link:target-current');
+    navLinks.forEach(link => {
+      if (link === currentLink) {
+        link.setAttribute('aria-current', 'true');
+      } else {
+        link.removeAttribute('aria-current');
       }
     });
-  },
-  { rootMargin: '-40% 0px -40% 0px' }
-);
+  };
+  syncAriaCurrent();
+  document.addEventListener('scrollend', syncAriaCurrent, { passive: true });
+} else if (sections.length && navLinks.length) {
+  const observer = new IntersectionObserver(
+    entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const targetHash = `#${entry.target.id}`;
+          navLinks.forEach(link => {
+            const href = link.getAttribute('href');
+            if (!href) return;
+            let isActive = false;
+            try {
+              const linkHash = new URL(href, window.location.origin).hash;
+              isActive = linkHash === targetHash;
+            } catch {
+              isActive = href === targetHash;
+            }
+            link.classList.toggle('active', isActive);
+            if (isActive) {
+              link.setAttribute('aria-current', 'true');
+            } else {
+              link.removeAttribute('aria-current');
+            }
+          });
+        }
+      });
+    },
+    { rootMargin: '-40% 0px -40% 0px' }
+  );
 
-sections.forEach(section => observer.observe(section));
+  sections.forEach(section => observer.observe(section));
+}
 
 // Buscador global del panel superior
 const searchInput = document.getElementById('site-search-input');
@@ -188,14 +212,14 @@ if (searchInput && searchResults) {
 
   const renderResults = matches => {
     visibleResults = matches;
-    searchResults.innerHTML = '';
 
     if (!matches.length) {
+      searchResults.replaceChildren();
       hideResults();
       return;
     }
 
-    matches.forEach((match, index) => {
+    const items = matches.map((match, index) => {
       const li = document.createElement('li');
       const button = document.createElement('button');
       button.type = 'button';
@@ -209,9 +233,10 @@ if (searchInput && searchResults) {
       button.append(labelSpan, urlSmall);
       button.addEventListener('click', () => goToResult(match));
       li.appendChild(button);
-      searchResults.appendChild(li);
+      return li;
     });
 
+    searchResults.replaceChildren(...items);
     showResults();
   };
 

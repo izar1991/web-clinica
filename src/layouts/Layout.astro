@@ -334,6 +334,8 @@ const jsonLdEntries = [organizationJsonLd, websiteJsonLd, medicalBusinessJsonLd,
     <title>{title}</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://acceso.villaquet.com" crossorigin />
+    <link rel="dns-prefetch" href="https://chat.villaquet.com" />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href={`${base}css/wfmi-style.css`} />
     <link rel="stylesheet" href={`${base}css/styles.css?v=${navigationRevision}`} />
@@ -398,7 +400,7 @@ const jsonLdEntries = [organizationJsonLd, websiteJsonLd, medicalBusinessJsonLd,
         </a>
 
         <div class="search-panel__controls">
-          <div class="search-panel__search" aria-label={localeContent.searchLabel} role="search">
+          <search class="search-panel__search" aria-label={localeContent.searchLabel}>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="m16 16 5 5"/></svg>
             <input
               id="site-search-input"
@@ -413,7 +415,7 @@ const jsonLdEntries = [organizationJsonLd, websiteJsonLd, medicalBusinessJsonLd,
               data-base={localeBase}
             />
             <ul id="site-search-results" class="search-panel__results" role="listbox" hidden></ul>
-          </div>
+          </search>
           <ServiceMenu localeBase={localeBase} label={localeContent.services} viewAll={localeContent.viewAll} services={localizedServices} compact />
           <button class="search-panel__menu-toggle" id="top-menu-toggle" type="button" aria-label={localeContent.menu} aria-controls="nav-menu" aria-expanded="false">
             <span></span><span></span><span></span>
@@ -503,19 +505,19 @@ const jsonLdEntries = [organizationJsonLd, websiteJsonLd, medicalBusinessJsonLd,
       </div>
       <div class="footer__bottom container">
         <p>&copy; 2026 Centre Sanitari Villaquet. {localeContent.rights}</p>
-        <nav class="footer__legal" aria-label="Información legal" style="display:flex;flex-wrap:wrap;gap:0.75rem 1.25rem;justify-content:center;margin-top:0.65rem;font-size:0.85rem;">
+        <nav class="footer__legal" aria-label="Información legal">
           <a href={`${base}aviso-legal`}>Aviso Legal</a>
           <a href={`${localeBase}condiciones/`}>{localeContent.giftConditions[0]}</a>
           <a href={`${base}politica-privacidad`}>Política de Privacidad</a>
           <a href={`${base}politica-cookies`}>Política de Cookies</a>
-          <button type="button" onclick="window.openCookiePreferences && window.openCookiePreferences()" style="background:none;border:0;padding:0;color:inherit;font:inherit;text-decoration:underline;cursor:pointer;">Configurar cookies</button>
+          <button type="button" class="footer__cookie-btn" data-open-cookie-preferences>Configurar cookies</button>
         </nav>
       </div>
     </footer>
 
     <CookieConsent locale={currentLocale} base={base} />
 
-    <script is:inline src={`${base}js/main.js?v=${navigationRevision}`}></script>
+    <script is:inline defer src={`${base}js/main.js?v=${navigationRevision}`}></script>
 
     <script is:inline>
       (function () {
@@ -529,19 +531,36 @@ const jsonLdEntries = [organizationJsonLd, websiteJsonLd, medicalBusinessJsonLd,
     <script is:inline define:vars={{ chatwootBaseUrl, chatwootWebsiteToken }}>
       (function(d,t) {
         if (!chatwootBaseUrl || !chatwootWebsiteToken) return;
-        var g = d.createElement(t);
-        var s = d.getElementsByTagName(t)[0];
-        g.src = chatwootBaseUrl + '/packs/js/sdk.js';
-        g.async = true;
-        s.parentNode.insertBefore(g, s);
-        g.onload = function () {
-          if (window.chatwootSDK) {
-            window.chatwootSDK.run({
-              websiteToken: chatwootWebsiteToken,
-              baseUrl: chatwootBaseUrl
-            });
+        var loaded = false;
+        function loadChatwoot() {
+          if (loaded) return;
+          loaded = true;
+          var g = d.createElement(t);
+          var s = d.getElementsByTagName(t)[0];
+          g.src = chatwootBaseUrl + '/packs/js/sdk.js';
+          g.async = true;
+          s.parentNode.insertBefore(g, s);
+          g.onload = function () {
+            if (window.chatwootSDK) {
+              window.chatwootSDK.run({
+                websiteToken: chatwootWebsiteToken,
+                baseUrl: chatwootBaseUrl
+              });
+            }
+          };
+        }
+        function scheduleChatwoot() {
+          if ('requestIdleCallback' in window) {
+            window.requestIdleCallback(loadChatwoot, { timeout: 2500 });
+          } else {
+            setTimeout(loadChatwoot, 1200);
           }
-        };
+        }
+        if (d.readyState === 'complete') {
+          scheduleChatwoot();
+        } else {
+          window.addEventListener('load', scheduleChatwoot, { once: true });
+        }
       })(document, 'script');
     </script>
     <script>import '../patient.js';</script>

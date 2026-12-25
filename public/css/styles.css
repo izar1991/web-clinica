@@ -22,6 +22,13 @@
   --transition: 0.25s ease;
 }
 
+/* ===== Progressive View Transitions (MPA) ===== */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+}
+
 /* ===== Reset ===== */
 *, *::before, *::after {
   box-sizing: border-box;
@@ -533,6 +540,7 @@ ul {
   display: flex;
   align-items: center;
   gap: 0.25rem;
+  scroll-target-group: auto;
 }
 
 .nav__link {
@@ -547,7 +555,7 @@ ul {
 }
 
 .nav__link:hover,
-.nav__link.active {
+.nav__link:is(:target-current, .active) {
   color: var(--color-primary);
   background: var(--color-accent);
 }
@@ -3637,4 +3645,34 @@ textarea:focus-visible {
     overflow: auto;
     overscroll-behavior: contain;
   }
+}
+
+/* ===== Footer legal & below-the-fold rendering optimization ===== */
+.footer__legal {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.25rem;
+  justify-content: center;
+  margin-block-start: 0.65rem;
+  font-size: 0.85rem;
+}
+
+.footer__cookie-btn {
+  background: none;
+  border: 0;
+  padding: 0;
+  color: inherit;
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.reels-section,
+.team-showcase,
+.clinic-gallery,
+.spec-cat,
+.pod-cat,
+.gyn-cat {
+  content-visibility: auto;
+  contain-intrinsic-block-size: auto 720px;
 }
